@@ -26,7 +26,7 @@ Of 227 products, just nine had any unpicked demand. The same nine appeared on op
 
 ![Unpicked customer units and outstanding supplier units by product](EDA/figures/05_shortfall_and_open_po.png)
 
-**Why the totals differ by only two units.** Differences across products offset each other. Only three products match exactly. The nine open purchase lines were due on 20 June 2016, after the data ends. The figures cannot establish whether those receipts arrived, which customer orders they covered, or whether suppliers caused the shortfall.
+**Why the totals differ by only two units.** Differences across products offset each other. Four products match exactly (#78, #80, #193 and #204). The nine open purchase lines were due on 20 June 2016, after the data ends. The figures cannot establish whether those receipts arrived, which customer orders they covered, or whether suppliers caused the shortfall.
 
 **Recommended first action** · Check the next receipt and outstanding customer allocations for #204 and #193. Prioritize #204 for order value and #193 for unit volume. Review the other seven items before changing inventory policy across the catalog.
 
