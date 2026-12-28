@@ -1,35 +1,52 @@
+# Smart Supply Chain Analysis
+
 <div align="center">
-
-<img src="supply-hero.gif" width="100%" alt="Wexline Smart Supply Chain Analytics: animated shipping container, 96.13% unit fill rate, 360,276 unpicked units and nine of 227 products with a miss."/>
-
-![SQL Server](https://img.shields.io/badge/SQL%20SERVER-Data%20Warehouse-263C69?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-Pandas%20%26%20EDA-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power%20BI-7%20Reporting%20Areas-F2C811?style=for-the-badge&logo=powerbi&logoColor=171717)
-![Sample data](https://img.shields.io/badge/DATA-Wide%20World%20Importers-3475AE?style=for-the-badge)
-
-**Trace demand. Diagnose the gap.**
-
-An end-to-end supply chain analytics case study combining SQL Server warehousing, Python analysis, service diagnostics and Power BI reporting.
-
-[Diagnostic](#01--the-9-product-shortfall) · [KPIs](#02--service-and-financial-kpis) · [Data journey](#03--data-engineering-journey) · [Report](#04--report-experience) · [Reproduce](#05--reproduce-the-analysis)
-
-[**Power BI report**](power%20bi/supply%20chain.pbix) &nbsp; | &nbsp; [**Arabic web dashboard**](reports/Supply%20Chain%20Dashboard%20%28Web%29.html) &nbsp; | &nbsp; [**Analysis notebooks**](EDA/notebooks) &nbsp; | &nbsp; [**Training data releases**](https://github.com/Ahmed-Analyst25/05-Smart-Supply-Chain-Analysis/releases/tag/data-v1)
-
+  <img src="supply-hero.gif" width="100%" alt="Wexline Supply Chain Intelligence: conceptual warehouse schematic with 96.13% unit fill, 360,276 unpicked units and 9 of 227 items with misses."/>
 </div>
+
+<p align="center">
+  <b>End-to-end analytics case study</b> · Ahmed Saleh<br/>
+  Microsoft Wide World Importers sample data · Jan 2013 – May 2016
+</p>
+
+<p align="center">
+  <a href="power%20bi/supply%20chain.pbix"><b>Power BI report</b></a> &nbsp; / &nbsp;
+  <a href="reports/Supply%20Chain%20Dashboard%20%28Web%29.html"><b>Arabic dashboard</b></a> &nbsp; / &nbsp;
+  <a href="EDA/notebooks"><b>Python notebooks</b></a> &nbsp; / &nbsp;
+  <a href="https://github.com/Ahmed-Analyst25/05-Smart-Supply-Chain-Analysis/releases/tag/data-v1"><b>Data release</b></a>
+</p>
+
+<p align="center">
+  <img alt="SQL Server" src="https://img.shields.io/badge/SQL%20Server-Warehouse-1F7066?style=flat-square"/>
+  <img alt="Python" src="https://img.shields.io/badge/Python-Pandas%20%26%20EDA-1F7066?style=flat-square"/>
+  <img alt="Power BI" src="https://img.shields.io/badge/Power%20BI-Dashboards-F2C811?style=flat-square"/>
+  <img alt="Wide World Importers" src="https://img.shields.io/badge/WWI-Sample%20Data-151C20?style=flat-square"/>
+</p>
 
 ---
 
+## Executive brief
+
+**Business question:** Where should a distribution business focus its next investigation to improve fulfillment, protect order value and understand its inventory position?
+
+This project takes transactional data through profiling, a layered SQL Server warehouse, independent exploratory analysis in Python, and Power BI reporting. It turns service-level metrics into product-specific decisions while separating measured facts from assumptions.
+
+| Scope | Scale | Finding |
+| :--- | :--- | :--- |
+| Demand | **73,595** orders · **231,412** order lines | 9.31M requested units |
+| Service | **96.13%** unit fill · **93.65%** on-time delivery | 360,276 units unpicked |
+| Concentration | **227** stock items · **9** with unpicked units | 100% of the shortfall concentrated in 3.96% of items |
+| Engineering | **31** Silver tables · **18** Gold views | Seven independent EDA notebooks |
+
+**Read the case:** [Diagnostic](#01--the-9-product-shortfall) · [KPIs](#02--service-and-financial-kpis) · [Architecture](#03--data-engineering-journey) · [Reports](#04--report-experience) · [Reproduction](#05--reproduce-the-analysis)
+
 ## 01 / The 9-product shortfall
 
-**Nine products account for every unfilled unit. Which one should the warehouse team investigate first?**
+The company-wide fill rate hides two different priorities: the largest shortage by units and the largest exposure by unfilled order value. Ranking the exact same nine products by either measure changes which one should be investigated first.
 
-Across 73,595 orders, the warehouse picked 96.13% of the units customers requested. That average hides a choice. Dispatch tape had the largest shortage by volume, while a red tape dispenser accounted for the most unfilled order value.
+<img src="supply-diagnostic.gif" alt="Two ranked views of the nine affected products: unpicked units and unfilled order value, alongside open purchase lines. All figures follow published EDA aggregates." width="100%"/>
 
-<img src="supply-diagnostic.gif" alt="Animated diagnostic guide: service baseline, nine-product concentration, outstanding supplier purchase units and product prioritization using published EDA values." width="100%"/>
-
-**Microsoft Wide World Importers** · Sample training data · 1 January 2013 to 31 May 2016.
-
-The diagnostic animation uses the project's published EDA aggregates. The monthly demand and nine-item comparison tables reconcile to the figures displayed. The motion graphics are documentation, not dashboard screenshots or a live operational system.
+The animation compares verified published EDA aggregates. It is an explanatory visual, not a live dashboard. Unfilled order value is potential exposure, not confirmed lost revenue.
 
 ### The shortfall, item by item
 
@@ -81,7 +98,7 @@ A partially picked order contributes to the unit fill rate but fails the complet
 
 ## 03 / Data engineering journey
 
-<img src="supply-pipeline.gif" width="100%" alt="Animated engineering journey: 11 SQL profiling checks, 31 Silver tables, 18 Gold views, seven independent EDA notebooks and seven reporting areas."/>
+<img src="supply-pipeline.gif" width="100%" alt="Animated architecture of the warehouse model and independent Bronze-based Python validation path."/>
 
 1. **Profile the source.** [Eleven SQL scripts](sql/Data%20Profiling) test completeness, keys, relationships, dates, business rules and anomalies. The [profiling results](reports/Data%20Profiling) preserve the checks.
 2. **Build the warehouse.** [Extract scripts](sql/data%20warehouse/Extract) copy the source into Bronze. [Cleaning notebooks](sql/data%20warehouse/Transform/Data%20Cleaning) apply documented rules across 31 Silver tables. The [cleaning map](reports/Data%20Cleaning/Phase%203%20-%20Data%20Cleaning%20Map.md) explains how exceptions are handled.
@@ -205,7 +222,7 @@ Restore [WideWorldImporters-Full.bak](https://github.com/Ahmed-Analyst25/05-Smar
 
 <div align="center">
 
-**Ahmed Saleh** · Data Analytics Portfolio
+**AHMED SALEH / DATA ANALYTICS PORTFOLIO**
 
 SQL Server · Python · Power BI · Supply Chain Analytics
 
