@@ -1,0 +1,17 @@
+Metric,Value,Definition
+Orders in the window,73595.0,"Sales.Orders, 2013-01-01 to 2016-05-31"
+Order lines,231412.0,one row per item on an order
+Units ordered,9310904.0,"demand, not revenue"
+Unit fill rate,96.13,units picked / units ordered
+Orders fully picked,95.81,every line on the order complete
+Items with a miss,9.0,out of 227 on the item master
+Net revenue not billed,5372935.2,unmet units at the price actually ordered
+On-time delivery,93.65,"measurable invoices only, 84 excluded"
+Median days late,7.0,when an invoice is late at all
+Billed net,172261341.2,"gross minus tax, from invoice lines"
+Stock value at cost,475279296.35,one snapshot at 2016-05-31
+Median days of cover,6018.0,units on hand over the window issue rate
+Inbound fill rate,99.74,purchase-order units received
+Suppliers holding 80% of spend,2.0,of the 7 suppliers actually used
+Units never picked,360276.0,"ordered by customers, not filled"
+Units on open purchase lines,360278.0,"ordered from suppliers, never received"

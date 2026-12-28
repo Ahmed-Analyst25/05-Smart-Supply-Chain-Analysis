@@ -1,0 +1,10 @@
+Cannot measure,Evidence
+Stock level over time,The ledger nets 130.5M units gained against 30.3M on the shelf (notebook 04).
+Reorder points and targets,218 items sit more than 100 times above their own target (notebook 03).
+Intra-day operations,Every movement carries one of three fixed clock times (notebook 04).
+Supplier reliability,"Every receipt lands before its promise, so no late delivery exists to measure (notebook 05)."
+Purchase price variance,"Invoiced value equals expected value on all 2,074 orders (notebook 05)."
+Stocktake ageing,"The counted quantity has no count date, so variance cannot be aged (notebook 03)."
+Delivery performance of 84 invoices,"No confirmed delivery exists; they are excluded, never assumed (notebook 02)."
+Demand beyond 2016-05-31,"The extract stops there, so the last month is outcome-censored (notebook 01)."
+Outcome of the final replenishment,Nine purchase lines promised for 2016-06-20 fall outside the extract (notebook 05).

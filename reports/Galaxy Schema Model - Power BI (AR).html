@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مخطط المجره — باور بي آي (AR)</title>
+<style>  @page{size:A4;margin:13mm 12mm}
+  :root{
+    color-scheme:light;
+    --paper:#f6f4ee;
+    --paper2:#fffdf8;
+    --ink:#171a1f;
+    --ink2:#3d4650;
+    --muted:#6d7680;
+    --faint:#9aa1a8;
+    --rule:#e3ded2;
+    --rule2:#cec7b7;
+    --accent:#1f4e8c;
+    --accent2:#315f9e;
+    --tint:#eef2f8;
+    --green:#1f7a5a;
+    --amber:#96690f;
+    --red:#a8412f;
+    --violet:#5b4a9e;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:"Segoe UI",Tahoma,system-ui,sans-serif;
+    --mono:Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:14.5px;line-height:1.95;
+    -webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:#fff}
+
+  /* ---------- shell ---------- */
+  .shell{display:grid;grid-template-columns:274px minmax(0,1fr);
+    max-width:1420px;margin:0 auto;min-height:100vh}
+  .side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;
+    display:flex;flex-direction:column;padding:28px 22px 18px;
+    border-inline-end:1px solid var(--rule);background:var(--paper)}
+  .brand{display:flex;align-items:center;gap:11px;padding-bottom:18px;
+    border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+  .brand .mk{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;
+    background:var(--ink);border-radius:2px}
+  .brand .mk svg{width:19px;height:19px;stroke:#f6f4ee;fill:none}
+  .brand b{display:block;font-size:14.5px;font-weight:600;line-height:1.4;letter-spacing:-.2px}
+  .brand small{display:block;font-size:10px;color:var(--muted);line-height:1.6}
+  .side .navtag{margin:20px 0 8px;font-size:9.5px;letter-spacing:1.4px;
+    color:var(--faint);font-weight:600}
+  .nav{display:flex;flex-direction:column;gap:0}
+  .nav a{position:relative;display:flex;align-items:baseline;gap:10px;
+    padding:7px 8px;text-decoration:none;color:var(--ink2);font-size:12.8px;
+    border-bottom:1px solid transparent;transition:background .15s,color .15s}
+  .nav a i{font-family:var(--serif);font-style:normal;font-size:10.5px;
+    color:var(--faint);width:18px;flex:0 0 auto}
+  .nav a::before{content:"";position:absolute;inset-inline-start:0;top:6px;bottom:6px;
+    width:2px;background:var(--accent);opacity:0;transition:opacity .15s}
+  .nav a:hover{background:var(--paper2);color:var(--ink)}
+  .nav a.on{color:var(--ink);font-weight:600}
+  .nav a.on i{color:var(--accent)}
+  .nav a.on::before{opacity:1}
+  .side-foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--rule)}
+  .side-foot .cap{font-size:9.5px;letter-spacing:.4px;color:var(--faint)}
+  .ticks{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0 6px}
+  .ticks i{display:block;width:3px;height:15px;background:var(--accent)}
+  .ticks i.off{background:transparent;border:1px solid var(--faint)}
+  .side-foot .tcap{font-size:10px;color:var(--muted);line-height:1.7}
+  .side-foot .tcap b{color:var(--ink);font-weight:600}
+  .pbar{height:2px;background:var(--rule);margin-top:12px;overflow:hidden}
+  .pbar i{display:block;height:100%;width:0;background:var(--accent);
+    opacity:0;transition:width .1s linear,opacity .25s}
+
+  /* ---------- document ---------- */
+  .doc{min-width:0;padding:0 56px 46px}
+  .doc-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:15px 0;border-bottom:1px solid var(--rule);
+    font-size:10.5px;color:var(--muted);letter-spacing:.4px}
+  .doc-top b{color:var(--ink);font-weight:600}
+
+  .cover{padding:56px 0 40px}
+  .eyebrow{display:flex;align-items:center;gap:10px;margin:0;
+    font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--accent)}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--accent)}
+  .cover h1{margin:14px 0 18px;max-width:900px;
+    font-size:clamp(32px,4vw,47px);line-height:1.42;font-weight:700;letter-spacing:-.7px}
+  .cover h1 em{font-family:var(--serif);font-style:normal;font-weight:400;
+    color:var(--accent);letter-spacing:-1px}
+  .dek{max-width:790px;margin:0;color:var(--ink2);font-size:14px;line-height:2.1}
+  .cv-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+    margin-top:32px;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule)}
+  .stat{padding:14px 14px 12px;border-inline-end:1px solid var(--rule);min-width:0}
+  .stat:last-child{border-inline-end:0}
+  .stat b{display:block;font-family:var(--serif);font-size:26px;font-weight:400;
+    line-height:1.35;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+  .stat span{display:block;font-size:9.6px;color:var(--muted);line-height:1.65;margin-top:2px}
+  .cv-note{margin:12px 0 0;font-size:10.8px;color:var(--muted);line-height:1.9}
+
+  .sec{padding:54px 0 10px;border-top:1px solid var(--rule)}
+  .sec-head{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;
+    align-items:start;margin:0 0 10px}
+  .sec-num{font-family:var(--serif);font-size:52px;line-height:1;
+    color:var(--rule2);font-weight:400;letter-spacing:-2px}
+  .sh-txt .k{display:block;font-size:9.6px;font-weight:700;letter-spacing:1.5px;
+    color:var(--accent);margin-bottom:2px}
+  .sec-head h2{margin:0;font-size:clamp(21px,2.3vw,27px);line-height:1.5;
+    font-weight:700;letter-spacing:-.4px}
+  .lead{max-width:830px;margin:0 0 24px;padding-inline-start:94px;
+    color:var(--ink2);font-size:13.6px;line-height:2.1}
+
+  /* ---------- notes / lists ---------- */
+  .inv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:44px;border-top:1px solid var(--rule2)}
+  .invcard{padding:18px 0 20px;border-bottom:1px solid var(--rule);min-width:0}
+  .invcard h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    margin:0 0 7px;font-size:14px;font-weight:600;line-height:1.6}
+  .invcard p{margin:0 0 10px;color:var(--ink2);font-size:12.4px;line-height:2}
+  .num{font-size:9.6px;font-weight:700;letter-spacing:.3px;white-space:nowrap;color:var(--muted)}
+  .num.ok{color:var(--green)}
+  .num.add{color:var(--amber)}
+  .num.build{color:var(--violet)}
+
+  pre{margin:0;padding:12px 14px;background:#f1efe8;color:#252a31;
+    border:1px solid var(--rule);border-inline-start:3px solid var(--accent);
+    border-radius:0;overflow:auto;direction:ltr;text-align:left;
+    font-family:var(--mono);font-size:11.7px;line-height:1.8;white-space:pre;tab-size:4}
+  pre.slim{font-size:11.2px;line-height:1.76}
+  pre::-webkit-scrollbar{height:8px;width:8px}
+  pre::-webkit-scrollbar-thumb{background:var(--rule2)}
+  .hint{margin:9px 0 0;font-size:10.9px;color:var(--muted);line-height:1.9}
+  .hint code,.inline{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;
+    background:#f1efe8;border:1px solid var(--rule);border-radius:2px;padding:0 4px;
+    color:var(--accent);font-size:.94em;white-space:nowrap}
+
+  .callout{margin-top:18px;padding:14px 16px;border-inline-start:3px solid var(--amber);
+    background:#fbf6e9}
+  .callout h3{margin:0 0 5px;font-size:13px;font-weight:700;color:#7a5609}
+  .callout p{margin:0;font-size:12.2px;line-height:2;color:#5f5140}
+  .callout.teal{border-inline-start-color:var(--green);background:#f0f6f1}
+  .callout.teal h3{color:#175f46}
+  .callout.teal p{color:#3f584e}
+
+  /* ---------- explorer ---------- */
+  .explorer{padding:20px 22px;border:1px solid var(--rule2);background:var(--paper2)}
+  .exhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+  .stages{display:flex;gap:18px}
+  .stg{border:0;background:none;font-family:inherit;font-size:11.8px;color:var(--muted);
+    padding:2px 0 4px;cursor:pointer;border-bottom:2px solid transparent}
+  .stg:hover{color:var(--ink)}
+  .stg.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+  .excount{font-size:11px;color:var(--muted)}
+  .excount b{font-family:var(--serif);font-size:19px;color:var(--ink);font-weight:400;
+    margin:0 4px}
+  .exhint{margin:9px 0 0;font-size:10.8px;color:var(--muted)}
+  .plabel{margin:15px 0 6px;font-size:9.6px;font-weight:700;letter-spacing:1.2px;color:var(--faint)}
+  .picks{display:flex;flex-wrap:wrap;gap:5px}
+  .pk{display:inline-flex;align-items:center;gap:7px;padding:4px 9px;
+    border:1px solid var(--rule2);border-radius:2px;background:transparent;
+    font-family:inherit;font-size:11.3px;color:var(--ink2);cursor:pointer;transition:.15s}
+  .pk:hover{background:#f4f1e9;border-color:var(--faint)}
+  .pk.on{border-color:var(--ink);background:var(--tint);color:var(--ink)}
+  .pk code{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:10.9px}
+  .pk .ar{font-size:10px;color:var(--muted)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--faint);flex:0 0 auto}
+  .dot.ready{background:var(--green)}
+  .dot.add{background:var(--amber)}
+  .dot.merge{background:var(--red)}
+  .dot.build{background:var(--violet)}
+
+  .exsearch{position:relative;margin-top:13px}
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .exbox{display:flex;align-items:center;gap:8px;border:1px solid var(--rule2);
+    background:#fff;padding:0 10px}
+  .exbox:focus-within{border-color:var(--ink);outline:2px solid var(--tint)}
+  .exbox svg{width:15px;height:15px;flex:0 0 auto;stroke:var(--faint);fill:none;
+    stroke-width:1.7;stroke-linecap:round}
+  .exbox input{flex:1 1 auto;min-width:0;border:0;outline:0;background:none;
+    font-family:inherit;font-size:12.2px;color:var(--ink);padding:8px 0;line-height:1.8}
+  .exbox input::placeholder{color:var(--faint)}
+  .exclear{border:0;background:none;color:var(--muted);text-decoration:underline;
+    text-underline-offset:2px;font-family:inherit;font-size:9.8px;padding:0 2px;
+    cursor:pointer;flex:0 0 auto}
+  .exclear:hover{color:var(--ink)}
+  #exList{position:absolute;z-index:30;top:calc(100% + 4px);inset-inline:0;
+    margin:0;padding:0;list-style:none;background:#fff;
+    border:1px solid var(--rule2);box-shadow:0 10px 24px rgba(60,50,30,.10)}
+  #exList li{display:flex;align-items:baseline;gap:9px;padding:7px 11px;
+    border-bottom:1px solid var(--rule);cursor:pointer;font-size:11.5px}
+  #exList li:last-child{border-bottom:0}
+  #exList li[aria-selected="true"],#exList li:hover{background:var(--tint)}
+  #exList li code{font-family:var(--mono);font-size:11.4px;color:var(--ink);
+    direction:ltr;unicode-bidi:isolate}
+  #exList .exk{font-size:8.8px;font-weight:700;letter-spacing:.5px;color:var(--accent);
+    width:30px;flex:0 0 auto}
+  #exList .exar{color:var(--muted);font-size:10.2px}
+  #exList .exr{margin-inline-start:auto;font-family:var(--serif);font-size:11.5px;
+    color:var(--ink2);direction:ltr;font-variant-numeric:tabular-nums}
+  #exList .exnone{color:var(--muted);font-size:10.8px;cursor:default;background:none}
+
+  .hubarea{display:block;margin-top:18px}
+  .hub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 16px;
+    align-items:baseline;padding:13px 15px;background:#f1efe8;
+    border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2)}
+  .hub .htag{grid-column:1;font-size:9.4px;letter-spacing:1px;color:var(--muted);
+    font-weight:700}
+  .hub .st{grid-column:2;grid-row:1;justify-self:end;font-size:9.6px;font-weight:700;
+    letter-spacing:.3px;padding:1px 8px;border:1px solid var(--rule2);color:var(--muted);
+    white-space:nowrap}
+  .hub code.big{grid-column:1/-1;font-family:var(--mono);font-size:16.5px;
+    color:var(--ink);direction:ltr;unicode-bidi:isolate;text-align:right;
+    word-break:break-all;line-height:1.5}
+  .hub .hsub{grid-column:1/-1;font-size:10.8px;color:var(--muted)}
+  .hub .st.ready{color:var(--green);border-color:#b9d6ca}
+  .hub .st.add{color:var(--amber);border-color:#ddceac}
+  .hub .st.merge{color:var(--red);border-color:#e2c4bc}
+  .hub .st.build{color:var(--violet);border-color:#cbc2e3}
+  .hub .hnote{grid-column:1/-1;margin:7px 0 0;font-size:10.9px;color:var(--ink2);
+    line-height:1.9;border-top:1px solid var(--rule);padding-top:7px}
+  .spokes{border-bottom:1px solid var(--rule2)}
+  .spoke{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 18px;
+    padding:10px 2px;border-bottom:1px solid var(--rule);position:relative}
+  .spoke:last-child{border-bottom:0}
+  .spoke.lock{opacity:.72}
+  .spoke .shead{grid-column:1/-1;display:flex;align-items:baseline;
+    justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .spoke .who{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .spoke .who code{font-family:var(--mono);font-size:11.5px;color:var(--ink2)}
+  .spoke .who span{font-size:9.6px;color:var(--faint)}
+  .spoke .meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+    font-size:10px;color:var(--muted)}
+  .spoke .meta code{font-family:var(--mono);font-size:9.8px;color:var(--muted)}
+  .spoke .meta b{font-weight:700;color:var(--green)}
+  .spoke .meta b.off{color:var(--red)}
+  .spoke .k{grid-column:1/-1;font-family:var(--mono);direction:ltr;text-align:left;
+    font-size:10.4px;line-height:1.65;color:var(--ink2);word-break:break-word;
+    background:#faf8f2;border:1px solid var(--rule);border-inline-start:2px solid var(--rule2);
+    padding:4px 9px;margin-top:3px}
+  .locked-note{grid-column:1/-1;font-size:10px;color:var(--amber);margin-top:1px}
+  .empty{padding:18px 0;color:var(--muted);font-size:11.5px}
+
+  /* ---------- table index (deck) ---------- */
+  .deck3d{border:1px solid var(--rule2);background:var(--paper2);margin:0 0 24px}
+  .d3head{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;
+    flex-wrap:wrap;padding:13px 18px;border-bottom:1px solid var(--rule2)}
+  .d3head .ttl{display:flex;align-items:center;gap:10px}
+  .d3head .ttl .bx{flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center;
+    border:1px solid var(--rule2)}
+  .d3head .ttl .bx svg{width:14px;height:14px;stroke:var(--ink);fill:none}
+  .d3head .ttl>span{font-size:12.8px;font-weight:600;line-height:1.6}
+  .d3head small{display:block;font-size:10px;color:var(--muted);font-weight:400;line-height:1.6}
+  .s3s{display:flex;gap:16px}
+  .s3{border:0;border-bottom:2px solid transparent;background:none;font-family:inherit;
+    font-size:11.3px;color:var(--muted);padding:2px 0 3px;cursor:pointer}
+  .s3:hover{color:var(--ink)}
+  .s3.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+  .stage3d{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:34px;padding:0 18px 4px}
+  .t3{position:relative;display:block;margin:0;padding:9px 2px 10px;border:0;
+    border-bottom:1px solid var(--rule);background:none;text-align:start;
+    font:inherit;line-height:1.5;color:inherit;cursor:pointer;min-height:0;border-radius:0;
+    box-shadow:none;transform:none!important;transition:background .15s}
+  .t3:hover{background:#f7f4ed}
+  .t3:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .t3::before{content:"";position:absolute;inset-inline-start:0;top:8px;bottom:8px;
+    width:2px;background:var(--accent);opacity:0;transition:opacity .15s}
+  .t3.on{background:var(--tint)}
+  .t3.on::before{opacity:1}
+  .t3.off{opacity:.42}
+  .t3 .th{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    margin:0;line-height:1.5}
+  .t3 .ty{font-size:9.4px;font-weight:700;letter-spacing:.9px;color:var(--accent)}
+  .t3.fact .ty{color:#b4562f}
+  .t3.bridge .ty{color:#5c6b33}
+  .t3 .stt{display:inline-flex;align-items:center;gap:5px;font-size:9.4px;color:var(--muted)}
+  .t3 .stt i{width:5px;height:5px;border-radius:50%;background:currentColor}
+  .t3 .stt.ready i{background:var(--green)}
+  .t3 .stt.add i{background:var(--amber)}
+  .t3 .stt.merge i{background:var(--red)}
+  .t3 .stt.build i{background:var(--violet)}
+  .t3 code{display:block;font-family:var(--mono);direction:ltr;unicode-bidi:isolate;
+    text-align:right;font-size:11.8px;line-height:1.4;color:var(--ink);
+    word-break:break-all;min-height:0}
+  .t3 .ar{display:block;font-size:10.4px;color:var(--muted);line-height:1.5}
+  .t3 .gr{display:block;margin-top:1px;font-size:9.6px;color:#8a8578;line-height:1.5}
+  .t3 .ft{display:flex;align-items:baseline;gap:10px;margin-top:3px;
+    font-size:9.8px;line-height:1.4;color:var(--muted)}
+  .t3 .ft b{font-family:var(--serif);font-size:13.5px;font-weight:400;color:var(--ink);
+    direction:ltr;font-variant-numeric:tabular-nums}
+  .t3 .ft .rc{color:var(--accent)}
+  .d3panel{margin:12px 18px 18px;padding-top:12px;border-top:1px solid var(--rule2);min-height:0}
+  .d3panel .dp-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    font-size:10.8px;color:var(--muted);margin-bottom:4px}
+  .d3panel .dp-head b{color:var(--ink);font-size:11.6px}
+  .d3panel .dp-head code{font-family:var(--mono);font-size:12px;color:var(--ink2);direction:ltr}
+  .d3panel .dp-head .clr{margin-inline-start:auto;border:1px solid var(--rule2);
+    background:none;color:var(--ink2);padding:2px 10px;font-family:inherit;
+    font-size:10px;cursor:pointer}
+  .d3panel .dp-head .clr:hover{background:#f1efe8}
+  .d3panel .dp-empty{font-size:10.8px;color:var(--muted);line-height:1.9}
+  .d3panel .dgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}
+  .d3panel .spoke{padding:8px 0}
+  .d3panel .spoke .who code{color:var(--ink2)}
+  .d3hint{margin:0 18px 16px;font-size:10.2px;color:var(--muted);line-height:1.85}
+
+  /* ---------- map ---------- */
+  .map{position:relative;border:1px solid var(--rule2);background:var(--paper2);overflow:hidden}
+  .mapbar{display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;
+    padding:10px 14px;background:#f1efe8;border-bottom:1px solid var(--rule2)}
+  .lg{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:9.8px;color:var(--muted)}
+  .lg>span{display:inline-flex;align-items:center;gap:6px}
+  .lg i{display:inline-block;width:22px;height:0;border-top:1.5px solid var(--ink2)}
+  .lg i.dash{border-top:1.5px dashed var(--amber)}
+  .lg i.both{border-top:1.5px solid var(--green)}
+  .lg i.new{border-top:1.5px solid var(--accent)}
+  .lg .dot{display:inline-block;margin:0}
+  .mapwrap{overflow:auto;background:#fbfaf5}
+  .map-svg{display:block;width:100%;min-width:920px;height:auto}
+  .map .bggrid{opacity:.5}
+  .tcard{cursor:pointer;outline:none}
+  .tcard .body{fill:#fff!important;stroke:#d9d3c6;stroke-width:1;
+    filter:none!important;transition:fill .15s,stroke .15s}
+  .tcard.fact .body{fill:#fdf6f2!important;stroke:#ecd6c9}
+  .tcard.bridge .body{fill:#f8f8ee!important;stroke:#dee0c5}
+  .tcard .gloss{display:none}
+  .tcard.dim .ic{fill:#7f8ea0;stroke:#7f8ea0}
+  .tcard.fact .ic{fill:#b4562f;stroke:#b4562f}
+  .tcard.bridge .ic{fill:#5c6b33;stroke:#5c6b33}
+  .tcard .nm{font-family:var(--mono);font-size:12.4px;font-weight:600;fill:var(--ink);direction:ltr}
+  .tcard .kd{font-size:8.2px;letter-spacing:1.6px;fill:var(--faint);direction:ltr;font-weight:600}
+  .tcard .ar{font-size:11px;fill:var(--muted);direction:ltr;text-anchor:end}
+  .tcard .rw{font-family:var(--mono);font-size:10.2px;fill:var(--muted);direction:ltr}
+  .tcard .chipt{font-size:8.4px;direction:ltr;text-anchor:middle}
+  .tcard.hot .body{fill:#eef4fb!important;stroke:var(--accent);stroke-width:1.7}
+  .tcard:focus-visible .body{stroke:var(--accent);stroke-width:2}
+  .tcard.hot{animation:none}
+  .tcard.dimmed{opacity:.34}
+  .tcard.near .body{stroke:var(--accent2)}
+  .tlink{fill:none;stroke:#a9b3bf;stroke-width:1.2;
+    transition:opacity .15s,stroke .15s,stroke-width .15s}
+  .tlink.inactive{stroke:var(--amber);stroke-dasharray:4 5}
+  .tlink.both{stroke:var(--green);stroke-width:1.4}
+  .tlink.fresh{stroke:var(--accent);stroke-width:1.6}
+  .tlink.lit{stroke:var(--accent);stroke-width:2.2}
+  .tlink.lit.inactive{stroke:#7a5208}
+  .tlink.lit.both{stroke:#155f45}
+  .tlink.lit.fresh{stroke:#173f73}
+  .tlink.faded{opacity:.12}
+  .thalo{display:none}
+  .thit{fill:none;stroke:transparent;stroke-width:16;pointer-events:stroke;cursor:pointer}
+  .relbox rect{fill:#fff;stroke:var(--accent);stroke-width:1}
+  .relbox rect.off{stroke:var(--amber)}
+  .relbox rect.bth{stroke:var(--green)}
+  .rl1{font-family:var(--mono);font-size:9.6px;fill:var(--ink);direction:ltr;text-anchor:start}
+  .rl2{font-family:var(--mono);font-size:9.6px;fill:var(--muted);direction:ltr;text-anchor:start}
+  .rlar{font-size:8.4px;fill:var(--muted);direction:rtl;text-anchor:end}
+  .rlb1{stroke:var(--rule)}
+  .map .hint{color:var(--muted);padding:0 16px}
+  .dpanel{margin:12px 16px 0;border-top:1px solid var(--rule2);padding:12px 0 14px}
+  .dhead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:0 0 8px;
+    font-size:10.8px;color:var(--muted)}
+  .dhead b{color:var(--ink);font-size:11.6px}
+  .dhead code{font-family:var(--mono);font-size:12.4px;color:var(--ink2);direction:ltr}
+  .dhead button{margin-inline-start:auto;border:1px solid var(--rule2);background:none;
+    color:var(--ink2);padding:2px 10px;font-family:inherit;font-size:10px;cursor:pointer}
+  .dhead button:hover{background:#f1efe8}
+  .dgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}
+  .dgrid .spoke{background:none}
+  .mstats{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 10px}
+  .ms{font-size:10px;color:var(--muted)}
+  .ms b{font-family:var(--serif);font-size:15px;color:var(--ink);font-weight:400;margin-inline-end:3px}
+
+  /* ---------- steps ---------- */
+  .steps{display:block;border-top:1px solid var(--rule2)}
+  .steps::before{display:none}
+  .step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:22px;
+    padding:24px 0 26px;border-bottom:1px solid var(--rule);align-items:start}
+  .snum{font-family:var(--serif);font-size:26px;line-height:1.2;color:var(--faint);
+    text-align:start;font-weight:400;letter-spacing:-1px;background:none;border:0;
+    box-shadow:none;width:auto;height:auto;display:block;position:static}
+  .step>div:last-child{padding:0;background:none;border:0;border-radius:0;
+    min-width:0;box-shadow:none;transform:none}
+  .step h3{margin:0 0 7px;font-size:16.5px;font-weight:600;letter-spacing:-.2px;line-height:1.6}
+  .step p{margin:0 0 11px;color:var(--ink2);font-size:12.6px;line-height:2.05}
+  .step pre+p{margin-top:11px}
+  .steps>.whyrel{grid-column:1/-1}
+  .whyrel{margin:26px 0 8px;padding:20px 22px;background:#f1efe8;
+    border:1px solid var(--rule2);border-top:2px solid var(--ink)}
+  .whyrel h3{margin:0 0 8px;font-size:16px;font-weight:700}
+  .whyrel p{margin:0 0 11px;color:var(--ink2);font-size:12.6px;line-height:2.05}
+  .whyrel .hint{color:var(--muted)}
+  .rtab{width:100%;border-collapse:collapse;margin:4px 0 14px;font-size:11.8px}
+  .rtab th,.rtab td{border:1px solid var(--rule2);padding:7px 9px;text-align:right;
+    vertical-align:top;line-height:1.8}
+  .rtab th{background:#e9e5da;font-size:11px;font-weight:700;color:var(--ink)}
+  .rtab td{color:var(--ink2)}
+  .rtab td b{color:var(--ink);font-weight:600}
+  .rtab tr:nth-child(even) td{background:#f8f6f0}
+
+  /* ---------- checks ---------- */
+  .checks{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;
+    border-top:1px solid var(--rule2)}
+  .check{padding:15px 0 17px;border-bottom:1px solid var(--rule);background:none;
+    border-radius:0;box-shadow:none;transform:none}
+  .check h3{position:relative;margin:0 0 5px;padding-inline-start:15px;
+    font-size:13.4px;font-weight:600;line-height:1.7}
+  .check h3::before{content:"";position:absolute;inset-inline-start:0;top:.6em;
+    width:6px;height:6px;background:var(--green)}
+  #notes .check h3::before{background:var(--amber)}
+  .check p{margin:0;font-size:12px;line-height:2;color:var(--ink2)}
+
+  .nav2{display:flex;gap:20px;flex-wrap:wrap;margin:32px 0 4px;
+    padding-top:14px;border-top:1px solid var(--rule2)}
+  .nav2 a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;
+    font-size:11.4px}
+  .nav2 a:hover{color:var(--ink)}
+
+  .foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--rule2);
+    color:var(--muted);font-size:10.8px;line-height:1.95}
+  .foot code{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;color:var(--ink2)}
+
+  html.js .rev{opacity:0}
+  html.js .rev.in{opacity:1;animation:revIn .55s ease-out}
+  @keyframes revIn{from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1180px){
+    .shell{grid-template-columns:244px minmax(0,1fr)}
+    .doc{padding:0 38px 40px}
+    .cv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .stat:nth-child(3n){border-inline-end:0}
+    .stat{border-bottom:1px solid var(--rule)}
+    .stat:nth-child(n+4){border-bottom:0}
+    .lead{padding-inline-start:0}
+    .inv,.checks{column-gap:30px}
+  }
+  @media (max-width:920px){
+    .shell{display:block}
+    .side{position:sticky;top:0;z-index:40;height:auto;overflow:visible;
+      flex-direction:row;align-items:center;gap:10px;padding:9px 16px;
+      border-inline-end:0;border-bottom:1px solid var(--rule);
+      background:rgba(246,244,238,.96);backdrop-filter:blur(8px)}
+    .brand{padding:0;border:0;flex:0 0 auto}
+    .brand .mk{width:30px;height:30px}
+    .brand small{display:none}
+    .brand b{font-size:12.5px;white-space:nowrap}
+    .side .navtag,.side-foot{display:none}
+    .nav{flex-direction:row;margin-inline-start:auto;gap:1px;overflow-x:auto;
+      scrollbar-width:none}
+    .nav::-webkit-scrollbar{display:none}
+    .nav a{padding:5px 8px;font-size:11.2px;white-space:nowrap;border:0}
+    .nav a i{display:none}
+    .nav a::before{display:none}
+    .nav a.on{background:var(--paper2)}
+    .pbar{position:absolute;left:0;right:0;bottom:-1px;margin:0;height:2px;background:none}
+    .doc{padding:0 22px 34px}
+    .cover{padding:34px 0 28px}
+    .cover h1{font-size:30px;line-height:1.5}
+    .docmeta{grid-template-columns:1fr 1fr}
+    .sec{padding:40px 0 8px}
+    .sec-head{grid-template-columns:48px minmax(0,1fr);gap:12px}
+    .sec-num{font-size:38px;letter-spacing:-1px}
+    .inv,.checks{grid-template-columns:1fr;column-gap:0}
+    .stage3d{grid-template-columns:1fr;padding:0 14px 4px}
+    .dgrid,.d3panel .dgrid{grid-template-columns:1fr}
+    .step{grid-template-columns:38px minmax(0,1fr);gap:14px;padding:20px 0 22px}
+    .snum{font-size:20px}
+  }
+  @media (max-width:640px){
+    .doc{padding:0 15px 28px}
+    .brand b{display:none}
+    .nav a{font-size:10.8px;padding:5px 7px}
+    .cover h1{font-size:26px}
+    .t3 code{font-size:11px}
+    .d3head .ttl .bx{display:none}
+    .cv-grid{grid-template-columns:1fr 1fr}
+    .stat:nth-child(n){border-bottom:1px solid var(--rule)}
+    .stat:nth-child(2n){border-inline-end:0}
+    .stat:nth-child(n+5){border-bottom:0}
+  }
+
+  @media (max-width:420px){
+    .brand{display:none}
+    .side{padding:8px 10px}
+    .nav{margin-inline-start:0;width:100%}
+    .nav a{font-size:10.4px;padding:5px 6px}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    :root{color-scheme:light}
+    html{scroll-padding-top:0}
+    body{background:#fff;font-size:11px}
+    .shell{display:block;max-width:none}
+    .side{display:none!important}
+    .doc{padding:0}
+    .doc-top{padding:0 0 10px;border-color:#ddd8cc}
+    .cover{padding:14px 0 20px}
+    .cover h1{font-size:26px;line-height:1.45;max-width:none}
+    .dek{font-size:11.2px;max-width:none}
+    .cv-grid{margin-top:16px;grid-template-columns:repeat(6,1fr)}
+    .stat{padding:9px 10px 8px}
+    .stat b{font-size:19px}
+    .stat span{font-size:8.8px}
+    .cv-note{font-size:9.6px}
+    .sec{padding:26px 0 4px;border-color:#ddd8cc}
+    .sec-head{grid-template-columns:52px 1fr;gap:10px}
+    .sec-num{font-size:34px;color:#bdb5a4}
+    .sec-head h2{font-size:17px}
+    .lead{padding-inline-start:62px;font-size:11px;margin-bottom:12px}
+    .invcard,.check,.step,.whyrel,.explorer,.deck3d,.map{break-inside:avoid}
+    .inv{column-gap:26px}
+    .invcard{padding:10px 0 12px}
+    .invcard h3{font-size:12px}
+    .invcard p{font-size:10.6px}
+    pre{font-size:9.8px;line-height:1.65;background:#f5f3ee;border-color:#ddd8cc}
+    .hint{font-size:9.6px}
+    .callout{break-inside:avoid;padding:10px 12px}
+    .callout p{font-size:10.4px}
+    .explorer{padding:12px 14px}
+    .exhead{padding-bottom:6px}
+    .exsearch{display:none}
+    .pk{font-size:9.6px;padding:2px 6px}
+    .hub{padding:8px 10px}
+    .hub code.big{font-size:12px}
+    .spoke{padding:6px 0}
+    .spoke .k{font-size:9.2px}
+    .stage3d{column-gap:22px;padding:0 10px}
+    .t3{padding:7px 2px 8px;break-inside:avoid}
+    .t3 code{font-size:10px}
+    .d3hint{font-size:9px}
+    .d3panel{margin:8px 10px 10px}
+    .map{break-before:page;break-inside:avoid}
+    .mapbar{padding:7px 10px}
+    .map-svg{min-width:0}
+    .mapwrap{overflow:visible}
+    .map .hint{font-size:9px}
+    .step{padding:12px 0 14px;grid-template-columns:40px 1fr;gap:12px}
+    .snum{font-size:17px}
+    .step h3{font-size:13px}
+    .step p{font-size:10.6px}
+    .rtab{font-size:9.6px}
+    .rtab th,.rtab td{padding:4px 6px}
+    .whyrel{padding:12px 14px}
+    .check{padding:8px 0 9px}
+    .check p{font-size:10.2px}
+    .nav2{display:none}
+    .foot{margin-top:18px;font-size:9.4px}
+    html.js .rev{opacity:1!important;animation:none!important}
+    a{color:inherit;text-decoration:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html.js .rev{opacity:1}
+    html.js .rev.in{animation:none}
+    .t3{transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<div class="shell">
+
+  <aside class="side" aria-label="محتويات التقرير">
+    <a class="brand" href="#top" aria-label="أعلى المستند">
+      <span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-28 12 12)"/><circle cx="19.4" cy="7.1" r="1.3"/></svg></span>
+      <span><b>مجره البيانات</b><small>دليل ربط الفيوات · باور بي آي</small></span>
+    </a>
+
+    <span class="navtag">المحتويات</span>
+    <nav class="nav" aria-label="أقسام التقرير">
+      <a href="#gap"><i>01</i>التشخيص</a>
+      <a href="#model"><i>02</i>النموذج</a>
+      <a href="#explore"><i>03</i>الربط التفاعلي</a>
+      <a href="#steps"><i>04</i>الخطوات</a>
+      <a href="#verify"><i>05</i>التحقق</a>
+      <a href="#notes"><i>06</i>ملاحظات</a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="cap">حالة العلاقات</div>
+      <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+      <div class="tcap"><b>25</b> نشطة و<b>4</b> معطّلة من <b>29</b> علاقة في النموذج</div>
+    </div>
+    <div class="pbar" id="pbar" aria-hidden="true"><i></i></div>
+  </aside>
+
+  <main class="doc" id="top">
+
+    <div class="doc-top">
+      <span>تقرير فني · <b>طبقة الذهب</b></span>
+      <span>16 جدولًا · 29 علاقة · 8 خطوات</span>
+    </div>
+
+    <header class="cover">
+      <p class="eyebrow">دليل النموذج الكامل</p>
+      <h1>من <em>18</em> فيو في الذهب<br>إلى مجره بيانات مترابطة</h1>
+      <p class="dek">الفيوات الثمانية عشر اتبنت للتحليل مش للنموذج: أربع علاقات بس جاهزة، والباقي محتاج أبعاد ناقصة ومفاتيح موظفين. الدليل ده بيوريك كل علاقة، وإزاي تتفعّل خطوة بخطوة جوه باور بي آي — من غير ما تتكتب أي استعلامات.</p>
+
+      <div class="cv-grid">
+        <div class="stat"><b>18</b><span>فيو في طبقة الذهب</span></div>
+        <div class="stat"><b>6</b><span>جداول حقيقة</span></div>
+        <div class="stat"><b>4</b><span>علاقات جاهزة فورًا</span></div>
+        <div class="stat"><b>3</b><span>جداول إضافية من الفضية</span></div>
+        <div class="stat"><b>2</b><span>دمج لإضافة مفاتيح الموظفين</span></div>
+        <div class="stat"><b>29</b><span>علاقة في النموذج الكامل</span></div>
+      </div>
+      <p class="cv-note">الأرقام دي مقروءة من القاعدة نفسها. النموذج الكامل فيه 25 علاقة نشطة و4 معطّلة، وآخر يوم في بُعد التاريخ هو 2016-06-20.</p>
+    </header>
+
+    <section class="sec" id="gap">
+      <div class="sec-head"><div class="sec-num">01</div><div class="sh-txt"><span class="k">التشخيص</span><h2>ليه الفيوات مش كفاية</h2></div></div>
+      <p class="lead">الفيو اللي فيه اسم العميل مش بُعد. البُعد لازم صف واحد لكل عميل ومفتاح نضيف، عشان العلاقة تبقى واحد لكثير من غير تكرار. الفيوات عندنا فيها ست حقائق، وتلاتة أبعاد صالحة، لكن واحد منهم بس عنده مفتاح جوه الحقائق، فهو اللي بيشتغل من أول لحظة. الباقي محتاج حاجة صغيرة تتضاف جوه باور بي آي.</p>
+
+      <div class="inv">
+        <div class="invcard">
+          <h3>اللي جاهز فعلًا <span class="num ok">4 علاقات</span></h3>
+          <p>بُعد الصنف عنده مفتاح في أربع حقائق، فالربط المباشر شغال من غير أي إضافة.</p>
+          <pre class="slim">vw_ItemMaster[StockItemID]
+  -> vw_OrderLine[StockItemID]
+  -> vw_InvoiceLine[StockItemID]
+  -> vw_PurchaseLine[StockItemID]
+  -> vw_StockMovement[StockItemID]</pre>
+        </div>
+
+        <div class="invcard">
+          <h3>أبعاد موجودة بس معطّلة <span class="num add">محتاجة مفتاح</span></h3>
+          <p>الجغرافيا ومجموعات الأصناف فيهم صفوف ومفاتيح، لكن الحقائق مفيهاش مفتاح مدينة، ومفيش جدول جسر بين الصنف والمجموعة.</p>
+          <pre class="slim">vw_Geography      37,940 rows   no CityID in facts
+vw_StockGroups        10 rows   no bridge table</pre>
+        </div>
+
+        <div class="invcard">
+          <h3>جداول ومفاتيح ناقصة <span class="num add">3 + دمج</span></h3>
+          <p>العملاء والموردين أسماؤهم مدفونة جوه الحقائق، والجسر مش موجود في طبقة الذهب، ومفاتيح الموظفين مش في الحقائق.</p>
+          <pre class="slim">Customers             663 rows   not in gold views
+Suppliers              13 rows   not in gold views
+StockItemStockGroups  442 rows   bridge, not in gold views
+Employee keys              0    not in fact views</pre>
+        </div>
+
+        <div class="invcard">
+          <h3>ناقص جدول تاريخ <span class="num build">محسوب</span></h3>
+          <p>مفيش أي فيو للتاريخ بين الثمانية عشر. بيتعمل جدول محسوب جوه باور بي آي، من غير ما نلمس القاعدة.</p>
+          <pre class="slim">DimDate   1,267 days
+2013-01-01  ->  2016-06-20</pre>
+        </div>
+      </div>
+
+      <div class="callout">
+        <h3>النتيجة المهمة</h3>
+        <p>لو ربطت الفيوات الثمانية عشر لوحدها هتطلع بأربع علاقات بس، وكلها على بُعد الصنف. ده مش نموذج مجره، ده جزء منه. عشان توصل لتسع وعشرين علاقة، محتاج تلات جداول صغيرة من الطبقة الفضية، وجدول تاريخ محسوب، ومفاتيح الموظفين التلاتة تتضاف للحقائق عن طريق الدمج في باور كويري، وربطين صغيرين يخلّوا فئات العملاء ومجموعات الشراء تدخل التحليل. كل ده جوه باور بي آي.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="model">
+      <div class="sec-head"><div class="sec-num">02</div><div class="sh-txt"><span class="k">النموذج</span><h2>شكل الجداول النهائي</h2></div></div>
+      <p class="lead">ده الشكل النهائي بعد ما تخلص الخطوات: تسعة أبعاد حوالين ست حقائق، والجسر الوحيد على الجنب. فهرس الجداول فوق بيعدّد كل جدول وعدد صفوفه ومستوى صفه وعلاقاته، والمخطط تحته بيرسم الروابط نفسها. اضغط أي سطر في الفهرس عشان يثبت ويظهر لك مفاتيحه، أو اضغط أي خط في المخطط عشان تقرأ عمود الربط واتجاه الفلترة.</p>
+
+      <div class="callout teal">
+        <h3>مستوى الصف اللي اشتغلنا عليه</h3>
+        <p>كل حقيقة صفها حدث واحد مش ملخص: أسطر الطلبات <code>231,412</code> سطر ومفتاحها <code>OrderLineID</code>، وأسطر الفواتير <code>228,265</code> ومفتاحها <code>InvoiceLineID</code>، وأسطر أوامر الشراء <code>8,367</code> ومفتاحها <code>PurchaseOrderLineID</code>، وحركات المخزون <code>236,667</code> ومفتاحها <code>StockItemTransactionID</code>، ودفتر العملاء <code>97,147</code> ومفتاحه <code>CustomerTransactionID</code>، ودفتر الموردين <code>2,438</code> ومفتاحه <code>SupplierTransactionID</code>. والمفتاح الفريد في الستة بيساوي عدد الصفوف بالظبط، يعني مفيش صف مكرر ولا صف ملخّص. عشان كده أي مقياس جمع أو تكلفة بيتحسب على مستوى السطر، وأي نسبة بتعدّ كيانات زي الفواتير أو العملاء بتتحسب بعدّ مميز مش بعدّ سطور.</p>
+      </div>
+
+      <div class="deck3d" id="deck3d">
+        <div class="d3head">
+          <div class="ttl">
+            <span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
+            <span>فهرس الجداول<small>ستاشر جدول: تسعة أبعاد وست حقائق وجسر واحد — اضغط أي سطر</small></span>
+          </div>
+          <div class="s3s" role="group" aria-label="تصفية الجداول">
+            <button class="s3 on" type="button" data-s3="all" aria-pressed="true">كل الجداول</button>
+            <button class="s3" type="button" data-s3="dim" aria-pressed="false">الأبعاد</button>
+            <button class="s3" type="button" data-s3="fact" aria-pressed="false">الحقائق</button>
+            <button class="s3" type="button" data-s3="bridge" aria-pressed="false">الجسر</button>
+          </div>
+        </div>
+        <div class="stage3d" id="stage3d"></div>
+        <div class="d3panel" id="d3panel"></div>
+        <p class="d3hint">اضغط أي سطر يثبت التحديد، وتظهر تحته كل علاقاته بالمفاتيح والاتجاه، والجداول البعيدة عنه تبهت. اضغط تاني عليه أو على زر المسح عشان ترجع لكل حاجة.</p>
+      </div>
+
+      <div class="map">
+        <div class="mapbar">
+          <div class="lg">
+            <span><i></i>علاقة نشطة</span>
+            <span><i class="dash"></i>معطّلة</span>
+            <span><i class="both"></i>خط الجسر باتجاهين</span>
+            <span><i class="new"></i>علاقة ضفناها مؤخرًا</span>
+          </div>
+          <div class="lg">
+            <span><span class="dot ready"></span>جاهز من الفيوات</span>
+            <span><span class="dot add"></span>من الطبقة الفضية</span>
+            <span><span class="dot build"></span>محسوب</span>
+            <span><span class="dot merge"></span>بعد الدمج</span>
+          </div>
+        </div>
+        <div class="mapwrap">
+          <svg id="mapSvg" class="map-svg" viewBox="0 0 1240 662" role="img" aria-label="مخطط علاقات النموذج النهائي"></svg>
+        </div>
+        <p class="hint">الرقم اللي تحت اسم كل جدول هو عدد صفوفه. اضغط على أي خط علاقة عشان تشوف عمود الربط واتجاه الفلترة بين الجدولين في صندوق فوق الخط. الخطوط الزرقاء بتاعة العلاقتين اللي ضفناهم لجدول العملاء في آخر جولة، والباقي من العلاقات الأصلية. لو الشاشة صغيرة اسحب المخطط أفقيًا. واختصار لوحة المفاتيح: الإدخال يثبت التحديد، والهروب يلغيه.</p>
+        <div class="dpanel" id="dpanel"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="explore">
+      <div class="sec-head"><div class="sec-num">03</div><div class="sh-txt"><span class="k">الاستكشاف</span><h2>استكشف الربط</h2></div></div>
+      <p class="lead">اضغط على أي بُعد أو أي حقيقة، وهتشوف كل علاقاتها بالمفاتيح والاتجاه، وإيه الجاهز وإيه اللي محتاج خطوة. ولو تعرف اسم الجدول، اكتبه في البحث تحت وهتلاقيه على طول. بدّل بين وضع الفيوات لوحدها والنموذج الكامل عشان تشوف الفرق.</p>
+
+      <div class="explorer" id="explorer">
+        <div class="exhead">
+          <div class="stages" role="group" aria-label="وضع النموذج">
+            <button class="stg on" data-stage="now" type="button">الفيوات لوحدها</button>
+            <button class="stg" data-stage="full" type="button">النموذج الكامل</button>
+          </div>
+          <div class="excount"><span>علاقة متاحة:</span><b id="relCount">4</b><span>من 29</span></div>
+        </div>
+        <div class="exhint">في وضع الفيوات، العلاقات الباهتة مخطط لها لكن مش متاحة بعد.</div>
+
+        <div class="exsearch">
+          <label class="sr" for="exq">ابحث عن جدول</label>
+          <div class="exbox">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="exq" type="text" role="combobox" aria-expanded="false" aria-controls="exList" aria-autocomplete="list" placeholder="ابحث باسم الجدول أو وظيفته — أصناف، طلبات، جسر…" autocomplete="off" spellcheck="false">
+            <button class="exclear" id="exClear" type="button" aria-label="مسح البحث" hidden>مسح</button>
+          </div>
+          <ul id="exList" role="listbox" aria-label="نتائج البحث" hidden></ul>
+        </div>
+
+        <div class="plabel">الأبعاد</div>
+        <div class="picks" id="dimPicks"></div>
+
+        <div class="plabel">الحقائق</div>
+        <div class="picks" id="factPicks"></div>
+
+        <div class="hubarea" id="hubarea"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="steps">
+      <div class="sec-head"><div class="sec-num">04</div><div class="sh-txt"><span class="k">البناء</span><h2>خطوات باور بي آي</h2></div></div>
+      <p class="lead">تمانية خطوات بالترتيب، كلها جوه باور بي آي. مفيش كتابة أي استعلامات، ومفيش تعديل على القاعدة.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="snum">01</div>
+          <div>
+            <h3>استيراد الفيوات الثمانية عشر</h3>
+            <p>من الشريط الرئيسي اختار الحصول على البيانات، بعدها خادم قاعدة البيانات، واكتب اسم الخادم واسم القاعدة، واختار وضع الاستيراد مش الاستعلام المباشر. بعدها حدد الفيوات اللي تحت مخطط الذهب.</p>
+            <pre class="slim">Server:   localhost\SQLEXPRESS
+Database: SupplyChainWarehouse
+Mode:     Import
+
+gold.vw_OrderLine            gold.vw_People
+gold.vw_InvoiceLine          gold.vw_CustomerCategories
+gold.vw_PurchaseLine         gold.vw_BuyingGroups
+gold.vw_ItemMaster           gold.vw_SupplierCategories
+gold.vw_StockMovement        gold.vw_DeliveryMethods
+gold.vw_CustomerLedger       gold.vw_StockGroups
+gold.vw_SupplierLedger       gold.vw_SpecialDeals
+gold.vw_Geography            gold.vw_SystemParameters
+                             gold.vw_VehicleTemperatures
+                             gold.vw_ColdRoomTemperatures</pre>
+            <p class="hint">الفيوات كلها فيوز مش جداول، فمش هتحتاج أي معالجة للصفوف. بس تأكد إن أعمدة التواريخ اتقرأت كتاريخ والأرقام كأرقام عشرية. هتستورد الثمانية عشر كلهم هنا؛ قرار حذف جدولي الحرارة وإخفاء الأبعاد الأربعة بييجي في الخطوة 07.</p>
+            <p class="hint">بعد الاستيراد هتلاقي اسم كل جدول من الذهب جاي ببادئة السكيما ومسافة: <span dir="ltr" style="font-family:Consolas,monospace">gold vw_OrderLine</span>، وجداول سيلفر باسم <span dir="ltr" style="font-family:Consolas,monospace">silver Customers</span>. سيب الأسماء زي ما هي: مقاييس تقرير البزنس مكتوبة بالاسم الكامل ده بين علامتي اقتباس مفردة. لو قصّرت اسم جدول، لازم تعدّل مرجعه في كل مقياس داخلة فيه.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="snum">02</div>
+          <div>
+            <h3>إضافة الجداول الناقصة من الطبقة الفضية</h3>
+            <p>نفس الاتصال، بس هذه المرة من الجداول: اختار تلات جداول (اتنين أبعاد وجسر)، وجدولين مساعدين للدمج في الخطوة الرابعة. الدليل ده مش بيكتب استعلامات، إنت بس بتحدد الجداول.</p>
+            <pre class="slim">silver.Customers              -- dimension, 663 rows
+silver.Suppliers              -- dimension, 13 rows
+silver.StockItemStockGroups   -- bridge, 442 rows
+
+silver.Orders                 -- helper for merge only
+silver.Invoices               -- helper for merge only</pre>
+            <p class="hint">آخر اتنين مش هيفضلوا في النموذج؛ هيتستخدموا في الدمج وبعدها يتقفل تحميلهم.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="snum">03</div>
+          <div>
+            <h3>تجهيز بُعد الموظفين</h3>
+            <p>فيو الأشخاص فيه كل الأشخاص مش الموظفين بس. فلتر عمود الموظف على القيمة واحد، فيفضل تسعتاشر موظف بس، وكلهم موجودين في مفاتيح الطلبات والفواتير.</p>
+            <pre class="slim">vw_People
+  IsEmployee  equals  1
+  result: 19 rows
+
+columns kept:
+PersonID, FullName, PreferredName, PersonRole, IsSalesperson</pre>
+            <p class="hint">مش محتاج فلتر على المندوبين؛ العلاقة بتمشي على رقم الشخص، والموظف اللي مش مندوب هيظهر من غير صفوف حقائق.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="snum">04</div>
+          <div>
+            <h3>دمج مفاتيح الموظفين في الحقائق</h3>
+            <p>فيو أسطر الطلبات مفيهوش مفتاح المندوب ولا عامل التجهيز، وفيو الفواتير مفيهوش مفتاح المندوب. الحل دمج جدولي الطلبات والفواتير جوه باور كويري، واختيار الأعمدة الناقصة بس.</p>
+            <pre class="slim">vw_OrderLine  merge  Orders    on OrderID
+  expand: SalespersonPersonID, PickedByPersonID
+
+vw_InvoiceLine  merge  Invoices  on InvoiceID
+  expand: SalespersonPersonID
+
+join kind: Left Outer
+row count after merge:
+  vw_OrderLine     231,412   unchanged
+  vw_InvoiceLine   228,265   unchanged</pre>
+            <p class="hint">بعد الدمج، اعمل تعطيل لتحميل استعلامي الطلبات والفواتير، لأنهم مساعدين مش جزء من النموذج. لو عدد الصفوف اتغير، يبقى نوع الدمج غلط.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="snum">05</div>
+          <div>
+            <h3>إنشاء جدول التاريخ</h3>
+            <p>من تبويب النمذجة اختار جدول جديد، والصق الحساب ده. هيطلع ألف ومئتين وسبعة وستين يوم، لأن آخر تاريخ متوقع للاستلام في أوامر الشراء هو 2016-06-20، مش آخر الشهر.</p>
+            <pre>DimDate =
+ADDCOLUMNS (
+    SELECTCOLUMNS (
+        CALENDAR ( DATE ( 2013, 1, 1 ), DATE ( 2016, 6, 20 ) ),
+        "DateKey", [Date]
+    ),
+    "YearNumber", YEAR ( [DateKey] ),
+    "QuarterNumber", QUARTER ( [DateKey] ),
+    "MonthNumber", MONTH ( [DateKey] ),
+    "MonthName", FORMAT ( [DateKey], "mmmm" ),
+    "MonthYear", FORMAT ( [DateKey], "yyyy-MM" ),
+    "DayNumber", DAY ( [DateKey] ),
+    "DayName", FORMAT ( [DateKey], "dddd" ),
+    "IsWeekend", IF ( WEEKDAY ( [DateKey], 2 ) >= 6, 1, 0 )
+)</pre>
+            <p class="hint">بعد الإنشاء علّم الجدول كجدول تاريخ على عمود المفتاح، ورتّب اسم الشهر حسب رقم الشهر.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="snum">06</div>
+          <div>
+            <h3>إنشاء العلاقات</h3>
+            <p>في عرض النموذج اسحب المفتاح من البُعد للمفتاح في الحقيقة. كل العلاقات واحد لكثير واتجاه واحد، ما عدا خط الجسر الوحيد اللي هيتعمل باتجاهين. أربع علاقات بتتعمل كمعطّلة.</p>
+            <pre class="slim">-- vw_OrderLine
+DimDate[DateKey]                    -> vw_OrderLine[OrderDate]                1:*  Single    Active
+DimDate[DateKey]                    -> vw_OrderLine[ExpectedDeliveryDate]     1:*  Single    Inactive
+Customers[CustomerID]               -> vw_OrderLine[CustomerID]               1:*  Single    Active
+vw_ItemMaster[StockItemID]          -> vw_OrderLine[StockItemID]              1:*  Single    Active
+vw_People[PersonID]                 -> vw_OrderLine[SalespersonPersonID]      1:*  Single    Active
+vw_People[PersonID]                 -> vw_OrderLine[PickedByPersonID]         1:*  Single    Inactive
+
+-- vw_InvoiceLine
+DimDate[DateKey]                    -> vw_InvoiceLine[InvoiceDate]            1:*  Single    Active
+DimDate[DateKey]                    -> vw_InvoiceLine[ExpectedDeliveryDate]   1:*  Single    Inactive
+Customers[CustomerID]               -> vw_InvoiceLine[CustomerID]             1:*  Single    Active
+vw_ItemMaster[StockItemID]          -> vw_InvoiceLine[StockItemID]            1:*  Single    Active
+vw_People[PersonID]                 -> vw_InvoiceLine[SalespersonPersonID]    1:*  Single    Active
+
+-- vw_PurchaseLine
+DimDate[DateKey]                    -> vw_PurchaseLine[OrderDate]             1:*  Single    Active
+DimDate[DateKey]                    -> vw_PurchaseLine[ExpectedDeliveryDate]  1:*  Single    Inactive
+Suppliers[SupplierID]               -> vw_PurchaseLine[SupplierID]            1:*  Single    Active
+vw_ItemMaster[StockItemID]          -> vw_PurchaseLine[StockItemID]           1:*  Single    Active
+
+-- vw_StockMovement
+DimDate[DateKey]                    -> vw_StockMovement[TransactionDate]      1:*  Single    Active
+vw_ItemMaster[StockItemID]          -> vw_StockMovement[StockItemID]          1:*  Single    Active
+Customers[CustomerID]               -> vw_StockMovement[CustomerID]           1:*  Single    Active
+Suppliers[SupplierID]               -> vw_StockMovement[SupplierID]           1:*  Single    Active
+
+-- vw_CustomerLedger
+DimDate[DateKey]                    -> vw_CustomerLedger[TransactionDate]     1:*  Single    Active
+Customers[CustomerID]               -> vw_CustomerLedger[CustomerID]          1:*  Single    Active
+
+-- vw_SupplierLedger
+DimDate[DateKey]                    -> vw_SupplierLedger[TransactionDate]     1:*  Single    Active
+Suppliers[SupplierID]               -> vw_SupplierLedger[SupplierID]          1:*  Single    Active
+
+-- snowflake branches (6)
+Customers[PostalCityID]             -> vw_Geography[CityID]                   *:1  Single    Active
+Suppliers[DeliveryCityID]           -> vw_Geography[CityID]                   *:1  Single    Active
+vw_StockGroups[StockGroupID]        -> StockItemStockGroups[StockGroupID]      1:*  Single    Active
+StockItemStockGroups[StockItemID]   -> vw_ItemMaster[StockItemID]             *:1  Both      Active
+vw_CustomerCategories[CustomerCategoryID] -> Customers[CustomerCategoryID]    1:*  Single    Active
+vw_BuyingGroups[BuyingGroupID]      -> Customers[BuyingGroupID]               1:*  Single    Active</pre>
+            <p class="hint">أسماء الجداول في القوائم فوق مكتوبة مختصرة للقراءة فقط؛ في الموديل بتبقى <span dir="ltr" style="font-family:Consolas,monospace">gold vw_X</span> و<span dir="ltr" style="font-family:Consolas,monospace">silver Customers</span>، ودي الأسماء اللي بتتكتب في المقاييس بين علامتي اقتباس مفردة.</p>
+            <p class="hint">العلاقات المعطّلة بتتفعّل جوه المقياس لما تحتاج تاريخ التسليم المتوقع:</p>
+            <pre class="slim">CALCULATE (
+    [Measure],
+    USERELATIONSHIP ( DimDate[DateKey], 'gold vw_OrderLine'[ExpectedDeliveryDate] )
+)</pre>
+          </div>
+        </div>
+
+        <div class="whyrel">
+          <h3>ليه في جدولين بينهم أكتر من علاقة؟</h3>
+          <p>في النموذج أربعة أزواج من الجداول بينهم علاقتين، وده مش تكرار. البُعد الواحد بيلعب أكتر من دور في نفس الحقيقة: التاريخ مش عمود واحد، فيه تاريخ بيقيس النشاط وتاريخ بيقيس الالتزام؛ والأشخاص فيهم مندوب البيع ومن جهّز الطلب. باور بي آي بيسمح بعلاقة نشطة واحدة بس بين أي جدولين، لأن اتنين نشطين بيخلوا الفلترة غامضة، فالعلاقة التانية بتتعمل معطّلة وبتتفعّل جوه المقياس بدالة التفعيل. والأربعة المعطّلين دول هم نفسهم الخطوط المتقطعة اللي في المخطط.</p>
+          <table class="rtab">
+            <tr><th>الزوج</th><th>العلاقة النشطة</th><th>العلاقة المعطّلة</th><th>ليه الاتنين مع بعض</th></tr>
+            <tr>
+              <td><b>التاريخ وأسطر الطلبات</b></td>
+              <td>تاريخ الطلب</td>
+              <td>تاريخ التسليم المتوقع</td>
+              <td>الطلب بيحصل في يوم، والوعد بالتسليم بيبقى ليوم تاني؛ الأول بيقيس النشاط اليومي، والتاني بيقيس الالتزام بموعد التسليم.</td>
+            </tr>
+            <tr>
+              <td><b>التاريخ وأسطر الفواتير</b></td>
+              <td>تاريخ الفاتورة</td>
+              <td>تاريخ التسليم المتوقع</td>
+              <td>الفاتورة تاريخ مالي بيحدد الشهر اللي الإيراد بيتحسب فيه، والتسليم المتوقع تاريخ تشغيلي بيقيس التأخير؛ والفيو أصلاً فيه أيام التأخير ومؤشر متأخرة جاهزين.</td>
+            </tr>
+            <tr>
+              <td><b>التاريخ وأسطر الشراء</b></td>
+              <td>تاريخ أمر الشراء</td>
+              <td>تاريخ التسليم المتوقع</td>
+              <td>إمتى اشترينا مقابل إمتى المفروض يوصل، وده أساس متابعة التزام الموردين.</td>
+            </tr>
+            <tr>
+              <td><b>الأشخاص وأسطر الطلبات</b></td>
+              <td>مندوب البيع</td>
+              <td>من جهّز الطلب</td>
+              <td>مين باع ومين حضّر سؤالين مختلفين على نفس الأسطر، وفصلهم محتاج علاقتين.</td>
+            </tr>
+          </table>
+          <p class="hint">مثال التفعيل على علاقة الأشخاص:</p>
+          <pre class="slim">Picked Lines =
+CALCULATE (
+    COUNTROWS ( 'gold vw_OrderLine' ),
+    USERELATIONSHIP ( 'gold vw_People'[PersonID], 'gold vw_OrderLine'[PickedByPersonID] )
+)</pre>
+          <p class="hint">عمودا المندوب والتحضير مش موجودين في الفيو أصلاً، وبييجوا من دمج أسطر الطلبات مع رؤوس الطلبات في خطوة 04. ومينفعش تخلي الاتنين نشطين في نفس الوقت، وده سبب وجود دالة التفعيل من الأساس. وعدد العلاقات المعطّلة أربعة من تسعة وعشرين.</p>
+        </div>
+
+        <div class="step">
+          <div class="snum">07</div>
+          <div>
+            <h3>تنظيف النموذج وتحديد مصير الجداول الزيادة</h3>
+            <p>بعد ما العلاقات تخلص، كل فيو من الثمانية عشر ليه قرار واحد من تلاتة: يتوصل، يفضل مخفي، أو يتحذف من الموديل. القاعدة مش على عدد الصفوف لوحده، القاعدة على تلات شروط: فيه مفتاح يوصّل الجدول بحاجة موجودة، وفيه سؤال بزنس بيغيّر قرار، والعمود اللي هيقسم بيه عنده تنوع كفاية. اللي ينقص فيه شرط يفضل في الموديل مخفي، إلا لو كان خارج كل سؤال في اللوحة — زي جداول الحرارة — فبيتحذف هو كمان. والمكرر بيتحذف خالص.</p>
+            <p>فئات العملاء فيها 8 قيم، خمسة مستخدمين فعلاً، والـ663 عميل متوزعين 459 و58 و51 و48 و47. يعني فيه فئة كبيرة وغالبية صغيرة، وده يخليك تجاوب على طول: مين بيشتري أكتر، ومتوسط قيمة الطلب لكل فئة، وهل الفئة الكبيرة هي مصدر الإيراد الأكبر. عشان كده اتربطت بجدول العملاء.</p>
+            <p>مجموعات الشراء قيمتين بس، لكن الاتنين مستخدمين بالظبط 201 عميل لكل واحدة، والتقسيم بيجاوب سؤال جملة مقابل تجزئة في الكميات والأسعار، فاستحقت الربط برضه. العلاقتين دول هما الوحيدين اللي ضفناهم في الجولة الأخيرة، وبيظهروا في المخطط فوق بخط أزرق.</p>
+            <p>أما الباقي فمش هيديك معلومة تفرق: فئات الموردين فيها 6 موردين في فئة واحدة و7 فئات كل واحدة مورد واحد، فأي رسم هيطلع عمود طويل ونقط متساوية. وطرق التسليم 10 قيم، منها 5 مستخدمة عند الموردين و5 في أوامر الشراء، وجدول العملاء نفسه مفيهوش عمود لطريقة التسليم فمينفعش تتوصل بأهم جدول عندنا. والعروض الخاصة صفين بس، فتبقى حكاية حالة مش تحليل. وإعدادات النظام صف واحد، دي إعدادات الشركة مش بيانات. وحرارة الغرف أربع قراءات كلها في نفس اللحظة، يعني صورة واحدة من غير اتجاه زمني. وحرارة الشاحنات 65,998 قراءة لمركبة واحدة، كلها بين 3 و5 مئوية، ومفيش مفتاح يوصّلها بطلب أو صنف أو عميل، وكمان مفيش في القاعدة كلها عمود تلف أو مرتجع بسبب التلف، فمكانها شاشة مراقبة لسلسلة التبريد مش تحليل أسباب التلف. وبعد ما صفحة 08 بقت صفحة ثقة وتغطية، مفيش رسم بيستهلك الجدولين؛ فقرارهم النهائي الحذف من الموديل مش الإخفاء. أرقامهم باقية في تقرير التوصيف ومكتوبة كحدود تغطية في صفحة الثقة.</p>
+            <pre class="slim">-- relate now (2) - added last round
+vw_CustomerCategories[CustomerCategoryID] -> Customers[CustomerCategoryID]
+vw_BuyingGroups[BuyingGroupID]            -> Customers[BuyingGroupID]
+
+-- keep in model, hide in report (4)
+vw_SupplierCategories       9 rows   flat: 6 of 13 in one category
+vw_DeliveryMethods         10 rows   5 used; no key on Customers
+vw_SpecialDeals             2 rows   too few to analyse
+vw_SystemParameters         1 row    app settings, not data
+
+-- delete from model (3)
+employees                   duplicate of vw_People
+vw_ColdRoomTemperatures     4 rows   one snapshot; no page consumes it
+vw_VehicleTemperatures     66k rows  one vehicle; no key to orders</pre>
+            <p class="hint">الإخفاء من كليك يمين على الجدول واختيار إخفاء في عرض التقرير. والحذف من كليك يمين واختيار حذف من النموذج — الحذف ده بيمس الموديل بس، مش القاعدة. جدول الموظفين المكرر لازم يتحذف بدل ما يتخفي، عشان لو حد بص على عرض النموذج ميتلخبطش بينه وبين بُعد الأشخاص. وجداول الحرارة بتتحذف لأنها خارج أي سؤال في اللوحة، مش لأنها مكررة.</p>
+            <p>وبعد كده اخفي المفاتيح وأعمدة اللقطة والأسماء المكررة، عشان اللي يفتح عرض النموذج يشوف الحقائق والأبعاد بس.</p>
+            <pre class="slim">vw_ItemMaster hide:
+  StockGroupNames, SupplierName, ColorID,
+  QuantityOnHand, LastCostPrice, StockValueAtCost,
+  UnitMargin, ReorderLevel, TargetStockLevel,
+  AtOrBelowReorderLevel
+
+hide keys after relating:
+  Customers[PostalCityID], Customers[CustomerCategoryID],
+  Customers[BuyingGroupID], Suppliers[DeliveryCityID],
+  vw_ItemMaster[SupplierID], vw_StockGroups[StockGroupID]</pre>
+            <p class="hint">أعمدة اللقطة السبعة بتتغير مع الوقت، ومكانها مش بُعد الصنف. سيبها مخفية لحد ما تعمل لها جدول منفصل لو احتجت مؤشرات المخزون.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="snum">08</div>
+          <div>
+            <h3>التحقق قبل أي رسم</h3>
+            <p>قبل ما تبني أي صفحة، اتأكد من الأعداد دي جوه عرض البيانات. أي رقم مختلف معناه فلتر أو دمج أو علاقة غلط.</p>
+            <pre class="slim">vw_OrderLine        231,412
+vw_InvoiceLine      228,265
+vw_PurchaseLine       8,367
+vw_StockMovement    236,667
+vw_CustomerLedger    97,147
+vw_SupplierLedger     2,438
+---------------------------
+total               804,296
+
+DimDate               1,267
+Customers               663
+Suppliers                13
+vw_People                19
+vw_ItemMaster           227
+vw_Geography         37,940
+vw_StockGroups           10
+StockItemStockGroups    442
+vw_CustomerCategories     8
+vw_BuyingGroups           2</pre>
+            <p class="hint">بعد كده جرّب فلتر على مجموعة صنف: عدد صفوف الحقيقة لازم يقل أو يفضل زي ما هو، مينفعش يزيد.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="verify">
+      <div class="sec-head"><div class="sec-num">05</div><div class="sh-txt"><span class="k">التحقق</span><h2>قائمة التحقق</h2></div></div>
+      <p class="lead">ثلاث علامات بتقولك إن النموذج سليم، وتلاتة بتقولك فيه مشكلة. راجعهم قبل ما تسلّم.</p>
+
+      <div class="checks">
+        <div class="check"><h3>تسع وعشرون علاقة</h3><p>خمسة وعشرين بين الحقائق والأبعاد، وستة في الفروع. أربع علاقات معطّلة: تلات تواريخ استلام متوقعة، ومفتاح عامل التجهيز.</p></div>
+        <div class="check"><h3>الأرقام ما بتتغيرش</h3><p>إجمالي صفوف الحقائق 804,296 قبل أي فلتر. أي علاقة تخلّي الرقم يزيد معناها علاقة غلط أو اتجاه مزدوج في غير مكانه.</p></div>
+        <div class="check"><h3>ثلاث دوائر بس</h3><p>خط الجسر هو الوحيد اللي باتجاهين. أي خط تاني باتجاهين هيعمل مسار مضاعف بين نفس البُعد والحقيقة، والأرقام هتتضاعف.</p></div>
+        <div class="check"><h3>البُعد مش حقيقة</h3><p>الصنف والعميل والمورد والموظف جداول وصفية. أي عمود لحظي فيها زي المخزون أو القيمة مكانه جدول منفصل، مش بُعد.</p></div>
+        <div class="check"><h3>مفيش حقيقة بحقيقة</h3><p>مفيش أي علاقة مباشرة بين جدولي حقيقة. المقارنة بينهم بتحصل عن طريق الأبعاد المشتركة أو مقاييس منفصلة.</p></div>
+        <div class="check"><h3>التاريخ متصل</h3><p>جدول التاريخ متصل بست حقائق، ومعلّم كجدول تاريخ. من غيره التقسيم السنوي والربع سنوي هيبقى يدوي ومش دقيق.</p></div>
+      </div>
+
+      <div class="callout teal">
+        <h3>اختبار سريع في دقيقة</h3>
+        <p>حط مقياس مجموع قيمة سطر الطلب في بطاقة، وسجّل الرقم. بعدها ضيف فلتر على مجموعة صنف واحدة وشوف الرقم: لازم يقل أو يفضل زي ما هو. لو زاد، افتح عرض النموذج وابحث عن أي علاقة باتجاهين غير خط الجسر.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="notes">
+      <div class="sec-head"><div class="sec-num">06</div><div class="sh-txt"><span class="k">الملاحظات</span><h2>ملاحظات أخيرة</h2></div></div>
+
+      <div class="checks">
+        <div class="check"><h3>سبب نهاية التاريخ</h3><p>أبعد تاريخ متوقع للاستلام في أوامر الشراء هو 2016-06-20، وباقي البيانات بتقف عند 2016-05-31. عشان كده جدول التاريخ واخد ألف ومئتين وسبعة وستين يوم، ولو قصّرته هتفقد أسطر شراء.</p></div>
+        <div class="check"><h3>جغرافيا العميل</h3><p>جدول العملاء فيه عمود مدينة واحد، فهو اللي بيتربط بالجغرافيا. لو احتجت مدينة التوصيل الفعلية، لازم تتضاف للطبقة الفضية الأول، وده تغيير في القاعدة مش في باور بي آي.</p></div>
+        <div class="check"><h3>القيم الفاضية طبيعية</h3><p>261 عميل من غير مجموعة شراء، و99 صنف من غير لون، و10,623 سطر طلب من غير عامل تجهيز. دول أعضاء فاضية عادية في الأبعاد، مش خطأ في العلاقات.</p></div>
+        <div class="check"><h3>مجموعة فاضية</h3><p>بُعد المجموعات فيه عشرة صفوف، والجسر بيستخدم تسعة بس. سيب العاشر عشان التصنيف يفضل كامل، أو اخفيه من التقرير.</p></div>
+        <div class="check"><h3>حساب الفيوات الزيادة</h3><p>من الثمانية عشر فيو: اتنين اتوصلوا بالعميل وهما فئات العملاء ومجموعات الشراء، وأربعة اتخفوا في التقرير وهم فئات الموردين وطرق التسليم والعروض الخاصة وإعدادات النظام، وتلاتة اتحذفوا من الموديل: فيو الموظفين المكرر وجدولا حرارة المركبات والغرف. يبقى في الموديل خمسة عشر فيو، ومع جدول التاريخ المحسوب ستة عشر جدولًا. كده لكل فيو قرار مكتوب تقدر تدافع بيه.</p></div>
+        <div class="check"><h3>أعمدة اللقطة</h3><p>سبعة أعمدة في بُعد الصنف بتوصف لحظة واحدة يوم 2016-05-31. متستخدمهاش كمقاييس زمنية؛ لو محتاج مؤشرات مخزون، اعمل جدول لقطة منفصل مربوط بالصنف والتاريخ.</p></div>
+        <div class="check"><h3>وضع الاستيراد</h3><p>خليك على الاستيراد مش الاستعلام المباشر. الحجم صغير، والاستيراد بيخلي العلاقات والمقاييس أسرع، وبيسمح بجدول التاريخ المحسوب من غير أي ضغط على القاعدة.</p></div>
+      </div>
+
+      <div class="callout">
+        <h3>لو مش عايز تضيف جداول من الطبقة الفضية</h3>
+        <p>تقدر تعمل بُعد عميل وبُعد مورد بالحذف المكرر من الفيوات نفسها في باور كويري، لكنك هتخسر المدينة والفئة ومجموعة الشراء. والموظف مش هيتحل من غير مفاتيح، والجغرافيا هتفضل واقفة. عشان كده الجداول التلاتة هي الطريق الأقصر والأكمل.</p>
+      </div>
+
+      <div class="nav2">
+        <a href="#gap">العودة للتشخيص</a>
+        <a href="#model">العودة للنموذج</a>
+        <a href="#explore">العودة للربط التفاعلي</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      دليل ربط الفيوات الثمانية عشر داخل باور بي آي — طبقة الذهب في <code>SupplyChainWarehouse</code>. مفيش أي تعديل على القاعدة، وكل الإضافات بتتم من داخل باور بي آي أو من جداول موجودة أصلًا في الطبقة الفضية.
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  const NODES = {
+    date:      {name:'DimDate',            ar:'التاريخ',            rows:'1,267',   type:'dim',  status:'build', grain:'صف لكل يوم'},
+    customers: {name:'Customers',          ar:'العملاء',            rows:'663',     type:'dim',  status:'add',  grain:'صف لكل عميل'},
+    suppliers: {name:'Suppliers',          ar:'الموردين',           rows:'13',      type:'dim',  status:'add',  grain:'صف لكل مورد'},
+    item:      {name:'vw_ItemMaster',      ar:'الأصناف',            rows:'227',     type:'dim',  status:'ready', grain:'صف لكل صنف'},
+    people:    {name:'vw_People',          ar:'الموظفين',           rows:'19',      type:'dim',  status:'merge', grain:'صف لكل موظف'},
+    geo:       {name:'vw_Geography',       ar:'الجغرافيا',          rows:'37,940',  type:'dim',  status:'add',  grain:'صف لكل مدينة'},
+    groups:    {name:'vw_StockGroups',     ar:'مجموعات الأصناف',    rows:'10',      type:'dim',  status:'add',  grain:'صف لكل مجموعة أصناف'},
+    custcat:   {name:'vw_CustomerCategories', ar:'فئات العملاء',    rows:'8',       type:'dim',  status:'ready', grain:'صف لكل فئة عميل'},
+    buygroup:  {name:'vw_BuyingGroups',    ar:'مجموعات الشراء',     rows:'2',       type:'dim',  status:'ready', grain:'صف لكل مجموعة شراء'},
+    bridge:    {name:'StockItemStockGroups', ar:'جسر المجموعات',    rows:'442',     type:'dim',  status:'add',  grain:'صف لكل زوج صنف ومجموعة'},
+    order:     {name:'vw_OrderLine',       ar:'أسطر الطلبات',       rows:'231,412', type:'fact', status:'ready', grain:'صف لكل سطر طلب'},
+    invoice:   {name:'vw_InvoiceLine',     ar:'أسطر الفواتير',      rows:'228,265', type:'fact', status:'ready', grain:'صف لكل سطر فاتورة'},
+    purchase:  {name:'vw_PurchaseLine',    ar:'أسطر أوامر الشراء',  rows:'8,367',   type:'fact', status:'ready', grain:'صف لكل سطر أمر شراء'},
+    movement:  {name:'vw_StockMovement',   ar:'حركات المخزون',      rows:'236,667', type:'fact', status:'ready', grain:'صف لكل حركة مخزون'},
+    custledger:{name:'vw_CustomerLedger',  ar:'دفتر العملاء',       rows:'97,147',  type:'fact', status:'ready', grain:'صف لكل حركة في دفتر عميل'},
+    suppledger:{name:'vw_SupplierLedger',  ar:'دفتر الموردين',      rows:'2,438',   type:'fact', status:'ready', grain:'صف لكل حركة في دفتر مورد'}
+  };
+
+  const DIM_ORDER  = ['date','customers','suppliers','item','people','geo','groups','custcat','buygroup'];
+  const FACT_ORDER = ['order','invoice','purchase','movement','custledger','suppledger'];
+
+  const WHY = {
+    date:'مفيش بُعد تاريخ بين الفيوات الثمانية عشر.',
+    customers:'مفيش بُعد عملاء؛ الاسم مدفون جوه الحقائق.',
+    suppliers:'مفيش بُعد موردين؛ الاسم مدفون جوه الحقائق.',
+    people:'فيو الأشخاص موجود، لكن مفاتيح الموظفين مش في الحقائق.',
+    geo:'البُعد موجود، لكن مفيش مفتاح مدينة في الحقائق.',
+    groups:'البُعد موجود، لكن مفيش جدول جسر بين الصنف والمجموعة.',
+    custcat:'الفيو موجود بثمان صفوف، لكن الربط محتاج جدول العملاء من الطبقة الفضية.',
+    buygroup:'الفيو موجود بصفين، لكن الربط محتاج جدول العملاء من الطبقة الفضية.'
+  };
+  const HOW = {
+    date:'جدول محسوب جوه باور بي آي بالفورمولا اللي في الخطوة الخامسة.',
+    customers:'استيراد جدول العملاء من الطبقة الفضية.',
+    suppliers:'استيراد جدول الموردين من الطبقة الفضية.',
+    item:'بُعد جاهز وفيه مفتاح في أربع حقائق، فبيشتغل من غير أي إضافة.',
+    people:'فلتر الموظفين في فيو الأشخاص، ودمج مفاتيح الموظفين في حقيقتي الطلب والفاتورة.',
+    geo:'بيتفعّل بعد استيراد العملاء والموردين وربط مدينة العميل ومدينة توريد المورد.',
+    groups:'بيتفعّل بعد استيراد جدول الجسر من الطبقة الفضية.',
+    custcat:'بيتربط بالعميل على مفتاح الفئة، واحد لكثير واتجاه واحد.',
+    buygroup:'بيتربط بالعميل على مفتاح مجموعة الشراء، واحد لكثير واتجاه واحد.'
+  };
+
+  const RELS = [
+    {a:'date',b:'order',key:'DimDate[DateKey] -> vw_OrderLine[OrderDate]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'build'},
+    {a:'date',b:'order',key:'DimDate[DateKey] -> vw_OrderLine[ExpectedDeliveryDate]',card:'1:*',dir:'اتجاه واحد',st:'معطّلة',needs:'build'},
+    {a:'customers',b:'order',key:'Customers[CustomerID] -> vw_OrderLine[CustomerID]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'add'},
+    {a:'item',b:'order',key:'vw_ItemMaster[StockItemID] -> vw_OrderLine[StockItemID]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'ready'},
+    {a:'people',b:'order',key:'vw_People[PersonID] -> vw_OrderLine[SalespersonPersonID]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'merge'},
+    {a:'people',b:'order',key:'vw_People[PersonID] -> vw_OrderLine[PickedByPersonID]',card:'1:*',dir:'اتجاه واحد',st:'معطّلة',needs:'merge'},
+
+    {a:'date',b:'invoice',key:'DimDate[DateKey] -> vw_InvoiceLine[InvoiceDate]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'build'},
+    {a:'date',b:'invoice',key:'DimDate[DateKey] -> vw_InvoiceLine[ExpectedDeliveryDate]',card:'1:*',dir:'اتجاه واحد',st:'معطّلة',needs:'build'},
+    {a:'customers',b:'invoice',key:'Customers[CustomerID] -> vw_InvoiceLine[CustomerID]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'add'},
+    {a:'item',b:'invoice',key:'vw_ItemMaster[StockItemID] -> vw_InvoiceLine[StockItemID]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'ready'},
+    {a:'people',b:'invoice',key:'vw_People[PersonID] -> vw_InvoiceLine[SalespersonPersonID]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'merge'},
+
+    {a:'date',b:'purchase',key:'DimDate[DateKey] -> vw_PurchaseLine[OrderDate]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'build'},
+    {a:'date',b:'purchase',key:'DimDate[DateKey] -> vw_PurchaseLine[ExpectedDeliveryDate]',card:'1:*',dir:'اتجاه واحد',st:'معطّلة',needs:'build'},
+    {a:'suppliers',b:'purchase',key:'Suppliers[SupplierID] -> vw_PurchaseLine[SupplierID]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'add'},
+    {a:'item',b:'purchase',key:'vw_ItemMaster[StockItemID] -> vw_PurchaseLine[StockItemID]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'ready'},
+
+    {a:'date',b:'movement',key:'DimDate[DateKey] -> vw_StockMovement[TransactionDate]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'build'},
+    {a:'item',b:'movement',key:'vw_ItemMaster[StockItemID] -> vw_StockMovement[StockItemID]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'ready'},
+    {a:'customers',b:'movement',key:'Customers[CustomerID] -> vw_StockMovement[CustomerID]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'add'},
+    {a:'suppliers',b:'movement',key:'Suppliers[SupplierID] -> vw_StockMovement[SupplierID]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'add'},
+
+    {a:'date',b:'custledger',key:'DimDate[DateKey] -> vw_CustomerLedger[TransactionDate]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'build'},
+    {a:'customers',b:'custledger',key:'Customers[CustomerID] -> vw_CustomerLedger[CustomerID]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'add'},
+
+    {a:'date',b:'suppledger',key:'DimDate[DateKey] -> vw_SupplierLedger[TransactionDate]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'build'},
+    {a:'suppliers',b:'suppledger',key:'Suppliers[SupplierID] -> vw_SupplierLedger[SupplierID]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'add'},
+
+    {a:'customers',b:'geo',key:'Customers[PostalCityID] -> vw_Geography[CityID]',card:'*:1',dir:'اتجاه واحد',st:'نشطة',needs:'add'},
+    {a:'suppliers',b:'geo',key:'Suppliers[DeliveryCityID] -> vw_Geography[CityID]',card:'*:1',dir:'اتجاه واحد',st:'نشطة',needs:'add'},
+    {a:'groups',b:'bridge',key:'vw_StockGroups[StockGroupID] -> StockItemStockGroups[StockGroupID]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'add'},
+    {a:'bridge',b:'item',via:'groups',key:'StockItemStockGroups[StockItemID] -> vw_ItemMaster[StockItemID]',card:'*:1',dir:'اتجاهين',st:'نشطة',needs:'add'},
+    {a:'customers',b:'custcat',key:'vw_CustomerCategories[CustomerCategoryID] -> Customers[CustomerCategoryID]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'add',fresh:true},
+    {a:'customers',b:'buygroup',key:'vw_BuyingGroups[BuyingGroupID] -> Customers[BuyingGroupID]',card:'1:*',dir:'اتجاه واحد',st:'نشطة',needs:'add',fresh:true}
+  ];
+
+  const ST_LABEL = {ready:'جاهز', add:'محتاج جدول', merge:'محتاج دمج', build:'يتعمل في باور بي آي'};
+  let stage = 'now';
+  let focus = {type:'dim', id:'item'};
+
+  const dimPicks = document.getElementById('dimPicks');
+  const factPicks = document.getElementById('factPicks');
+  const hubarea = document.getElementById('hubarea');
+  const relCount = document.getElementById('relCount');
+
+  function avail(rel){ return stage === 'full' || rel.needs === 'ready'; }
+  function touches(rel, id){ return rel.a === id || rel.b === id || rel.via === id; }
+  function otherOf(rel, id){ return rel.a === id ? rel.b : rel.a; }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function renderPicks(){
+    dimPicks.innerHTML = DIM_ORDER.map(id => {
+      const n = NODES[id];
+      return '<button type="button" class="pk ' + (focus.type === 'dim' && focus.id === id ? 'on' : '') +
+             '" data-dim="' + id + '"><span class="dot ' + n.status + '"></span><code>' + n.name +
+             '</code><span class="ar">' + n.ar + '</span></button>';
+    }).join('');
+
+    factPicks.innerHTML = FACT_ORDER.map(id => {
+      const n = NODES[id];
+      return '<button type="button" class="pk ' + (focus.type === 'fact' && focus.id === id ? 'on' : '') +
+             '" data-fact="' + id + '"><span class="dot ready"></span><code>' + n.name +
+             '</code><span class="ar">' + n.ar + '</span></button>';
+    }).join('');
+
+    dimPicks.querySelectorAll('[data-dim]').forEach(b => b.addEventListener('click', () => {
+      focus = {type:'dim', id:b.dataset.dim}; render();
+    }));
+    factPicks.querySelectorAll('[data-fact]').forEach(b => b.addEventListener('click', () => {
+      focus = {type:'fact', id:b.dataset.fact}; render();
+    }));
+  }
+
+  function renderHub(){
+    const node = NODES[focus.id];
+    const isDim = focus.type === 'dim';
+    const rels = RELS.filter(r => touches(r, focus.id));
+    const locked = isDim && stage === 'now' && rels.length > 0 && !rels.some(avail);
+    const stCls = locked ? 'add' : (isDim ? (stage === 'full' ? 'ready' : node.status) : 'ready');
+    const stText = locked ? 'مش متاح في وضع الفيوات'
+                 : (isDim ? (stage === 'full' ? 'متاح في النموذج الكامل' : ST_LABEL[node.status]) : 'جاهزة');
+    const note = locked ? (WHY[focus.id] || 'الربط محتاج جدول من الطبقة الفضية.')
+               : (isDim ? HOW[focus.id]
+               : (stage === 'full' ? 'كل علاقاتها متاحة في النموذج الكامل.'
+                                   : 'في وضع الفيوات علاقة الصنف بس شغالة؛ باقي العلاقات محتاجة الإضافات.'));
+
+    let html = '<div class="hub">' +
+      '<span class="htag">' + (isDim ? 'بُعد' : 'حقيقة') + '</span>' +
+      '<code class="big">' + node.name + '</code>' +
+      '<div class="hsub">' + node.ar + ' — ' + node.rows + ' صف · ' + node.grain + '</div>' +
+      '<span class="st ' + stCls + '">' + stText + '</span>' +
+      '<p class="hnote">' + note + '</p>' +
+      '</div>';
+
+    if(!rels.length){
+      html += '<div class="empty">مفيش علاقات لهذا العنصر.</div>';
+      return html;
+    }
+
+    html += '<div class="spokes">' + rels.map(r => {
+      const on = avail(r);
+      const otherId = otherOf(r, focus.id);
+      const other = NODES[otherId] || {name:otherId, ar:'', type:'dim'};
+      const stateCls = r.st === 'نشطة' ? '' : 'off';
+      const typeLabel = other.type === 'fact' ? 'حقيقة' : otherId === 'bridge' ? 'جسر' : 'بُعد';
+      const lockNote = on ? '' : 'مش متاحة الآن — ' + (r.needs === 'build' ? 'محتاجة جدول التاريخ' : r.needs === 'merge' ? 'محتاجة دمج مفاتيح الموظفين' : 'محتاجة جدول من الطبقة الفضية');
+      return '<div class="spoke ' + (on ? '' : 'lock') + '">' +
+        '<div class="shead">' +
+          '<div class="who"><code>' + other.name + '</code><span>' + typeLabel + '</span></div>' +
+          '<div class="meta"><code>' + r.card + '</code><span>' + r.dir + '</span><b class="' + stateCls + '">' + r.st + '</b></div>' +
+        '</div>' +
+        '<div class="k">' + esc(r.key) + '</div>' +
+        (on ? '' : '<div class="locked-note">' + lockNote + '</div>') +
+      '</div>';
+    }).join('') + '</div>';
+
+    return html;
+  }
+
+  function render(){
+    document.querySelectorAll('.stg').forEach(b => b.classList.toggle('on', b.dataset.stage === stage));
+    renderPicks();
+    relCount.textContent = RELS.filter(avail).length;
+    hubarea.innerHTML = renderHub();
+  }
+
+  document.querySelectorAll('.stg').forEach(b => b.addEventListener('click', () => {
+    stage = b.dataset.stage;
+    render();
+  }));
+
+  render();
+
+  /* ---------- live table search ---------- */
+  const exq = document.getElementById('exq');
+  const exClear = document.getElementById('exClear');
+  const exList = document.getElementById('exList');
+  const KINDLABEL = {dim:'بُعد', fact:'حقيقة', bridge:'جسر'};
+  const norm = s => String(s).toLowerCase()
+    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/[\u064B-\u0652]/g,'').replace(/\u0640/g,'');
+  const SEARCH_INDEX = Object.keys(NODES).map(id => {
+    const n = NODES[id], kind = id === 'bridge' ? 'bridge' : n.type;
+    return {id:id, kind:kind, hay:norm(n.name + ' ' + n.ar + ' ' + KINDLABEL[kind] + ' ' + id.replace(/_/g,' '))};
+  });
+  let hits = [], activeHit = -1;
+  function closeList(){
+    if(!exList) return;
+    exList.hidden = true;
+    exq.setAttribute('aria-expanded','false');
+    exq.removeAttribute('aria-activedescendant');
+    activeHit = -1;
+  }
+  function paintList(){
+    exq.setAttribute('aria-expanded','true');
+    exList.innerHTML = hits.map((h,i) => {
+      const n = NODES[h.id];
+      return '<li role="option" id="exo-' + h.id + '" data-ex="' + h.id + '" aria-selected="' + (i === activeHit) + '">' +
+        '<span class="exk">' + KINDLABEL[h.kind] + '</span>' +
+        '<code>' + n.name + '</code>' +
+        '<span class="exar">' + n.ar + '</span>' +
+        '<span class="exr">' + n.rows + '</span></li>';
+    }).join('') || '<li class="exnone" role="presentation">مفيش جدول بالاسم ده.</li>';
+    exList.hidden = false;
+    if(activeHit >= 0) exq.setAttribute('aria-activedescendant','exo-' + hits[activeHit].id);
+    else exq.removeAttribute('aria-activedescendant');
+  }
+  function pickHit(i){
+    if(i < 0 || i >= hits.length) return;
+    const h = hits[i];
+    focus = {type:h.kind === 'fact' ? 'fact' : 'dim', id:h.id};
+    render();
+    exq.value = NODES[h.id].name;
+    exClear.hidden = false;
+    closeList();
+    hubarea.scrollIntoView({block:'nearest'});
+  }
+  function runSearch(){
+    const q = norm(exq.value.trim());
+    exClear.hidden = !q;
+    if(!q){ hits = []; closeList(); return; }
+    hits = SEARCH_INDEX.filter(x => x.hay.indexOf(q) >= 0).slice(0, 7);
+    activeHit = hits.length ? 0 : -1;
+    paintList();
+  }
+  if(exq){
+    exq.addEventListener('input', runSearch);
+    exq.addEventListener('focus', () => { if(exq.value.trim()) runSearch(); });
+    exq.addEventListener('keydown', e => {
+      if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+        if(!hits.length) return;
+        e.preventDefault();
+        activeHit = (activeHit + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
+        paintList();
+        const opt = document.getElementById('exo-' + hits[activeHit].id);
+        if(opt) opt.scrollIntoView({block:'nearest'});
+      } else if(e.key === 'Enter'){
+        if(!exList.hidden && activeHit >= 0){ e.preventDefault(); pickHit(activeHit); }
+      } else if(e.key === 'Escape'){
+        closeList();
+      }
+    });
+    exList.addEventListener('mousedown', e => {
+      const li = e.target.closest ? e.target.closest('[data-ex]') : null;
+      if(!li) return;
+      e.preventDefault();
+      pickHit(hits.findIndex(h => h.id === li.dataset.ex));
+    });
+    exClear.addEventListener('click', () => {
+      exq.value = ''; hits = []; exClear.hidden = true; closeList(); exq.focus();
+    });
+    document.addEventListener('click', e => {
+      if(!exList.hidden && e.target.closest && !e.target.closest('.exsearch')) closeList();
+    });
+  }
+
+  /* ---------- final model map ---------- */
+  const POS = {
+    date:      {x:470, y: 14, w:300, h:60},
+    custcat:   {x: 30, y: 22, w:200, h:60},
+    buygroup:  {x: 30, y:112, w:200, h:60},
+    customers: {x: 30, y:210, w:200, h:60},
+    suppliers: {x: 30, y:370, w:200, h:60},
+    geo:       {x: 30, y:530, w:200, h:60},
+    people:    {x:1010, y:180, w:200, h:60},
+    groups:    {x:1010, y:330, w:200, h:60},
+    bridge:    {x:1010, y:450, w:200, h:60},
+    item:      {x:470, y:570, w:200, h:60},
+    order:     {x:280, y:150, w:210, h:62},
+    invoice:   {x:650, y:150, w:210, h:62},
+    purchase:  {x:280, y:300, w:210, h:62},
+    movement:  {x:650, y:300, w:210, h:62},
+    custledger:{x:280, y:450, w:210, h:62},
+    suppledger:{x:650, y:450, w:210, h:62}
+  };
+  const DOT = {ready:'#1f7a5a', add:'#96690f', merge:'#a8412f', build:'#5b4a9e'};
+  const ST  = {ready:'جاهز', add:'فضي', build:'محسوب', merge:'مدموج'};
+  const GUT  = [16, 255, 570, 935, 1226];
+  const LANE = [112, 256, 406, 540, 650];
+  const svgMap = document.getElementById('mapSvg');
+  const dpanel = document.getElementById('dpanel');
+  let pinned = null, hoverId = null, hoverRel = null, pinnedRel = null;
+
+  function midX(id){ return POS[id].x + POS[id].w/2; }
+  function midY(id){ return POS[id].y + POS[id].h/2; }
+  function insidePt(pt, r){
+    return pt.x > r.x && pt.x < r.x + r.w && pt.y > r.y && pt.y < r.y + r.h;
+  }
+  function hitsRect(x1,y1,x2,y2,r,pad){
+    const a = r.x - pad, b = r.x + r.w + pad, c = r.y - pad, d = r.y + r.h + pad;
+    let t0 = 0, t1 = 1;
+    const dx = x2 - x1, dy = y2 - y1;
+    const ps = [-dx, dx, -dy, dy], qs = [x1 - a, b - x1, y1 - c, d - y1];
+    for(let k = 0; k < 4; k++){
+      if(Math.abs(ps[k]) < 1e-9){ if(qs[k] < 0) return false; continue; }
+      const t = qs[k] / ps[k];
+      if(ps[k] < 0){ if(t > t1) return false; if(t > t0) t0 = t; }
+      else { if(t < t0) return false; if(t < t1) t1 = t; }
+    }
+    return true;
+  }
+  function edgeOf(id, tx, ty){
+    const p = POS[id], xc = midX(id), yc = midY(id);
+    const dx = tx - xc, dy = ty - yc;
+    if(!dx && !dy) return {x:xc, y:yc};
+    const t = Math.min(dx ? (p.w / 2) / Math.abs(dx) : Infinity,
+                       dy ? (p.h / 2) / Math.abs(dy) : Infinity);
+    return {x:xc + dx * t, y:yc + dy * t};
+  }
+  function candidates(a, b){
+    const A = {x:midX(a), y:midY(a)}, B = {x:midX(b), y:midY(b)};
+    const out = [[A,{x:A.x,y:B.y},B], [A,{x:B.x,y:A.y},B]];
+    GUT.forEach(g => out.push([A,{x:g,y:A.y},{x:g,y:B.y},B]));
+    LANE.forEach(l => out.push([A,{x:A.x,y:l},{x:B.x,y:l},B]));
+    GUT.forEach(g => LANE.forEach(l =>
+      out.push([A,{x:g,y:A.y},{x:g,y:l},{x:B.x,y:l},B])));
+    LANE.forEach(l => GUT.forEach(g =>
+      out.push([A,{x:A.x,y:l},{x:g,y:l},{x:g,y:B.y},B])));
+    return out;
+  }
+  function trimRoute(list, a, b){
+    const pts = [];
+    list.forEach(pt => {
+      const l = pts[pts.length - 1];
+      if(!l || Math.abs(l.x - pt.x) > 0.01 || Math.abs(l.y - pt.y) > 0.01) pts.push({x:pt.x, y:pt.y});
+    });
+    if(pts.length < 2) return null;
+    const s = edgeOf(a, pts[1].x, pts[1].y);
+    const e = edgeOf(b, pts[pts.length - 2].x, pts[pts.length - 2].y);
+    const inner = pts.slice(1, -1);
+    for(const pt of inner){
+      if(insidePt(pt, POS[a]) || insidePt(pt, POS[b])) return null;
+    }
+    const route = [s].concat(inner, [e]);
+    if(Math.hypot(e.x - s.x, e.y - s.y) < 1) return null;
+    for(let i = 0; i < route.length - 1; i++){
+      const p = route[i], q = route[i+1];
+      if(Math.hypot(q.x - p.x, q.y - p.y) < 0.6) continue;
+      for(const id in POS){
+        if(id === a || id === b) continue;
+        if(hitsRect(p.x, p.y, q.x, q.y, POS[id], -1)) return null;
+      }
+    }
+    return route;
+  }
+  function roundD(pts, r){
+    r = r || 11;
+    let d = 'M' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+    for(let i = 1; i < pts.length - 1; i++){
+      const p = pts[i], pa = pts[i-1], pb = pts[i+1];
+      const l1 = Math.hypot(p.x - pa.x, p.y - pa.y), l2 = Math.hypot(pb.x - p.x, pb.y - p.y);
+      const rr = Math.min(r, l1 / 2, l2 / 2);
+      if(rr < 0.6){ d += ' L' + p.x.toFixed(1) + ' ' + p.y.toFixed(1); continue; }
+      const q1 = {x:p.x + (pa.x - p.x) / l1 * rr, y:p.y + (pa.y - p.y) / l1 * rr};
+      const q2 = {x:p.x + (pb.x - p.x) / l2 * rr, y:p.y + (pb.y - p.y) / l2 * rr};
+      d += ' L' + q1.x.toFixed(1) + ' ' + q1.y.toFixed(1) +
+           ' Q' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ' ' + q2.x.toFixed(1) + ' ' + q2.y.toFixed(1);
+    }
+    const z = pts[pts.length - 1];
+    d += ' L' + z.x.toFixed(1) + ' ' + z.y.toFixed(1);
+    return d;
+  }
+  function rectDist(pt, r){
+    const dx = Math.max(r.x - pt.x, 0, pt.x - (r.x + r.w));
+    const dy = Math.max(r.y - pt.y, 0, pt.y - (r.y + r.h));
+    return Math.hypot(dx, dy);
+  }
+  function snapEnd(pts, id, atStart){
+    const p = atStart ? pts[0] : pts[pts.length - 1];
+    const q = atStart ? pts[1] : pts[pts.length - 2];
+    const r = POS[id];
+    if(rectDist(p, r) < 0.6) return;
+    if(Math.abs(q.y - p.y) < 0.5){
+      p.x = q.x < r.x + r.w / 2 ? r.x : r.x + r.w;
+    } else {
+      p.y = q.y < r.y + r.h / 2 ? r.y : r.y + r.h;
+    }
+  }
+  function twinRoute(route, a, b){
+    let idx = 0, longest = -1;
+    for(let i = 0; i < route.length - 1; i++){
+      const L = Math.hypot(route[i+1].x - route[i].x, route[i+1].y - route[i].y);
+      if(L > longest){ longest = L; idx = i; }
+    }
+    const horiz = Math.abs(route[idx+1].y - route[idx].y) < 0.5;
+    const opts = horiz ? [{x:0,y:7},{x:0,y:-7}] : [{x:7,y:0},{x:-7,y:0}];
+    let out = null, gapMin = Infinity;
+    opts.forEach(v => {
+      const pts = route.map(p => ({x:p.x + v.x, y:p.y + v.y}));
+      const gap = rectDist(pts[0], POS[a]) + rectDist(pts[pts.length - 1], POS[b]);
+      if(gap < gapMin){ gapMin = gap; out = pts; }
+    });
+    snapEnd(out, a, true);
+    snapEnd(out, b, false);
+    return out;
+  }
+
+  function mapPanel(id){
+    if(!id){
+      const act = RELS.filter(r => r.st === 'نشطة').length;
+      const nTab = Object.keys(NODES).length;
+      dpanel.innerHTML = '<div class="dhead"><b>النموذج كله</b><span>' + nTab + ' جدول وكل العلاقات بينهم في نظرة واحدة</span></div>' +
+        '<div class="mstats">' +
+          '<span class="ms"><b>' + nTab + '</b> جدول</span>' +
+          '<span class="ms"><b>' + RELS.length + '</b> علاقة</span>' +
+          '<span class="ms"><b>' + act + '</b> نشطة</span>' +
+          '<span class="ms"><b>' + (RELS.length - act) + '</b> معطّلة</span>' +
+        '</div>' +
+        '<p class="hint" style="margin:0">مرّر المؤشر على أي بطاقة عشان روابطها تنوّر، أو اضغط على أي خط علاقة عشان تشوف عمود الربط واتجاهه هنا.</p>';
+      return;
+    }
+    const node = NODES[id];
+    const rels = RELS.filter(r => touches(r, id));
+    dpanel.innerHTML = '<div class="dhead"><b>روابط</b><code>' + node.name + '</code><span>' +
+      rels.length + ' علاقة</span><button type="button" id="clearSel">إلغاء التحديد</button></div>' +
+      '<div class="dgrid">' + rels.map(r => {
+        const otherId = r.a === id ? r.b : r.a;
+        const other = NODES[otherId] || {name:otherId, ar:'', type:'dim'};
+        const typeLabel = otherId === 'bridge' ? 'جسر' : (other.type === 'fact' ? 'حقيقة' : 'بُعد');
+        const cls = r.st === 'نشطة' ? '' : 'off';
+        return '<div class="spoke">' +
+          '<div class="shead">' +
+            '<div class="who"><code>' + other.name + '</code><span>' + typeLabel + '</span></div>' +
+            '<div class="meta"><code>' + r.card + '</code><span>' + r.dir + '</span><b class="' + cls + '">' + r.st + '</b></div>' +
+          '</div>' +
+          '<div class="k">' + esc(r.key) + '</div>' +
+        '</div>';
+      }).join('') + '</div>';
+    const btn = document.getElementById('clearSel');
+    if(btn) btn.addEventListener('click', () => { pinned = null; hoverId = null; paintMap(); });
+  }
+
+  function arrowPoly(p, th, col){
+    const c = Math.cos(th), s = Math.sin(th), L = 7, W = 6;
+    const tip = {x:p.x + c*L, y:p.y + s*L};
+    const b1 = {x:p.x - c*5 - s*W, y:p.y - s*5 + c*W};
+    const b2 = {x:p.x - c*5 + s*W, y:p.y - s*5 - c*W};
+    return '<path d="M' + tip.x.toFixed(1) + ' ' + tip.y.toFixed(1) +
+           ' L' + b1.x.toFixed(1) + ' ' + b1.y.toFixed(1) +
+           ' L' + b2.x.toFixed(1) + ' ' + b2.y.toFixed(1) + ' Z" fill="' + col + '" opacity=".95"/>';
+  }
+
+  function drawRelOverlay(i){
+    const g = document.getElementById('gRel');
+    if(!g) return;
+    g.innerHTML = '';
+    if(i === null) return;
+    const r = RELS[i];
+    const pathEl = svgMap.querySelector('.tlink[data-i="' + i + '"]');
+    if(!pathEl) return;
+    const L = pathEl.getTotalLength();
+    const at = t => pathEl.getPointAtLength(L * t);
+    const ang = t => {
+      const a = at(Math.max(0, t - .004)), b = at(Math.min(1, t + .004));
+      return Math.atan2(b.y - a.y, b.x - a.x);
+    };
+    const oneSide = r.card === '1:*' ? r.a : (r.card === '*:1' ? r.b : null);
+    const col = r.dir === 'اتجاهين' ? '#1f7a5a' : (r.st === 'معطّلة' ? '#96690f' : '#1f4e8c');
+    const boxCls = r.dir === 'اتجاهين' ? 'bth' : (r.st === 'معطّلة' ? 'off' : '');
+
+    let arrows = '';
+    if(r.dir === 'اتجاهين'){
+      arrows += arrowPoly(at(.40), ang(.40), col) + arrowPoly(at(.60), ang(.60) + Math.PI, col);
+    } else {
+      const th = ang(.55) + (oneSide === r.a ? 0 : Math.PI);
+      arrows += arrowPoly(at(.55), th, col);
+    }
+
+    const parts = r.key.split(' -> ');
+    const top = r.card === '*:1' ? parts[1] : parts[0];
+    const bottom = r.card === '*:1' ? parts[0] : parts[1];
+    const txt = (r.card === '1:*' ? 'واحد لكثير' : 'كثير لواحد') + ' — ' + r.dir + ' — ' + r.st;
+    const wid = Math.min(460, Math.max(184, Math.max(top.length, bottom.length) * 5.95 + 24));
+    const hei = 56;
+    const mid = at(.5);
+    const pathPts = [];
+    for(let s = 0; s <= L; s += Math.max(5, L / 90)) pathPts.push(pathEl.getPointAtLength(s));
+    const findSpot = (gap, rngX, rngY) => {
+      let best = null, bestD = Infinity;
+      for(let dy = -rngY; dy <= rngY; dy += 14){
+        for(let dx = -rngX; dx <= rngX; dx += 16){
+          const x = mid.x - wid / 2 + dx, y = mid.y - hei / 2 + dy;
+          if(x < 8 || y < 8 || x + wid > 1232 || y + hei > 654) continue;
+          let hit = false;
+          for(const id in POS){
+            const r2 = POS[id];
+            if(x - gap < r2.x + r2.w && x + wid + gap > r2.x &&
+               y - gap < r2.y + r2.h && y + hei + gap > r2.y){ hit = true; break; }
+          }
+          if(hit) continue;
+          let onPath = false;
+          for(const q of pathPts){
+            if(q.x > x - gap && q.x < x + wid + gap && q.y > y - gap && q.y < y + hei + gap){ onPath = true; break; }
+          }
+          const d = dx * dx + dy * dy + (onPath ? 1e7 : 0);
+          if(d < bestD){ bestD = d; best = {x:x, y:y}; }
+        }
+      }
+      return best;
+    };
+    let best = findSpot(4, 224, 180) || findSpot(0, 240, 200) || findSpot(0, 620, 400);
+    if(!best){ g.innerHTML = arrows; return; }
+    const lx = best.x, ly = best.y;
+
+    const ax = Math.max(lx, Math.min(lx + wid, mid.x));
+    const ay = Math.max(ly, Math.min(ly + hei, mid.y));
+    const lead = (Math.abs(ax - mid.x) > 1 || Math.abs(ay - mid.y) > 1)
+      ? '<line x1="' + mid.x.toFixed(1) + '" y1="' + mid.y.toFixed(1) + '" x2="' + ax.toFixed(1) +
+        '" y2="' + ay.toFixed(1) + '" stroke="' + col + '" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/>'
+      : '';
+
+    g.innerHTML = lead + arrows +
+      '<g class="relbox" transform="translate(' + lx.toFixed(1) + ',' + ly.toFixed(1) + ')">' +
+        '<rect class="' + boxCls + '" width="' + wid.toFixed(1) + '" height="' + hei + '" rx="3" filter="url(#cardshadow)"/>' +
+        '<text class="rl1" x="11" y="18">' + esc(top) + '</text>' +
+        '<line class="rlb1" x1="11" y1="24" x2="' + (wid - 11).toFixed(1) + '" y2="24"/>' +
+        '<text class="rl2" x="11" y="35.5">' + esc(bottom) + '</text>' +
+        '<line class="rlb1" x1="11" y1="41.5" x2="' + (wid - 11).toFixed(1) + '" y2="41.5"/>' +
+        '<text class="rlar" x="' + (wid - 11).toFixed(1) + '" y="52">' + txt + '</text>' +
+      '</g>';
+  }
+
+  function mapPanelRel(i){
+    const r = RELS[i];
+    const A = NODES[r.a] || {name:r.a, ar:''}, B = NODES[r.b] || {name:r.b, ar:''};
+    const one = r.card === '1:*' ? A : B, many = r.card === '1:*' ? B : A;
+    const dirNote = r.dir === 'اتجاهين'
+      ? 'الفلتر بيمشي في الاتجاهين: من جانب الواحد للمتعدد ومن المتعدد للواحد.'
+      : 'الفلتر بيمشي في اتجاه واحد: من جانب الواحد لجانب المتعدد بس.';
+    const stNote = r.st === 'معطّلة'
+      ? ' العلاقة معطّلة، وبتتفعّل جوه مقياس بدالة تفعيل العلاقة اللي في خطوة إنشاء العلاقات.'
+      : ' العلاقة نشطة وبتشتغل تلقائي في أي رسم.';
+    const newNote = r.fresh
+      ? ' العلاقة دي من الإضافات الأخيرة على النموذج، عشان فلتر الفئة ومجموعة الشراء يوصل لجدول العملاء.' : '';
+    dpanel.innerHTML = '<div class="dhead"><b>العلاقة المحددة</b><code>' + r.card + '</code><span>' +
+      r.dir + ' — ' + r.st + '</span><button type="button" id="clearSel">إلغاء التحديد</button></div>' +
+      '<div class="dgrid" style="grid-template-columns:1fr"><div class="spoke">' +
+        '<div class="shead">' +
+          '<div class="who"><code>' + one.name + '</code><span>الجانب الواحد — ' + one.ar + '</span></div>' +
+          '<div class="meta"><code>' + r.card + '</code><span>' + r.dir + '</span><b class="' + (r.st === 'نشطة' ? '' : 'off') + '">' + r.st + '</b></div>' +
+        '</div>' +
+        '<div class="k">' + esc(r.key) + '</div>' +
+        '<div class="who" style="margin-top:7px"><code>' + many.name + '</code><span>الجانب المتعدد — ' + many.ar + '</span></div>' +
+        '<div class="locked-note" style="color:#7a5a14;font-size:11px">' + dirNote + stNote + newNote + '</div>' +
+      '</div></div>';
+    const btn = document.getElementById('clearSel');
+    if(btn) btn.addEventListener('click', () => { pinnedRel = null; hoverRel = null; paintMap(); });
+  }
+
+  function paintMap(){
+    const relIdx = hoverRel !== null ? hoverRel : pinnedRel;
+    const id = relIdx === null ? (hoverId || pinned) : null;
+    const rel = relIdx === null ? null : RELS[relIdx];
+
+    svgMap.querySelectorAll('.tcard').forEach(g => {
+      const gid = g.dataset.id;
+      const near = !!rel && (gid === rel.a || gid === rel.b);
+      g.classList.toggle('hot', gid === id);
+      g.classList.toggle('near', near);
+      g.classList.toggle('dimmed', rel ? !near : (!!id && gid !== id));
+    });
+    svgMap.querySelectorAll('.tlink').forEach(p => {
+      const i = +p.dataset.i, r = RELS[i];
+      const on = relIdx !== null ? (i === relIdx) : (!!id && touches(r, id));
+      p.classList.toggle('lit', on);
+      p.classList.toggle('faded', relIdx !== null ? i !== relIdx : (!!id && !on));
+    });
+    svgMap.querySelectorAll('.thalo').forEach(p => {
+      const i = +p.dataset.i, r = RELS[i];
+      p.classList.toggle('lit', relIdx !== null ? i === relIdx : (!!id && touches(r, id)));
+    });
+    drawRelOverlay(relIdx);
+    if(relIdx !== null) mapPanelRel(relIdx); else mapPanel(id);
+  }
+
+  function buildMap(){
+    let links = '';
+    const pairRoute = {};
+    RELS.forEach((r, i) => {
+      const key = [r.a, r.b].sort().join('|');
+      if(!pairRoute[key]){
+        let best = null, bestScore = Infinity;
+        candidates(r.a, r.b).forEach(c => {
+          const pts = trimRoute(c, r.a, r.b);
+          if(!pts) return;
+          let len = 0, bends = 0;
+          for(let k = 0; k < pts.length - 1; k++){
+            len += Math.hypot(pts[k+1].x - pts[k].x, pts[k+1].y - pts[k].y);
+            if(k > 0) bends++;
+          }
+          const score = len + bends * 40;
+          if(score < bestScore){ bestScore = score; best = pts; }
+        });
+        pairRoute[key] = {pts:best, used:false};
+      }
+      const pr = pairRoute[key];
+      let pts = pr.pts;
+      if(pts && pr.used) pts = twinRoute(pts, r.a, r.b);
+      pr.used = true;
+      if(!pts) pts = [{x:midX(r.a), y:midY(r.a)}, {x:midX(r.b), y:midY(r.b)}];
+      const mods = (r.st === 'معطّلة' ? ' inactive' : '') + (r.dir === 'اتجاهين' ? ' both' : '') + (r.fresh ? ' fresh' : '');
+      const d = roundD(pts);
+      links += '<path class="thalo' + mods + '" data-i="' + i + '" d="' + d + '"/>' +
+               '<path class="tlink' + mods + '" data-i="' + i + '" d="' + d + '"><title>' +
+               esc(r.key) + '</title></path>' +
+               '<path class="thit" data-i="' + i + '" d="' + d + '"/>';
+    });
+
+    let cards = '';
+    Object.keys(POS).forEach(id => {
+      const p = POS[id], n = NODES[id];
+      const kind = id === 'bridge' ? 'bridge' : (n.type === 'fact' ? 'fact' : 'dim');
+      const col = DOT[n.status];
+      const kindCol = kind === 'fact' ? '#b4562f' : (kind === 'bridge' ? '#5c6b33' : '#1f4e8c');
+      const kdl = kind === 'fact' ? 'FACT' : (kind === 'bridge' ? 'BRIDGE' : 'DIM');
+      const ic = kind === 'fact'
+        ? '<path d="M2 9V6 M6 9V3 M10 9V7" fill="none" stroke-width="2" stroke-linecap="round"/>'
+        : kind === 'bridge'
+          ? '<path d="M3 9 L9 3" fill="none" stroke-width="1.4"/><circle cx="2.6" cy="9.4" r="1.6"/><circle cx="9.4" cy="2.6" r="1.6"/>'
+          : '<circle cx="3" cy="3" r="1.5"/><circle cx="9" cy="3" r="1.5"/><circle cx="3" cy="8.5" r="1.5"/><circle cx="9" cy="8.5" r="1.5"/>';
+      const icy = kindCol;
+      const cx = p.x + p.w - 69, cy = p.y + 8;
+      cards += '<g class="tcard ' + kind + '" data-id="' + id + '" tabindex="0" role="button" aria-label="' + n.name + '">' +
+        '<title>' + n.name + ' — ' + n.rows + '</title>' +
+        '<rect class="body" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h +
+          '" rx="3" filter="url(#cardshadow)"/>' +
+        '<rect class="gloss" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="3" fill="url(#gloss)"/>' +
+        '<path d="M' + (p.x + 12) + ' ' + (p.y + 3) + ' h' + (p.w - 24) + '" stroke="' + kindCol +
+          '" stroke-width="3" stroke-linecap="round" opacity=".95"/>' +
+        '<g class="ic" transform="translate(' + (p.x + 13) + ',' + (p.y + 9) + ')" fill="' + icy + '" stroke="' + icy + '">' + ic + '</g>' +
+        '<text class="kd" x="' + (p.x + 32) + '" y="' + (p.y + 18) + '">' + kdl + '</text>' +
+        '<rect class="chip" x="' + cx + '" y="' + cy + '" width="56" height="14" rx="7" fill="' + col + '" fill-opacity=".12"/>' +
+        '<circle cx="' + (cx + 9) + '" cy="' + (cy + 7) + '" r="2.3" fill="' + col + '"/>' +
+        '<text class="chipt" x="' + (cx + 33) + '" y="' + (cy + 10.2) + '" fill="' + col + '">' + ST[n.status] + '</text>' +
+        '<text class="nm" x="' + (p.x + 13) + '" y="' + (p.y + 40) + '">' + n.name + '</text>' +
+        '<text class="rw" x="' + (p.x + 13) + '" y="' + (p.y + 54) + '">' + n.rows + '</text>' +
+        '<text class="ar" x="' + (p.x + p.w - 13) + '" y="' + (p.y + 54) + '">' + n.ar + '</text>' +
+      '</g>';
+    });
+
+    const defs = '<defs>' +
+      '<filter id="cardshadow" x="-20%" y="-20%" width="140%" height="160%">' +
+        '<feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#5a4a2f" flood-opacity=".1"/>' +
+      '</filter>' +
+      '<filter id="halo" x="-30%" y="-30%" width="160%" height="160%">' +
+        '<feGaussianBlur stdDeviation="3.2"/>' +
+      '</filter>' +
+      '<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#ffffff" stop-opacity=".07"/>' +
+        '<stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>' +
+      '</linearGradient>' +
+      '<pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">' +
+        '<circle cx="1.3" cy="1.3" r="1.15" fill="rgba(31,78,140,.10)"/>' +
+      '</pattern>' +
+      '<linearGradient id="gdim" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#eaf0f8"/><stop offset="1" stop-color="#f8fbff"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="gfact" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#fbeee7"/><stop offset="1" stop-color="#fffaf6"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="gbridge" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#f2f3e7"/><stop offset="1" stop-color="#fbfbf5"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="ghot" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#e2ecfa"/><stop offset="1" stop-color="#f4f9ff"/>' +
+      '</linearGradient>' +
+    '</defs>';
+
+    svgMap.innerHTML = defs +
+      '<rect class="bggrid" width="1240" height="662" fill="url(#dotgrid)"/>' +
+      '<g id="gLinks">' + links + '</g><g id="gCards">' + cards + '</g>' +
+      '<g id="gRel" pointer-events="none"></g>';
+
+    svgMap.querySelectorAll('.tcard').forEach(g => {
+      const id = g.dataset.id;
+      g.addEventListener('mouseenter', () => { hoverId = id; paintMap(); });
+      g.addEventListener('mouseleave', () => { if(hoverId === id){ hoverId = null; paintMap(); } });
+      g.addEventListener('click', () => {
+        pinnedRel = null; hoverRel = null;
+        pinned = pinned === id ? null : id; hoverId = null; paintMap();
+      });
+      g.addEventListener('keydown', e => {
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          pinnedRel = null; hoverRel = null;
+          pinned = pinned === id ? null : id;
+          hoverId = null;
+          paintMap();
+        }
+      });
+    });
+
+    svgMap.querySelectorAll('.thit').forEach(p => {
+      const i = +p.dataset.i;
+      p.addEventListener('mouseenter', () => { hoverRel = i; paintMap(); });
+      p.addEventListener('mouseleave', () => { if(hoverRel === i){ hoverRel = null; paintMap(); } });
+      p.addEventListener('click', e => {
+        e.stopPropagation();
+        pinnedRel = pinnedRel === i ? null : i;
+        pinned = null; hoverId = null; hoverRel = null;
+        paintMap();
+      });
+    });
+
+    svgMap.addEventListener('click', e => {
+      if(e.target === svgMap || (e.target.classList && e.target.classList.contains('bggrid'))){
+        pinned = null; hoverId = null; pinnedRel = null; hoverRel = null;
+        paintMap();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && (pinned || hoverId || pinnedRel !== null || hoverRel !== null)){
+      pinned = null; hoverId = null; pinnedRel = null; hoverRel = null; paintMap();
+    }
+  });
+
+  buildMap();
+  paintMap();
+
+  /* ---------- 3D table deck ---------- */
+  const stage3d = document.getElementById('stage3d');
+  const d3panel = document.getElementById('d3panel');
+  const deckState = {sel:null, filter:'all'};
+  const T3_ORDER = DIM_ORDER.concat(['bridge'], FACT_ORDER);
+  const T3_KIND = {dim:'بُعد', fact:'حقيقة', bridge:'جسر'};
+  const T3_ST = {ready:'جاهز', add:'من الفضية', merge:'بعد الدمج', build:'محسوب'};
+  const t3kind = id => id === 'bridge' ? 'bridge' : NODES[id].type;
+  const t3rels = id => RELS.filter(r => r.a === id || r.b === id || r.via === id);
+  const t3other = (r, id) => r.via === id ? r.b : otherOf(r, id);
+
+  function renderDeck(){
+    stage3d.innerHTML = T3_ORDER.map(id => {
+      const n = NODES[id], k = t3kind(id), rels = t3rels(id);
+      return '<button type="button" class="t3 ' + k + '" data-t3="' + id + '">' +
+        '<span class="th"><span class="ty">' + T3_KIND[k] + '</span>' +
+        '<span class="stt ' + n.status + '"><i></i>' + T3_ST[n.status] + '</span></span>' +
+        '<code>' + n.name + '</code>' +
+        '<span class="ar">' + n.ar + '</span>' +
+        '<span class="gr">' + n.grain + '</span>' +
+        '<span class="ft"><b>' + n.rows + '</b><span>صف</span>' +
+        '<span class="rc">' + rels.length + ' علاقة</span></span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function renderDeckPanel(){
+    if(!deckState.sel){
+      d3panel.innerHTML = '<div class="dp-empty">مفيش جدول متحدد. اضغط على أي جدول فوق، وهتلاقي هنا اسمه وعدد صفوفه وكل علاقاته بالمفاتيح.</div>';
+      return;
+    }
+    const id = deckState.sel, n = NODES[id], rels = t3rels(id);
+    let html = '<div class="dp-head"><b>' + n.ar + '</b><code>' + n.name + '</code>' +
+      '<span>' + n.rows + ' صف</span><span>' + n.grain + '</span><span>' + rels.length + ' علاقة</span>' +
+      '<button type="button" class="clr" data-d3clear="1">مسح التحديد</button></div>';
+    if(!rels.length){
+      html += '<div class="dp-empty">الجدول ده مفيهوش ولا علاقة مسجلة في النموذج.</div>';
+    } else {
+      html += '<div class="dgrid">' + rels.map(r => {
+        const otherId = t3other(r, id);
+        const other = NODES[otherId] || {name:otherId, ar:''};
+        const off = r.st !== 'نشطة';
+        return '<div class="spoke">' +
+          '<div class="shead"><div class="who"><code>' + other.name + '</code><span>' +
+            T3_KIND[t3kind(otherId)] + '</span></div>' +
+          '<div class="meta"><code>' + r.card + '</code><span>' + r.dir + '</span>' +
+          '<b class="' + (off ? 'off' : '') + '">' + r.st + '</b></div></div>' +
+          '<div class="k">' + esc(r.key) + '</div>' +
+          (r.fresh ? '<div class="locked-note">من العلاقات الجديدة اللي ضفناها.</div>' : '') +
+          (r.via && r.via === id ? '<div class="locked-note">الطريق من الجسر، مش ربط مباشر.</div>' : '') +
+        '</div>';
+      }).join('') + '</div>';
+    }
+    d3panel.innerHTML = html;
+  }
+
+  function applyDeck(){
+    const sel = deckState.sel, linked = {};
+    if(sel){
+      linked[sel] = 1;
+      t3rels(sel).forEach(r => {
+        linked[r.a] = 1; linked[r.b] = 1;
+        if(r.via) linked[r.via] = 1;
+      });
+    }
+    stage3d.querySelectorAll('.t3').forEach(el => {
+      const id = el.dataset.t3;
+      el.style.display = (deckState.filter === 'all' || t3kind(id) === deckState.filter) ? '' : 'none';
+      el.classList.toggle('on', sel === id);
+      el.classList.toggle('off', !!sel && !linked[id]);
+      el.setAttribute('aria-pressed', sel === id ? 'true' : 'false');
+    });
+    renderDeckPanel();
+  }
+
+  if(stage3d){
+    renderDeck();
+    applyDeck();
+
+    stage3d.addEventListener('click', e => {
+      const el = e.target.closest ? e.target.closest('.t3') : null;
+      if(!el) return;
+      deckState.sel = deckState.sel === el.dataset.t3 ? null : el.dataset.t3;
+      applyDeck();
+    });
+
+    d3panel.addEventListener('click', e => {
+      if(e.target.closest('[data-d3clear]')){
+        deckState.sel = null;
+        applyDeck();
+      }
+    });
+
+    document.querySelectorAll('.s3').forEach(b => b.addEventListener('click', () => {
+      deckState.filter = b.dataset.s3;
+      document.querySelectorAll('.s3').forEach(x => {
+        x.classList.toggle('on', x === b);
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      applyDeck();
+    }));
+  }
+
+  /* ---------- modern interactions ---------- */
+  const pbar = document.getElementById('pbar');
+  const navLinks = Array.from(document.querySelectorAll('.nav a'));
+  function syncScroll(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    if(pbar){
+      const bar = pbar.firstElementChild;
+      bar.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+      bar.style.opacity = h.scrollTop > 8 ? '1' : '0';
+    }
+    if(h.scrollTop < 160){ navLinks.forEach(a => a.classList.remove('on')); }
+  }
+  addEventListener('scroll', syncScroll, {passive:true});
+  addEventListener('resize', syncScroll);
+  syncScroll();
+
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if(en.isIntersecting){
+        navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+      }
+    });
+  }, {rootMargin:'-42% 0px -50% 0px'});
+  document.querySelectorAll('section.sec').forEach(s => spy.observe(s));
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('section.sec').forEach(s => s.classList.add('rev'));
+  if('IntersectionObserver' in window && !reduced){
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -6% 0px', threshold:.05});
+    document.querySelectorAll('.rev').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.rev').forEach(el => el.classList.add('in'));
+  }
+
+  const cvGrid = document.querySelector('.cv-grid');
+  if(cvGrid && !reduced){
+    const nums = Array.from(cvGrid.querySelectorAll('.stat b'));
+    const count = el => {
+      const target = parseInt(el.textContent, 10);
+      if(!isFinite(target)) return;
+      const t0 = performance.now(), dur = 800;
+      const step = t => {
+        const p = Math.min(1, (t - t0) / dur);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if(p < 1) requestAnimationFrame(step); else el.textContent = target;
+      };
+      requestAnimationFrame(step);
+    };
+    if('IntersectionObserver' in window){
+      const nio = new IntersectionObserver(es => es.forEach(en => {
+        if(en.isIntersecting){ nums.forEach(count); nio.disconnect(); }
+      }), {threshold:.35});
+      nio.observe(cvGrid);
+    } else { nums.forEach(count); }
+  }
+})();
+</script>
+</body>
+</html>

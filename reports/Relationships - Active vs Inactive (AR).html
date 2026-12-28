@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العلاقات: نشطة ومعطّلة — باور بي آي (AR)</title>
+<style>
+  @page{size:A4;margin:13mm 12mm}
+  :root{
+    color-scheme:light;
+    --paper:#f6f4ee; --paper2:#fffdf8;
+    --ink:#171a1f; --ink2:#3d4650; --muted:#6d7680; --faint:#9aa1a8;
+    --rule:#e3ded2; --rule2:#cec7b7;
+    --accent:#1f4e8c; --tint:#eef2f8;
+    --green:#1f7a5a; --amber:#96690f; --red:#a8412f;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:"Segoe UI",Tahoma,system-ui,sans-serif;
+    --mono:Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:14.5px;line-height:1.95;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:#fff}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 44px 46px}
+
+  .top{position:sticky;top:0;z-index:20;background:rgba(246,244,238,.94);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+  .top-in{max-width:1120px;margin:0 auto;padding:9px 44px;display:flex;align-items:center;gap:14px}
+  .brand{font-weight:700;font-size:13px;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .brand small{font-weight:400;color:var(--muted);font-size:10px;margin-inline-start:8px}
+  .toc{display:flex;gap:2px;overflow-x:auto;margin-inline-start:auto}
+  .toc a{font-size:10.6px;color:var(--ink2);text-decoration:none;padding:4px 8px;
+    border-radius:3px;white-space:nowrap}
+  .toc a:hover{background:var(--tint);color:var(--accent)}
+  .toc a b{font-family:var(--mono);font-size:9px;color:var(--faint);margin-inline-end:4px}
+
+  .cover{padding:46px 0 30px;border-bottom:1px solid var(--rule2)}
+  .eyebrow{margin:0;font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--accent);
+    display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--accent)}
+  .cover h1{margin:13px 0 16px;max-width:940px;font-size:clamp(28px,3.4vw,40px);
+    line-height:1.5;font-weight:700;letter-spacing:-.5px}
+  .dek{max-width:840px;margin:0;color:var(--ink2);font-size:13.6px;line-height:2.1}
+  .cv-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    margin-top:26px;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule)}
+  .stat{padding:12px 14px 10px;border-inline-end:1px solid var(--rule)}
+  .stat:last-child{border-inline-end:0}
+  .stat b{display:block;font-family:var(--serif);font-size:25px;font-weight:400;
+    line-height:1.35;font-variant-numeric:tabular-nums}
+  .stat span{display:block;font-size:9.6px;color:var(--muted);line-height:1.6;margin-top:2px}
+  .cv-note{margin:11px 0 0;font-size:10.8px;color:var(--muted);line-height:1.9}
+
+  .sec{padding:44px 0 6px;border-top:1px solid var(--rule)}
+  .sec:first-of-type{border-top:0}
+  .sec-head{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;align-items:start;margin:0 0 8px}
+  .sec-num{font-family:var(--serif);font-size:46px;line-height:1;color:var(--rule2);letter-spacing:-2px}
+  .k{display:block;font-size:9.6px;font-weight:700;letter-spacing:1.5px;color:var(--accent);margin-bottom:2px}
+  .sec-head h2{margin:0;font-size:clamp(20px,2.2vw,26px);line-height:1.5;font-weight:700;letter-spacing:-.3px}
+  .lead{max-width:860px;margin:0 0 18px;padding-inline-start:84px;color:var(--ink2);
+    font-size:13.4px;line-height:2.1}
+
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+  .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:12px 0}
+  .card{border:1px solid var(--rule);background:var(--paper2);border-radius:8px;padding:14px 16px;min-width:0}
+  .card h3{margin:0 0 6px;font-size:13.4px;font-weight:700;display:flex;align-items:baseline;gap:8px}
+  .card h3 .tag{font-size:9px;font-weight:700;letter-spacing:.4px;padding:1px 7px;border-radius:999px;border:1px solid}
+  .card p{margin:0 0 8px;font-size:12.3px;line-height:2;color:var(--ink2)}
+  .card p:last-child{margin-bottom:0}
+
+  .tag.act{color:var(--green);border-color:#bcd9cc;background:#eef6f1}
+  .tag.ina{color:var(--amber);border-color:#e4d5b0;background:#faf4e4}
+
+  pre{margin:8px 0;padding:11px 13px;background:#f1efe8;color:#252a31;
+    border:1px solid var(--rule);border-inline-start:3px solid var(--accent);border-radius:0;
+    overflow:auto;direction:ltr;text-align:left;font-family:var(--mono);
+    font-size:11.4px;line-height:1.8;white-space:pre;tab-size:4}
+  .hint{margin:7px 0 0;font-size:10.8px;color:var(--muted);line-height:1.9}
+  .is{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.94em;white-space:nowrap}
+  .rel{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:10.9px;line-height:1.7;
+    display:inline-block;color:var(--ink2)}
+  code,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;
+    background:#f1efe8;border:1px solid var(--rule);border-radius:2px;padding:0 4px;
+    color:var(--accent);font-size:.93em;white-space:nowrap}
+
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:11.8px}
+  th{background:var(--tint);color:var(--ink);font-size:10.6px;letter-spacing:.3px;
+    text-align:start;padding:7px 9px;border:1px solid var(--rule2)}
+  td{padding:6px 9px;border:1px solid var(--rule);vertical-align:top;line-height:1.75;color:var(--ink2)}
+  td b{color:var(--ink)}
+  .num{font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tblwrap{overflow-x:auto}
+
+  .callout{margin:14px 0 4px;padding:12px 15px;border-inline-start:3px solid var(--amber);background:#fbf6e9}
+  .callout b{display:block;font-size:12.6px;color:#7a5609;margin-bottom:3px}
+  .callout p{margin:0;font-size:12.2px;line-height:2;color:#5f5140}
+  .callout.ok{border-inline-start-color:var(--green);background:#f0f6f1}
+  .callout.ok b{color:#175f46}
+  .callout.ok p{color:#3f584e}
+
+  .legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:6px 0 2px;
+    font-size:10.8px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .ln{display:inline-block;width:34px;height:0;border-top:2px solid var(--accent)}
+  .ln.dash{border-top:2px dashed var(--amber)}
+
+  .panels{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;margin:12px 0}
+  .panel{border:1px solid var(--rule);background:var(--paper2);border-radius:8px;padding:10px 12px 6px}
+  .panel h3{margin:0 0 2px;font-size:11.6px;font-weight:700;color:var(--ink)}
+  .panel p{margin:0 0 4px;font-size:10.5px;color:var(--muted)}
+  .roles{display:flex;flex-direction:column;margin-top:6px}
+  .role-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:4px 8px;
+    background:var(--tint);border:1px solid #ccd8e8;border-radius:6px}
+  .role-h b{font-family:var(--mono);font-size:11.5px;color:var(--ink)}
+  .role-h span{font-size:9.6px;color:var(--muted)}
+  .role-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px;
+    align-items:center;padding:9px 2px 7px;border-top:1px dashed var(--rule2)}
+  .rr-fact b{display:block;font-family:var(--mono);font-size:11px;direction:ltr;
+    text-align:left;unicode-bidi:isolate}
+  .rr-fact span{display:block;font-size:9.4px;color:var(--faint);line-height:1.6;text-align:left}
+  .rr-links{display:flex;flex-direction:column;gap:7px}
+  .rr-link{display:flex;align-items:center;gap:7px;min-width:0}
+  .rr-link::before{content:"";flex:1;border-top:2px solid var(--accent);min-width:14px}
+  .rr-link.dash::before{border-top:1.5px dashed var(--amber)}
+  .rr-link code{background:none;border:0;padding:0;font-size:10.2px;color:var(--ink2);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .qa{border:1px solid var(--rule);background:var(--paper2);border-radius:8px;
+    padding:11px 14px;margin:9px 0}
+  .qa .q{margin:0;font-size:12.6px;font-weight:700;line-height:1.8}
+  .qa .q b{font-weight:700;color:var(--accent)}
+  .qa .a{margin:4px 0 0;font-size:12.1px;line-height:2;color:var(--ink2)}
+
+  .foot{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule2);
+    font-size:10.8px;color:var(--muted);line-height:1.9}
+  .foot b{color:var(--ink2)}
+
+  @media (max-width:900px){
+    .wrap{padding:0 18px 30px}
+    .top-in{padding:8px 14px}
+    .cover{padding:30px 0 22px}
+    .cv-grid{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2n){border-inline-end:0}
+    .stat:last-child{grid-column:1/-1;border-top:1px solid var(--rule);text-align:center}
+    .lead{padding-inline-start:0}
+    .sec-head{grid-template-columns:44px minmax(0,1fr);gap:10px}
+    .sec-num{font-size:34px}
+    .grid2,.panels{grid-template-columns:minmax(0,1fr)}
+    table{min-width:660px}
+    pre{white-space:pre-wrap;word-break:break-word}
+    .toc{display:none}
+  }
+  @media print{
+    .top{position:static;background:none}
+    .toc{display:none}
+    .sec,.card,.qa,.panel,.callout,table{break-inside:avoid}
+    a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <a class="brand" href="#top">العلاقات في نموذج المجره<small>تقرير مستقل · DEPI · Round 5</small></a>
+    <nav class="toc" aria-label="فهرس التقرير">
+      <a href="#s01"><b>01</b>خريطة الأدوار</a>
+      <a href="#s02"><b>02</b>ليه بالشكل ده</a>
+      <a href="#s03"><b>03</b>نشط ومعطّل</a>
+      <a href="#s04"><b>04</b>الأربعة المعطّلين</a>
+      <a href="#s05"><b>05</b>الجسر</a>
+      <a href="#s06"><b>06</b>استخدمناها فين</a>
+      <a href="#s07"><b>07</b>أخطاء شائعة</a>
+      <a href="#s08"><b>08</b>فحص</a>
+      <a href="#s09"><b>09</b>الملحق</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap" id="top">
+
+<header class="cover">
+  <p class="eyebrow">POWER BI · MODEL NOTES · GALAXY SCHEMA</p>
+  <h1>العلاقات في النموذج: ليه اتعملت، وليه بعضها نشط وبعضها معطّل، واستخدمناها فين</h1>
+  <p class="dek">تقرير مستقل عن السؤال اللي بيتكرر في المناقشة: النموذج فيه 29 علاقة، 25 منها نشطة — واحدة منهم باتجاهين — و4 معطّلة. مش هنعدّد الأسطر وخلاص؛ هنشرح قاعدة «علاقة نشطة واحدة لكل زوج»، والدور المزدوج للتاريخ والأشخاص، والعلاقات الأربع اللي بتتفعّل جوه المقياس بدالة التفعيل، وأين ظهرت فعليًا في صفحات التقرير وأين ما زالت جاهزة.</p>
+
+  <div class="cv-grid">
+    <div class="stat"><b>29</b><span>علاقة في النموذج</span></div>
+    <div class="stat"><b>25</b><span>نشطة (منها واحدة باتجاهين)</span></div>
+    <div class="stat"><b>4</b><span>معطّلة تُفعَّل بالمقياس</span></div>
+    <div class="stat"><b>6</b><span>جداول حقيقة</span></div>
+    <div class="stat"><b>16</b><span>جدولًا في النموذج</span></div>
+  </div>
+  <p class="cv-note"><b>مصدر هذه الأرقام:</b> تقرير «نموذج المجره» هو سجل البناء، وهذه الصفحة تفكّك بند العلاقات فيه وتضيف خريطة الاستخدام الفعلية في الصفحات السبع. كل اسم جدول أو عمود مكتوب هنا هو الاسم الفعلي في الموديل، والأسماء الطويلة بتتكتب مختصرة في الجداول للقراءة.</p>
+</header>
+
+<section class="sec" id="s01">
+  <div class="sec-head">
+    <div class="sec-num">01</div>
+    <div>
+      <span class="k">ROLE-PLAYING DIMENSIONS</span>
+      <h2>التاريخ والأشخاص ليهم أكتر من دور — والمخطط بيوضّح ده</h2>
+    </div>
+  </div>
+  <p class="lead">أغلب العلاقات باين دورها من اسمها: عميل للطلبات، صنف للفواتير. لكن جدولين بس في النموذج بيلعبوا دورين في نفس الحقيقة: <b>التاريخ</b> (نشاط مقابل وعد تسليم) و<b>الأشخاص</b> (مندوب بيع مقابل من جهّز). عشان كده العلاقات المعطّلة كلها في هذين الجدولين.</p>
+
+  <div class="panels">
+    <div class="panel">
+      <h3>الدور المزدوج للتاريخ</h3>
+      <p>لكل حقيقة علاقة نشطة بتاريخ نشاطها، وعلاقة معطّلة بتاريخ وعد التسليم.</p>
+      <div class="roles">
+        <div class="role-h"><b>DimDate</b><span>1,267 يومًا · من <bdi class="is">2013</bdi> إلى <bdi class="is">2016</bdi></span></div>
+        <div class="role-row">
+          <div class="rr-fact"><b>vw_OrderLine</b><span>عدد الأسطر: 231,412</span></div>
+          <div class="rr-links">
+            <span class="rr-link sol"><code>OrderDate</code></span>
+            <span class="rr-link dash"><code>ExpectedDeliveryDate</code></span>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="rr-fact"><b>vw_InvoiceLine</b><span>عدد الأسطر: 228,265</span></div>
+          <div class="rr-links">
+            <span class="rr-link sol"><code>InvoiceDate</code></span>
+            <span class="rr-link dash"><code>ExpectedDeliveryDate</code></span>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="rr-fact"><b>vw_PurchaseLine</b><span>أسطر الشراء</span></div>
+          <div class="rr-links">
+            <span class="rr-link sol"><code>OrderDate</code></span>
+            <span class="rr-link dash"><code>ExpectedDeliveryDate</code></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>الدور المزدوج للأشخاص</h3>
+      <p>نفس الشخص قد يكون باع الطلب وجهّزه.</p>
+      <div class="roles">
+        <div class="role-h"><b>vw_People</b><span>صفوف البُعد: 1,111</span></div>
+        <div class="role-row">
+          <div class="rr-fact"><b>vw_OrderLine</b><span>مندوب + من جهّز</span></div>
+          <div class="rr-links">
+            <span class="rr-link sol"><code>SalespersonPersonID</code></span>
+            <span class="rr-link dash"><code>PickedByPersonID</code></span>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="rr-fact"><b>vw_InvoiceLine</b><span>مندوب فقط</span></div>
+          <div class="rr-links">
+            <span class="rr-link sol"><code>SalespersonPersonID</code></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span>خط متصل = علاقة نشطة <i class="ln"></i></span>
+    <span>خط متقطع = علاقة معطّلة <i class="ln dash"></i></span>
+    <span>الخط يوضح اتجاه الفلتر: من البُعد إلى عمود الحقيقة الموضح باسمه</span>
+  </div>
+  <p class="hint">لاحظ إن الشكل مش «شبكة كاملة»: كل حقيقة مربوطة بالبُعد من عمود واحد نشط، والدور التاني بيفضل معطّل لحد ما مقياس يطلبه. ده مش نقص في التصميم — ده الشرط الوحيد اللي بيخلي فلترة التاريخ واضحة.</p>
+</section>
+
+<section class="sec" id="s02">
+  <div class="sec-head">
+    <div class="sec-num">02</div>
+    <div>
+      <span class="k">SHAPE RULES</span>
+      <h2>ليه العلاقات بالشكل ده تحديدًا</h2>
+    </div>
+  </div>
+  <p class="lead">أربع قواعد حكمت بناء الـ29 علاقة. أي علاقة جديدة لازم تعدّي الأربعة، وإلا تفضل الجدول مخفي أو يتحذف.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>1 · واحد لكثير، ودايمًا من البُعد للحقيقة</h3>
+      <p>صف البُعد الواحد (عميل، صنف، يوم) بيقابله صفوف كتير في الحقيقة. الاتجاه المعاكس مالوش معنى هنا: يوم واحد في <code>DimDate</code> بيقابله 231,412 سطر طلب.</p>
+    </div>
+    <div class="card">
+      <h3>2 · اتجاه فلترة واحد</h3>
+      <p>الفلتر يمشي من البُعد للحقيقة: تختار سنة أو عميل، فتتفلتر الحقائق. 24 علاقة نشطة أحادية الاتجاه، والاتجاهين محصور في الجسر الوحيد (القسم 05).</p>
+    </div>
+    <div class="card">
+      <h3>3 · مفيش علاقة مباشرة بين حقيقتين</h3>
+      <p><code>vw_OrderLine</code> و<code>vw_InvoiceLine</code> بيمثلوا أحداثًا مستقلة؛ ربطهم ببعض بيضاعف الصفوف ويكسر المجاميع. الربط بينهم دائمًا عبر أبعاد مشتركة: التاريخ، العميل، الصنف، الشخص.</p>
+    </div>
+    <div class="card">
+      <h3>4 · الأبعاد الثلجية اتربطت بدل ما تتدمج</h3>
+      <p>العملاء والموردون ليهم مدينة في جدول الجغرافيا، والصنف ليه مجموعة في جدول المجموعات، والعميل ليه فئة ومجموعة شراء. الربط <bdi class="is">1:*</bdi> و<bdi class="is">*:1</bdi> بدل تفكيك الأعمدة داخل البُعد الكبير.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>ملاحظة عن الأسماء</b>
+    <p>الجداول في الموديل اسمها <span class="ltr">gold vw_X</span> للحقائق والأبعاد الذهبية، و<span class="ltr">silver Customers</span> / <span class="ltr">silver Suppliers</span> للعميل والمورد. الاختصار هنا للقراءة فقط؛ في المقاييس بتتكتب بين علامتي اقتباس مفردة كما هي.</p>
+  </div>
+</section>
+
+<section class="sec" id="s03">
+  <div class="sec-head">
+    <div class="sec-num">03</div>
+    <div>
+      <span class="k">ACTIVE VS INACTIVE</span>
+      <h2>ليه فيه نشطة ومعطّلة أصلًا؟</h2>
+    </div>
+  </div>
+  <p class="lead">القاعدة في باور بي آي: بين أي جدولين ممكن يكون فيه علاقة <b>نشطة واحدة</b> بس. لو محتاج علاقة تانية بين نفس الجدولين — وده بيحصل لما البُعد يلعب دورين — التانية بتتعمل معطّلة، وبتتفعّل جوه مقياس معيّن بدالة التفعيل. السبب مش شكلي: علاقتين نشطتين بين نفس الجدولين بيعملوا مسار فلترة غامض (دائرة)، والنتيجة تتضاعف أو تفرغ.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>العلاقة النشطة <span class="tag act">ACTIVE</span></h3>
+      <p>هي المسار الافتراضي: أي مرئي فيه عمود من البُعد، الفلتر بيمشي منها تلقائيًا من غير أي كود. تاريخ الطلب وتاريخ الفاتورة وتاريخ الشراء وتاريخ الحركة — كل دول نشطين، وعليهم بتتبني كل رسومات الزمن في الصفحات السبع.</p>
+    </div>
+    <div class="card">
+      <h3>العلاقة المعطّلة <span class="tag ina">INACTIVE</span></h3>
+      <p>موجودة في الموديل لكنها ساكتة: مبتفلترش أي مرئي لوحدها. بتتفعّل جوه <code>CALCULATE</code> بدالة <code>USERELATIONSHIP</code>، فتشتغل بدل النشطة في سياق المقياس ده بس، وباقي النموذج مش بيتأثر.</p>
+    </div>
+  </div>
+
+  <pre>Order Lines by Promise Date =
+CALCULATE (
+    COUNTROWS ( 'gold vw_OrderLine' ),
+    USERELATIONSHIP ( DimDate[DateKey], 'gold vw_OrderLine'[ExpectedDeliveryDate] )
+)
+
+-- نفس المقياس من غير التفعيل: بيتحسب على تاريخ الطلب (النشطة)</pre>
+  <p class="hint">دالة التفعيل بتتكتب جوه <code>CALCULATE</code> فقط، وبتشاور على علاقة موجودة ومعطّلة. مينفعش تُستخدم في عمود محسوب، ومينفعش «تلغي» تعارض علاقتين نشطتين — لأن التصميم نفسه مش هيسمح بيهم.</p>
+
+  <div class="callout">
+    <b>إيه اللي بيحصل لو الاتنين نشطين؟</b>
+    <p>باور بي آي بيرفض الثانية أصلًا وقت البناء. ولو فرضنا الاتنين شغالين، فلتر السنة هيوصل لسطر الطلب من مسارين مختلفين في نفس الوقت، فتظهر مجاميع مضاعفة أو صفوف فارغة — من غير أي رسالة خطأ واضحة. ده بالظبط سبب وجود المعطّلة ودالة التفعيل.</p>
+  </div>
+</section>
+
+<section class="sec" id="s04">
+  <div class="sec-head">
+    <div class="sec-num">04</div>
+    <div>
+      <span class="k">THE FOUR INACTIVE</span>
+      <h2>الأربعة المعطّلين: كل واحد وسؤاله ومقياسه</h2>
+    </div>
+  </div>
+  <p class="lead">أربع علاقات من 29 بتتعمل معطّلة — ثلاث على تاريخ التسليم المتوقع، وواحدة على من جهّز الطلب. كل واحدة ليها سؤال بيزنس مختلف عن العلاقة النشطة اللي جنبها.</p>
+
+  <div class="tblwrap"><table>
+    <thead><tr><th>الزوج</th><th>النشطة</th><th>المعطّلة</th><th>السؤال اللي بتفتحه</th></tr></thead>
+    <tbody>
+      <tr><td><b>التاريخ × أسطر الطلبات</b></td><td><code>OrderDate</code></td><td><code>ExpectedDeliveryDate</code></td><td>الطلبات كانت مستحقة التسليم في أي يوم؟</td></tr>
+      <tr><td><b>التاريخ × أسطر الفواتير</b></td><td><code>InvoiceDate</code></td><td><code>ExpectedDeliveryDate</code></td><td>الوعد الأصلي للفواتير كان في أي شهر؟</td></tr>
+      <tr><td><b>التاريخ × أسطر الشراء</b></td><td><code>OrderDate</code></td><td><code>ExpectedDeliveryDate</code></td><td>وعد المورد كان في أي شهر مقابل أمر الشراء؟</td></tr>
+      <tr><td><b>الأشخاص × أسطر الطلبات</b></td><td><code>SalespersonPersonID</code></td><td><code>PickedByPersonID</code></td><td>مين جهّز الطلب، مش مين باعه؟</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="stack">
+    <div class="card">
+      <h3>1 · وعد أسطر الطلبات</h3>
+      <p>الطلب بيقع في يوم، والوعد بيقع في يوم تاني. النشطة بتجاوب «إمتى اتعمل الطلب؟»، والمعطّلة بتجاوب «إمتى كان المفروض يوصل؟» — نفس السطور، سياق زمني مختلف.</p>
+      <pre>Order Lines by Promise Date =
+CALCULATE (
+    COUNTROWS ( 'gold vw_OrderLine' ),
+    USERELATIONSHIP ( DimDate[DateKey], 'gold vw_OrderLine'[ExpectedDeliveryDate] )
+)</pre>
+      <p class="hint">الاستخدام: مسار تحليل «الوعد» جاهز في النموذج. صفحة 03 بتحسب التأخير من أعمدة محسوبة مسبقًا في الفيو — <code>LateDays</code> و<code>IsLate</code> — عشان الأرقام تفضل قابلة للتدقيق سطر بسطر، والعلاقة المعطّلة هي المسار البديل لأي سؤال «حسب تاريخ الوعد».</p>
+    </div>
+    <div class="card">
+      <h3>2 · وعد أسطر الفواتير</h3>
+      <p>الفاتورة تاريخ مالي بيحدد الشهر اللي الإيراد بيتحسب فيه؛ والوعد تاريخ تشغيلي بيقيس الالتزام. الفيو نفسه فيه أيام التأخير ومؤشر المتأخرة، فالصفحة بتقرأهم مباشرة.</p>
+      <pre>Invoice Lines by Promise Date =
+CALCULATE (
+    COUNTROWS ( 'gold vw_InvoiceLine' ),
+    USERELATIONSHIP ( DimDate[DateKey], 'gold vw_InvoiceLine'[ExpectedDeliveryDate] )
+)</pre>
+      <p class="hint">الاستخدام: نفس منطق الطلبات — تحليل الالتزام مجمّعًا على شهر الوعد لا شهر الفاتورة. أرقام التأخير في صفحة 03 (<bdi class="is">4,470 / 167 / 67.5</bdi>) مصدرها العمود المحسوب، مش المقياس ده.</p>
+    </div>
+    <div class="card">
+      <h3>3 · وعد أسطر الشراء</h3>
+      <p>إمتى اشترينا مقابل إمتى المفروض يوصل: ده أساس متابعة التزام الموردين. صفحة 04 بتقرأ المهلة المسجلة والمشتريات، والوعد المخطط ليه مساره الخاص.</p>
+      <pre>Purchase Lines by Promise Date =
+CALCULATE (
+    COUNTROWS ( 'gold vw_PurchaseLine' ),
+    USERELATIONSHIP ( DimDate[DateKey], 'gold vw_PurchaseLine'[ExpectedDeliveryDate] )
+)</pre>
+      <p class="hint">الاستخدام: مسار جاهز لمقارنة «وعد المورد» بأمر الشراء شهريًا، بدون ما الشراء يتحسب مرتين.</p>
+    </div>
+    <div class="card">
+      <h3>4 · من جهّز الطلب</h3>
+      <p>عمودا المندوب والمجهّز مش في الفيو الأصلي؛ جم من دمج أسطر الطلبات مع رؤوسها. النشطة للمندوب، والمعطّلة للمجهّز — سؤالين على نفس الأسطر.</p>
+      <pre>Picked Lines =
+CALCULATE (
+    COUNTROWS ( 'gold vw_OrderLine' ),
+    USERELATIONSHIP ( 'gold vw_People'[PersonID], 'gold vw_OrderLine'[PickedByPersonID] )
+)</pre>
+      <p class="hint">الاستخدام: مقياس جاهز لسؤال «حِمل التجهيز لكل موظف»؛ الصفحات السبع الحالية مش بتعرض المندوب ولا المجهّز، فالعلاقتان موجودتان كقدرة نموذج مش كمرئي.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>مهم للمناقشة: المعطّلة مش «نسيان»</b>
+    <p>وجودها مقصود ومطابق لسجل البناء: 4 من 29. لو اتشالت، أي سؤال مستقبلي عن تاريخ الوعد أو المجهّز هيحتاج إعادة بناء النموذج؛ ولو اتنشطت بدل النشطة، كل تحليل النشاط اليومي هيتحوّل لتواريخ وعود. الأنسب دايمًا: نشطة للسياق الأساسي، ومعطّلة للدور التاني، ومقياس يفعّلها عند الطلب.</p>
+  </div>
+</section>
+
+<section class="sec" id="s05">
+  <div class="sec-head">
+    <div class="sec-num">05</div>
+    <div>
+      <span class="k">THE ONLY BI-DIRECTIONAL LINK</span>
+      <h2>الجسر الوحيد باتجاهين — وليه آمن</h2>
+    </div>
+  </div>
+  <p class="lead">كل العلاقات أحادية الاتجاه إلا واحدة: <code>StockItemStockGroups</code> — جدول جسر بين الصنف ومجموعة الأصناف. الصنف الواحد ممكن يكون في أكتر من مجموعة، والمجموعة فيها أكتر من صنف: علاقة كثير لكثير بتتنفذ بجسر، والاتجاهان هما اللي بيخلوا الفلترة تكمّل من الطرفين.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>ليه اتجاهين هنا تحديدًا</h3>
+      <p>لو الفلتر مشي من المجموعة للجسر بس، مش هيوصل للصنف. والجسر نفسه جدول أبعاد مكمّل (مفتاحان فقط، بلا مقاييس): الاتجاهان فيه مش بيدخلوا الحقيقة في حلقة، لأن الطرفين أبعاد مش حقائق.</p>
+    </div>
+    <div class="card">
+      <h3>ليه ما نعممش الفكرة</h3>
+      <p>الاتجاهان بين بُعد وحقيقة بيخلقوا مسارات فلترة متعددة ويسمحوا بفلتر يرجع من الحقيقة للبُعد — ده مصدر تضخيم ومفاجآت في المجاميع. القاعدة: اتجاهان للجسر فقط، وواحد لباقي النموذج.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s06">
+  <div class="sec-head">
+    <div class="sec-num">06</div>
+    <div>
+      <span class="k">USAGE MAP</span>
+      <h2>استخدمناها فين بالظبط</h2>
+    </div>
+  </div>
+  <p class="lead">الجدول ده هو جواب السؤال «واستخدمناها في إيه»: كل علاقة والسؤال اللي بتخدمه وأين ظهرت في الصفحات السبع — والحالة بصراحة: مستخدمة اليوم، أو جاهزة في النموذج ولا صفحة بتقرأها بعد.</p>
+
+  <div class="tblwrap"><table>
+    <thead><tr><th>العلاقة</th><th>السؤال البيزنس</th><th>فين ظهرت</th><th>الحالة</th></tr></thead>
+    <tbody>
+      <tr><td><span class="rel">DimDate → OrderLine.OrderDate</span></td><td>اتجاه الطلب والتعبئة والنقص شهريًا وسنويًا</td><td>ص01 · ص02</td><td><span class="tag act">مستخدمة</span></td></tr>
+      <tr><td><span class="rel">DimDate → InvoiceLine.InvoiceDate</span></td><td>التأخير والهامش على محور الزمن</td><td>ص03 · ص06</td><td><span class="tag act">مستخدمة</span></td></tr>
+      <tr><td><span class="rel">DimDate → PurchaseLine.OrderDate</span></td><td>حجم الشراء بالسنوات وحصة المورد</td><td>ص01 · ص04</td><td><span class="tag act">مستخدمة</span></td></tr>
+      <tr><td><span class="rel">DimDate → StockMovement.TransactionDate</span></td><td>حركة المخزون الشهرية</td><td>ص05</td><td><span class="tag act">مستخدمة</span></td></tr>
+      <tr><td><span class="rel">DimDate → CustomerLedger.TransactionDate</span></td><td>حركات التحصيل وعمر الحركة</td><td>ص07</td><td><span class="tag act">مستخدمة</span></td></tr>
+      <tr><td><span class="rel">DimDate → SupplierLedger.TransactionDate</span></td><td>حركة حساب المورد زمنيًا</td><td>—</td><td>جاهزة</td></tr>
+      <tr><td><span class="rel">Customers → OrderLine · InvoiceLine · CustomerLedger</span></td><td>تأخر العميل ورصيده وقوائمه</td><td>ص03 · ص07</td><td><span class="tag act">مستخدمة</span></td></tr>
+      <tr><td><span class="rel">Suppliers → PurchaseLine · SupplierLedger</span></td><td>حصة المورد والتركيز</td><td>ص04</td><td><span class="tag act">مستخدمة</span></td></tr>
+      <tr><td><span class="rel">ItemMaster → OrderLine · InvoiceLine · PurchaseLine · StockMovement</span></td><td>النقص والتغطية والهامش بالأصناف</td><td>ص02 · ص05 · ص06</td><td><span class="tag act">مستخدمة</span></td></tr>
+      <tr><td><span class="rel">Suppliers → Geography</span></td><td>خريطة حصة قيمة الشراء</td><td>ص04</td><td><span class="tag act">مستخدمة</span></td></tr>
+      <tr><td><span class="rel">People → OrderLine.SalespersonPersonID</span></td><td>أداء مندوب البيع</td><td>—</td><td>جاهزة</td></tr>
+      <tr><td><span class="rel">People → OrderLine.PickedByPersonID</span> <span class="tag ina">معطّلة</span></td><td>حِمل تجهيز الطلبات لكل موظف</td><td>مقياس <code>Picked Lines</code></td><td>جاهزة</td></tr>
+      <tr><td><span class="rel">DimDate → *.ExpectedDeliveryDate</span> ×3 <span class="tag ina">معطّلة</span></td><td>تحليل الوعد: مستحق التسليم في أي شهر؟</td><td>مسار بديل لصفحة 03</td><td>جاهزة</td></tr>
+      <tr><td><span class="rel">Customers → Geography</span></td><td>توزيع العملاء جغرافيًا</td><td>—</td><td>جاهزة</td></tr>
+      <tr><td><span class="rel">CustomerCategories · BuyingGroups → Customers</span></td><td>فئة العميل: جملة مقابل تجزئة</td><td>ربطت في الجولة الأخيرة</td><td>جاهزة</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="hint">«جاهزة» معناها: العلاقة موجودة وعاملة في الموديل، لكن مفيش مرئي في الصفحات السبع بيقرأ منها اليوم. ده وضع مقصود — النموذج بيحفظ الأسئلة اللي جاية من غير ما يحمّل الصفحات أعمدة مش مستخدمة.</p>
+</section>
+
+<section class="sec" id="s07">
+  <div class="sec-head">
+    <div class="sec-num">07</div>
+    <div>
+      <span class="k">DEFENSE NOTES</span>
+      <h2>أخطاء وأسئلة بتتقال في المناقشة</h2>
+    </div>
+  </div>
+
+  <div class="qa"><p class="q">«ليه مش خليتوا العلاقتين نشطين؟»</p><p class="a"><b>لأ، مش ممكن.</b> باور بي آي بيرفض العلاقة النشطة التانية بين نفس الجدولين؛ التانية بتتعمل معطّلة. ولو اشتغلوا الاتنين، فلتر السنة هيوصل لنفس السطر من مسارين — مجاميع مضاعفة أو فارغة بدون خطأ ظاهر. التفعيل بالمقياس هو الحل الوحيد النظيف.</p></div>
+
+  <div class="qa"><p class="q">«العلاقة المعطّلة مش بتفلتر الرسومات؟»</p><p class="a"><b>أيوه، مبتفلترش</b> — لحد ما مقياس يفعّلها. هي ساكتة تمامًا: مفيش مرئي بيتأثر بيها. لما مقياس يستخدم <code>USERELATIONSHIP</code>، بيتغيّر سياق الفلتر للمقياس ده في الفيجوال ده بس.</p></div>
+
+  <div class="qa"><p class="q">«يعني المقياس هو اللي بيغيّر النموذج؟»</p><p class="a"><b>لأ — النموذج ثابت.</b> دالة التفعيل جزء من تعريف المقياس، مش تعديل في العلاقات. لو المقياس اتحذف، العلاقة تفضل معطّلة كما هي؛ فمفيش «سحر» في الموديل.</p></div>
+
+  <div class="qa"><p class="q">«ليه فيه علاقة بين جدولين أبعاد؟»</p><p class="a"><b>ده الجسر.</b> <code>StockItemStockGroups</code> بينفّذ كثير لكثير بين الصنف والمجموعة، وهو الوحيد اللي باتجاهين. الاتجاهان آمنان لأن الطرفين أبعاد والجدول مفيهوش مقاييس ولا صفوف زايدة.</p></div>
+
+  <div class="qa"><p class="q">«ليه مفيش علاقة بين أسطر الطلبات والفواتير؟»</p><p class="a"><b>لأنهم حقيقتان مستقلتان.</b> الربط المباشر بين حقيقتين بيضاعف الصفوف ويكسر كل مجموع؛ الربط الصح عبر الأبعاد المشتركة: تاريخ، عميل، صنف.</p></div>
+
+  <div class="qa"><p class="q">«جدول التاريخ ده بيانات قاعدة ولا كود؟»</p><p class="a"><b>كود، ومقصود.</b> معمول بـ <code>CALENDAR</code> من <bdi class="is">2013-01-01</bdi> لـ<bdi class="is">2016-06-20</bdi> — آخر وعد تسليم في أوامر الشراء — فطلع 1,267 يوم، وفيه السنة والربع والشهر واسم اليوم وعلم نهاية الأسبوع جاهزين للتقسيم.</p></div>
+
+  <div class="qa"><p class="q">«إيه اللي يضمن إن العلاقة صح؟»</p><p class="a"><b>الأرقام اللي بتطلع منها.</b> سطور الطلبات والفواتير، ومضاعف الطلب، ونسبة التسليم في الموعد، وقيمة الفواتير — كلها مطابقة لسجل البناء. ولو اتجاه علاقة غلط أو مكرر، أول علامة رقم مضاعف أو فلتر ميت، وده بالظبط اللي بيتمسك في قسم الفحص بكل صفحة.</p></div>
+</section>
+
+<section class="sec" id="s08">
+  <div class="sec-head">
+    <div class="sec-num">08</div>
+    <div>
+      <span class="k">RECONCILIATION</span>
+      <h2>فحص أرقام هذا التقرير</h2>
+    </div>
+  </div>
+  <p class="lead">كل عدد في هذه الصفحة قابل للمطابقة مع سجل البناء وأسماء الموديل الفعلية.</p>
+
+  <div class="tblwrap"><table>
+    <thead><tr><th>البند</th><th class="num">القيمة</th><th>طريقة التحقق</th></tr></thead>
+    <tbody>
+      <tr><td>إجمالي العلاقات</td><td class="num">29</td><td><bdi class="is">6 + 5 + 4 + 4 + 2 + 2</bdi> للحقائق، ثم <bdi class="is">6</bdi> للأبعاد الثلجية</td></tr>
+      <tr><td>النشطة</td><td class="num">25</td><td>24 أحادية + 1 باتجاهين (الجسر)</td></tr>
+      <tr><td>المعطّلة</td><td class="num">4</td><td>ثلاثة تواريخ وعد + المجهّز</td></tr>
+      <tr><td>جداول الحقيقة</td><td class="num">6</td><td>طلبات، فواتير، شراء، حركة مخزون، دفتر عميل، دفتر مورد</td></tr>
+      <tr><td>الأبعاد + الجسر</td><td class="num"><bdi class="is">9 + 1</bdi></td><td>تاريخ، عملاء، موردون، أصناف، أشخاص، جغرافيا، مجموعات، فئات، مجموعات شراء + الجسر</td></tr>
+      <tr><td>أيام جدول التاريخ</td><td class="num">1,267</td><td>من <bdi class="is">2013-01-01</bdi> إلى <bdi class="is">2016-06-20</bdi></td></tr>
+      <tr><td>سطور الطلبات / الفواتير</td><td class="num"><bdi class="is">231,412 · 228,265</bdi></td><td>بعد دمج المفاتيح في باور كويري، الصفوف ما اتغيرتش</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout ok">
+    <b>الحكم النهائي</b>
+    <p>النموذج فيه علاقة نشطة واحدة لكل زوج، وأربع معطّلات لدورين مزدوجين (التاريخ والأشخاص)، وجسر واحد باتجاهين. أي تعديل مستقبلي بيتحكم بقاعدة واحدة: لو العلاقة الجديدة بين نفس الجدولين اللي بينهم علاقة نشطة، فهي معطّلة بمقياس — ومش نشطة تانية.</p>
+  </div>
+</section>
+
+<section class="sec" id="s09">
+  <div class="sec-head">
+    <div class="sec-num">09</div>
+    <div>
+      <span class="k">APPENDIX · ALL 29</span>
+      <h2>ملحق: الـ29 علاقة كاملة</h2>
+    </div>
+  </div>
+  <p class="lead">جدول واحد للرجوع وقت المناقشة: كل علاقة، عمود الربط، النوع، والاتجاه.</p>
+
+  <div class="tblwrap"><table>
+    <thead><tr><th>الحقيقة</th><th>البُعد</th><th>عمود الحقيقة</th><th>النوع</th><th>الاتجاه</th><th>الحالة</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="6"><b>OrderLine</b></td><td>DimDate</td><td class="num">OrderDate</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+      <tr><td>DimDate</td><td class="num">ExpectedDeliveryDate</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>معطّل</td></tr>
+      <tr><td>Customers</td><td class="num">CustomerID</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+      <tr><td>ItemMaster</td><td class="num">StockItemID</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+      <tr><td>People</td><td class="num">SalespersonPersonID</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+      <tr><td>People</td><td class="num">PickedByPersonID</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>معطّل</td></tr>
+
+      <tr><td rowspan="5"><b>InvoiceLine</b></td><td>DimDate</td><td class="num">InvoiceDate</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+      <tr><td>DimDate</td><td class="num">ExpectedDeliveryDate</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>معطّل</td></tr>
+      <tr><td>Customers</td><td class="num">CustomerID</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+      <tr><td>ItemMaster</td><td class="num">StockItemID</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+      <tr><td>People</td><td class="num">SalespersonPersonID</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+
+      <tr><td rowspan="4"><b>PurchaseLine</b></td><td>DimDate</td><td class="num">OrderDate</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+      <tr><td>DimDate</td><td class="num">ExpectedDeliveryDate</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>معطّل</td></tr>
+      <tr><td>Suppliers</td><td class="num">SupplierID</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+      <tr><td>ItemMaster</td><td class="num">StockItemID</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+
+      <tr><td rowspan="4"><b>StockMovement</b></td><td>DimDate</td><td class="num">TransactionDate</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+      <tr><td>ItemMaster</td><td class="num">StockItemID</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+      <tr><td>Customers</td><td class="num">CustomerID</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+      <tr><td>Suppliers</td><td class="num">SupplierID</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+
+      <tr><td rowspan="2"><b>CustomerLedger</b></td><td>DimDate</td><td class="num">TransactionDate</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+      <tr><td>Customers</td><td class="num">CustomerID</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+
+      <tr><td rowspan="2"><b>SupplierLedger</b></td><td>DimDate</td><td class="num">TransactionDate</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+      <tr><td>Suppliers</td><td class="num">SupplierID</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+
+      <tr><td rowspan="2"><b>Customers</b> (ثلجية)</td><td>Geography</td><td class="num">PostalCityID → CityID</td><td><bdi class="is">*:1</bdi></td><td>أحادي</td><td>نشط</td></tr>
+      <tr><td>CustomerCategories · BuyingGroups</td><td class="num">الفئة · مجموعة الشراء</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+
+      <tr><td><b>Suppliers</b> (ثلجية)</td><td>Geography</td><td class="num">DeliveryCityID → CityID</td><td><bdi class="is">*:1</bdi></td><td>أحادي</td><td>نشط</td></tr>
+
+      <tr><td><b>StockGroups</b></td><td>StockItemStockGroups</td><td class="num">StockGroupID</td><td><bdi class="is">1:*</bdi></td><td>أحادي</td><td>نشط</td></tr>
+      <tr><td><b>StockItemStockGroups</b> (جسر)</td><td>ItemMaster</td><td class="num">StockItemID</td><td><bdi class="is">*:1</bdi></td><td><b>اتجاهان</b></td><td>نشط</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">تم تجميع صفوف الفئات ومجموعات الشراء في صف واحد للقراءة؛ في الموديل هما علاقتان منفصلتان إلى <span class="is">silver Customers</span>. مجموع العلاقات = 29 كما في أعلى التقرير.</p>
+</section>
+
+<div class="foot">
+  <p><b>مصادر التحقق:</b> «نموذج المجره — باور بي آي» (سجل بناء العلاقات والخطوة 06)، «تصميم قاعدة البيانات»، وأسماء الجداول والأعمدة الفعلية في <span class="ltr">SupplyChainWarehouse · gold</span>. الصفحات المشار إليها من «دليل الصفحات السبع والخلاصة». تاريخ التحقق 26 نوفمبر 2026.</p>
+  <p><b>هذا الملف مستقل:</b> يعمل بلا إنترنت، ولا يعتمد على أي مكتبة خارجية.</p>
+</div>
+
+</div>
+</body>
+</html>

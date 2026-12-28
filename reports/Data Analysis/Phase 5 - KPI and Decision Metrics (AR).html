@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>كتالوج المؤشرات والقرارات - المرحلة الخامسة</title><style>
+@page { size: A4; margin: 15mm 13mm 15mm 13mm; }
+* { box-sizing: border-box; }
+html, body { direction: rtl; }
+body {
+  font-family: "DUBAI","Dubai","Segoe UI",Tahoma,sans-serif;
+  font-size: 10.4pt; line-height: 1.85; color: #1d2b3a; margin: 0;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+:root { --ink:#0f2233; --muted:#5f7186; --line:#dfe6ee; --soft:#f5f8fb; }
+.l-demand  { --lc:#2f6fb0; --lc-soft:#eef4fb; }
+.l-service { --lc:#b23a5b; --lc-soft:#fbeef1; }
+.l-stock   { --lc:#a8641b; --lc-soft:#fbf2e6; }
+.l-supply  { --lc:#12857a; --lc-soft:#e9f6f4; }
+.l-finance { --lc:#7a4fb5; --lc-soft:#f3eefb; }
+.l-ops     { --lc:#56657a; --lc-soft:#f0f2f5; }
+.nar       { --lc:#14507e; --lc-soft:#eef3f8; }
+
+.cover { page-break-after: always; padding-top: 8mm; }
+.cv-hero { background: linear-gradient(135deg,#0f3557 0%,#14507e 55%,#1c6ea8 100%);
+           color:#fff; border-radius:10px; padding:15mm 10mm 13mm; text-align:center; }
+.cv-kicker { display:inline-block; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35);
+             border-radius:999px; padding:2mm 6mm; font-size:9.8pt; letter-spacing:.3pt; }
+.cv-hero h1 { font-size:29pt; margin:7mm 0 0; color:#fff; line-height:1.35; }
+.cv-line { width:34mm; height:3px; background:#e8b23a; margin:5mm auto; border-radius:2px; }
+.cv-sub { font-size:12.5pt; color:#dce9f5; line-height:1.9; }
+.cv-tag { margin-top:6mm; font-size:9.8pt; color:#b9d2e8; line-height:1.8; }
+.cv-grid { display:flex; flex-wrap:wrap; gap:4mm; margin-top:8mm; }
+.cv-grid > div { flex:1 1 46%; background:#fff; border:1px solid var(--line);
+                 border-top:3px solid #14507e; border-radius:6px; padding:4mm 5mm; }
+.cv-grid .ck { display:block; font-size:8.6pt; color:var(--muted); margin-bottom:1.5mm; }
+.cv-grid .cv { display:block; font-size:10.6pt; color:var(--ink); font-weight:600; }
+.cv-note { margin-top:6mm; background:#fff8e6; border:1px solid #f0dca8;
+           border-right:4px solid #d69e2e; border-radius:5px; padding:4mm 5mm;
+           font-size:10pt; color:#6b4e12; }
+
+h1 { font-size:21pt; color:var(--ink); margin:0 0 6pt; }
+h2 { font-size:15pt; color:var(--ink); margin:0; line-height:1.5; }
+h3 { font-size:11.5pt; color:#234e75; margin:12pt 0 5pt; page-break-after:avoid;
+     padding-right:12pt; position:relative; }
+h3::before { content:""; position:absolute; right:0; top:.62em; width:7pt; height:2pt;
+             background:var(--lc,#14507e); }
+p { margin:0 0 8pt; text-align:justify; }
+ul, ol { margin:0 0 9pt; padding-right:18pt; }
+li { margin-bottom:4pt; text-align:justify; }
+b { color:var(--ink); }
+
+section { page-break-before: always; }
+.sec-head { display:flex; align-items:flex-start; gap:4mm; border-bottom:2px solid var(--lc);
+            padding-bottom:3mm; margin-bottom:5mm; page-break-after:avoid; }
+.sec-no { flex:0 0 auto; min-width:15mm; text-align:center; background:var(--lc); color:#fff;
+          border-radius:6px; padding:2.2mm 2mm; font-size:13pt; font-weight:700;
+          font-family:Consolas,monospace; direction:ltr; }
+.sec-h { flex:1 1 auto; }
+.sec-kicker { font-size:9pt; color:var(--muted); margin-bottom:1mm; }
+.sec-role { font-size:9.4pt; color:var(--muted); line-height:1.75; margin-top:1.5mm; }
+.sec-stat { flex:0 0 auto; text-align:center; background:var(--lc-soft); border:1px solid var(--line);
+            border-radius:6px; padding:2mm 3.5mm; }
+.sec-stat .big { display:block; font-family:Consolas,monospace; font-size:13.5pt; font-weight:700;
+                 color:var(--lc); direction:ltr; }
+.sec-stat .lbl { display:block; font-size:8.2pt; color:var(--muted); }
+
+table { width:100%; border-collapse:separate; border-spacing:0; margin:5pt 0 12pt;
+        font-size:9.2pt; border:1px solid var(--line); }
+th { background:#123049; color:#fff; padding:5pt 6pt; text-align:right; font-weight:600; font-size:9pt; }
+table.kpi th { background:var(--lc); }
+td { border-bottom:1px solid #e8eef4; padding:5pt 6pt; vertical-align:top; line-height:1.7; }
+tbody tr:nth-child(even) { background:#f7fafc; }
+tbody tr:last-child td { border-bottom:none; }
+tr { page-break-inside:avoid; }
+td.num { font-family:Consolas,monospace; font-size:8.6pt; direction:ltr; text-align:right;
+         unicode-bidi:isolate; white-space:nowrap; }
+td.ref { white-space:nowrap; font-family:Consolas,monospace; direction:ltr; text-align:right;
+         padding:4pt 5pt; }
+.fx { direction:ltr; unicode-bidi:isolate; font-family:Consolas,monospace; font-size:8.4pt;
+      color:#35506b; display:inline-block; }
+.kv { display:flex; flex-wrap:wrap; gap:3.5mm; margin:5pt 0 11pt; }
+.kv > div { flex:1 1 46%; background:#fff; border:1px solid var(--line);
+            border-top:3px solid var(--lc,#14507e); border-radius:6px; padding:3.5mm 4mm;
+            text-align:center; page-break-inside:avoid; }
+.kv .v { display:block; margin-bottom:1.2mm; font-family:Consolas,monospace; font-size:13.5pt;
+         font-weight:700; color:var(--ink); direction:ltr; unicode-bidi:isolate; }
+.kv .l { display:block; font-size:8.8pt; color:var(--muted); line-height:1.7; }
+.callout { background:#fff8e6; border:1px solid #f0dca8; border-right:4px solid #d69e2e;
+           border-radius:5px; padding:7pt 10pt; margin:8pt 0 11pt; font-size:9.8pt;
+           color:#6b4e12; page-break-inside:avoid; }
+.callout.danger { background:#fdecec; border-color:#f0c4c4; border-right-color:#c53030; color:#8c1d18; }
+.callout.good { background:#eefaf1; border-color:#bfe3cc; border-right-color:#2f855a; color:#1c5c38; }
+.small { font-size:9.2pt; color:var(--muted); }
+
+.toc-page h2 { margin-bottom:4mm; }
+.toc-block { margin-bottom:4.5mm; }
+.toc-block .tb-title { font-size:9.8pt; color:var(--muted); border-bottom:1px solid var(--line);
+                       padding-bottom:1.5mm; margin-bottom:2mm; }
+.toc-list { list-style:none; margin:0; padding:0; }
+.toc-list li { display:flex; align-items:baseline; gap:2.5mm; padding:1.1mm 0;
+               border-bottom:1px dotted #e3eaf1; font-size:9.8pt; text-align:right; }
+.toc-list .tn { flex:0 0 8mm; font-family:Consolas,monospace; font-size:8.8pt;
+                color:var(--lc,#14507e); font-weight:700; direction:ltr; }
+.toc-list .tt { flex:1 1 auto; color:var(--ink); }
+.toc-list .tl { flex:0 1 58%; color:var(--muted); font-size:8.8pt; }
+</style><style id="editorial-skin">
+/* ============================================================
+   Editorial light skin — phases 2–5
+   Loaded after the report's own stylesheet; overrides only.
+   ============================================================ */
+@page{size:A4;margin:13mm 12mm}
+
+:root{
+  color-scheme:light;
+  --paper:#f6f4ee;
+  --paper2:#fffdf8;
+  --ink:#171a1f;
+  --ink2:#3d4650;
+  --muted:#6d7680;
+  --faint:#9aa1a8;
+  --rule:#e3ded2;
+  --rule2:#cec7b7;
+  --accent:#1f4e8c;
+  --tint:#eef2f8;
+  --green:#1f7a5a;
+  --terracotta:#b4562f;
+  --olive:#5c6b33;
+  --amber:#96690f;
+  --red:#a8412f;
+  --violet:#5b4a9e;
+  --ghost:#d5cdbd;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Tahoma,system-ui,sans-serif;
+  --mono:Consolas,"Courier New",monospace;
+  /* base tokens re-pointed */
+  --line:#e3ded2;
+  --soft:#f6f4ee;
+}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:14.5px;line-height:1.95;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#fff}
+
+/* muted category palettes (base .l-* rules keep their names) */
+.l-demand,.l-service,.l-finance,.l-ops,.l-exec,.l-party,.l-support,.l-supply,.l-stock,.nar{
+  --lc-soft:#eef2f8;
+}
+.l-demand {--lc:#1f4e8c}
+.l-service{--lc:#9c4257}
+.l-stock  {--lc:#96690f}
+.l-supply {--lc:#2f6b57}
+.l-finance{--lc:#5b4a9e}
+.l-exec   {--lc:#5b4a9e}
+.l-party  {--lc:#9c4257}
+.l-support{--lc:#5b6472}
+.nar      {--lc:#1f4e8c}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:274px minmax(0,1fr);
+  max-width:1420px;margin:0 auto;min-height:100vh}
+.side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;
+  display:flex;flex-direction:column;padding:28px 22px 18px;
+  border-inline-end:1px solid var(--rule);background:var(--paper);z-index:40}
+.brand{display:flex;align-items:center;gap:11px;padding-bottom:18px;
+  border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.brand .mk{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;
+  background:var(--ink);border-radius:2px}
+.brand .mk svg{width:19px;height:19px;stroke:#f6f4ee;fill:none}
+.brand b{display:block;font-size:14.5px;font-weight:600;line-height:1.4}
+.brand small{display:block;font-size:10px;color:var(--muted);line-height:1.6}
+.side .navtag{margin:20px 0 8px;font-size:9.5px;letter-spacing:1.4px;
+  color:var(--faint);font-weight:600}
+.nav{display:flex;flex-direction:column;gap:0}
+.nav a{position:relative;display:flex;align-items:baseline;gap:10px;
+  padding:7px 8px;text-decoration:none;color:var(--ink2);font-size:12.8px;
+  border-bottom:1px solid transparent;transition:background .15s,color .15s}
+.nav a i{font-family:var(--serif);font-style:normal;font-size:10.5px;
+  color:var(--faint);width:18px;flex:0 0 auto}
+.nav a::before{content:"";position:absolute;inset-inline-start:0;top:6px;bottom:6px;
+  width:2px;background:var(--accent);opacity:0;transition:opacity .15s}
+.nav a:hover{background:var(--paper2);color:var(--ink)}
+.nav a.on{color:var(--ink);font-weight:600}
+.nav a.on i{color:var(--accent)}
+.nav a.on::before{opacity:1}
+.side-foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--rule)}
+.side-foot .cap{font-size:9.5px;letter-spacing:.4px;color:var(--faint)}
+.ticks{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0 6px}
+.ticks i{display:block;width:3px;height:15px;background:var(--accent)}
+.ticks i.g2{background:var(--terracotta)}
+.ticks i.g3{background:var(--olive)}
+.side-foot .tcap{font-size:10px;color:var(--muted);line-height:1.7}
+.side-foot .tcap b{color:var(--ink);font-weight:600}
+.pbar{height:2px;background:var(--rule);margin-top:12px;overflow:hidden;position:relative}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);
+  opacity:0;transition:width .1s linear,opacity .25s}
+
+/* ---------- document ---------- */
+.doc{min-width:0;padding:0 56px 46px}
+.doc-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:15px 0;border-bottom:1px solid var(--rule);
+  font-size:10.5px;color:var(--muted);letter-spacing:.4px}
+.doc-top b{color:var(--ink);font-weight:600}
+
+/* ---------- cover ---------- */
+.cover{padding:56px 0 40px;margin:0;border-bottom:0}
+.cv-hero{background:none;border-radius:0;padding:0;text-align:right;color:var(--ink)}
+.cv-kicker{display:inline-block;background:none;border:0;
+  border-inline-start:2px solid var(--accent);border-radius:0;
+  padding:2px 10px 2px 0;font-size:12px;letter-spacing:0;color:var(--accent);font-weight:600}
+.cv-hero h1{margin:16px 0 0;color:var(--ink);
+  font-size:clamp(34px,4vw,48px);line-height:1.32;font-weight:700;letter-spacing:-.8px}
+.cv-line{width:48px;height:3px;background:var(--accent);
+  margin:22px 0;border-radius:0}
+.cv-sub{font-size:18px;color:var(--ink2);line-height:1.8;max-width:720px}
+.cv-tag{margin-top:24px;font-size:12.5px;color:var(--muted);line-height:1.8}
+.cv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;margin-top:34px;border-top:1px solid var(--rule2);
+  border-bottom:1px solid var(--rule)}
+.cv-grid>div{flex:none;background:none;border:0;
+  border-inline-start:1px solid var(--rule);border-radius:0;padding:14px 18px}
+.cv-grid>div:first-child{border-inline-start:0}
+.cv-grid .ck{display:block;font-size:10.5px;color:var(--muted);
+  margin-bottom:4px;letter-spacing:.2px}
+.cv-grid .cv{display:block;font-size:13.5px;color:var(--ink);font-weight:600;line-height:1.7}
+.cv-note{margin-top:30px;background:#f1ede2;border:0;
+  border-inline-start:2px solid var(--amber);border-radius:0;
+  padding:13px 16px;font-size:13px;color:var(--ink2);line-height:1.95}
+
+/* ---------- sections ---------- */
+section{padding:54px 0 10px;border-top:1px solid var(--rule);margin:0}
+.cover+section{border-top:0;padding-top:44px}
+.sec-head{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:16px;
+  align-items:start;border-bottom:1px solid var(--rule2);
+  padding-bottom:18px;margin:0 0 26px;page-break-after:avoid}
+.sec-no{flex:none;min-width:0;background:none;color:var(--ghost);border-radius:0;
+  padding:0;font-family:var(--serif);font-size:52px;font-weight:400;
+  line-height:1;letter-spacing:-2px;text-align:right;direction:ltr}
+.sec-h{flex:none;min-width:0}
+.sec-kicker{font-size:9.6px;font-weight:700;letter-spacing:1.2px;
+  color:var(--accent);margin-bottom:3px}
+.sec-kicker .tname{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;
+  color:var(--accent);font-size:9.8px;letter-spacing:0}
+.sec-head h2{margin:0;font-size:clamp(21px,2.3vw,27px);line-height:1.5;
+  font-weight:700;letter-spacing:-.4px}
+.sec-role{font-size:12.5px;color:var(--muted);line-height:1.85;margin-top:4px}
+.sec-stat{flex:none;text-align:center;background:none;
+  border:0;border-inline-start:1px solid var(--rule);border-radius:0;
+  padding:2px 0 2px 2px;min-width:64px}
+.sec-stat .big{display:block;font-family:var(--serif);font-size:22px;font-weight:400;
+  color:var(--accent);direction:ltr;line-height:1.3}
+.sec-stat .lbl{display:block;font-size:9.5px;color:var(--muted);line-height:1.5}
+
+/* ---------- typography ---------- */
+h1{font-size:30px;color:var(--ink);margin:0 0 6pt}
+h2{color:var(--ink)}
+h3{color:var(--ink);font-size:17px;font-weight:600;letter-spacing:-.2px;
+  margin:28px 0 9px;padding-right:16px;line-height:1.65}
+h3::before{right:0;top:.72em;width:8px;height:2px;background:var(--accent);border-radius:0}
+h3.h-prob,.h-prob{color:var(--red)}
+h3.h-prob::before,.h-prob::before{background:var(--red)}
+h3.h-add::before{background:var(--accent)}
+h3.h-code::before{background:var(--olive)}
+p{margin:0 0 11px;text-align:justify;color:var(--ink)}
+ul,ol{padding-right:20px;margin:0 0 12px}
+li{margin-bottom:5px;text-align:justify}
+li::marker{color:var(--accent)}
+b,strong{color:var(--ink)}
+.small{font-size:12px;color:var(--muted)}
+
+/* ---------- tables ---------- */
+main table,main table.kpi,main table.problems,main table.data,main table.prof{
+  width:100%;border-collapse:collapse;border-spacing:0;
+  margin:10px 0 20px;font-size:12.6px;
+  border:0;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2)}
+main th,main table.kpi th,main table.problems th,main table.data th{
+  background:#efece1;color:var(--ink);border:0;border-bottom:1px solid var(--rule2);
+  padding:9px 10px;text-align:right;font-weight:600;font-size:12px;position:static}
+main td{border:0;border-bottom:1px solid var(--rule);
+  padding:8px 10px;vertical-align:top;line-height:1.75;color:var(--ink)}
+main tbody tr:nth-child(even){background:#faf8f2}
+main tbody tr:last-child td{border-bottom:0}
+main td.num{font-family:var(--mono);font-size:11.6px;color:var(--ink2);
+  direction:ltr;text-align:right;unicode-bidi:isolate;white-space:nowrap}
+main td.ref{font-family:var(--mono);font-size:11.4px;color:var(--ink2);
+  direction:ltr;text-align:right;white-space:normal;overflow-wrap:anywhere}
+main td.dec{white-space:normal}
+.tblwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tblwrap::-webkit-scrollbar{height:6px}
+.tblwrap::-webkit-scrollbar-thumb{background:var(--rule2);border-radius:3px}
+.rid{display:inline-block;direction:ltr;font-family:var(--mono);font-size:10.4px;
+  font-weight:700;color:var(--accent);background:transparent;
+  border:1px solid var(--rule2);border-radius:2px;padding:0 5px}
+.pill{display:inline-block;border-radius:2px;padding:1px 7px;font-size:10.6px;
+  border:1px solid var(--rule2);background:var(--paper2);color:var(--ink2)}
+.pill.del{background:#f7ece9;border-color:#e2c4bb;color:var(--red)}
+.tag{display:inline-block;background:transparent;color:var(--accent);
+  border:1px solid var(--rule2);border-radius:2px;padding:1px 7px;
+  font-size:11px;font-weight:600}
+
+/* ---------- stat rows ---------- */
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:0;margin:12px 0 20px;border-top:1px solid var(--rule2);
+  border-bottom:1px solid var(--rule)}
+.kv>div{flex:none;background:none;border:0;
+  border-inline-start:1px solid var(--rule);border-radius:0;
+  padding:14px 12px;text-align:center;page-break-inside:avoid}
+.kv>div:first-child{border-inline-start:0}
+.kv .v{display:block;padding:0;margin-bottom:3px;font-family:var(--serif);
+  font-size:24px;font-weight:400;color:var(--ink);direction:ltr;
+  unicode-bidi:isolate;line-height:1.4}
+.kv .l{display:block;font-size:10.5px;color:var(--muted);line-height:1.65}
+
+/* ---------- callouts ---------- */
+.callout,main .callout{background:#fbf6e9;border:0;
+  border-inline-start:3px solid var(--amber);border-radius:0;
+  padding:13px 16px;margin:16px 0 20px;font-size:13px;color:#5f5140;
+  line-height:1.95;page-break-inside:avoid}
+.callout b{color:#7a5609}
+.callout.danger,.danger{background:#f9efec;border:0;
+  border-inline-start:3px solid var(--red);color:#7d3a2b}
+.callout.good,.good{background:#eef4ee;border:0;
+  border-inline-start:3px solid var(--green);color:#2c5340}
+
+/* ---------- code & output ---------- */
+.code,.out{direction:ltr;text-align:left;margin:0 0 14px;border-radius:0;
+  page-break-inside:avoid;overflow:hidden;border:1px solid var(--rule)}
+.code{background:#f1efe8;border-inline-start:3px solid var(--accent)}
+.out{background:#f3f1e9;border-inline-start:3px solid var(--olive)}
+.code-bar{display:flex;align-items:center;gap:7px;background:#e9e5d8;
+  border:0;border-bottom:1px solid var(--rule);border-radius:0;
+  padding:5px 10px;direction:ltr}
+.code-bar .cb-no{font-family:var(--mono);font-size:9px;font-weight:700;
+  color:#fff;background:var(--accent);border-radius:2px;padding:1px 6px}
+.code-bar .cb-name{font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.code-bar .cb-lang{margin-left:auto;font-family:var(--mono);font-size:9px;
+  color:var(--muted);letter-spacing:.4pt}
+.out-bar{background:#eee9db;color:var(--olive);border:0;
+  border-bottom:1px solid var(--rule);border-radius:0;
+  padding:5px 10px;font-family:var(--mono);font-size:9px;
+  letter-spacing:.4pt;direction:ltr}
+.code pre,.out pre{margin:0;padding:12px 14px;font-family:var(--mono);
+  font-size:11.6px;line-height:1.75;white-space:pre-wrap;word-break:break-word;
+  background:transparent;color:#252a31}
+.out pre{color:#3c4435}
+.c{color:#7c7f77;font-style:italic}
+.s{color:#1f7a5a}
+.k{color:#8f3a6b}
+.f{color:#1b5fbf}
+
+/* ---------- table of contents ---------- */
+.toc-page .sec-head{grid-template-columns:minmax(0,1fr) auto}
+.toc-page .sec-no{display:none}
+.toc-page h2{margin-bottom:18px}
+.toc-block{margin-bottom:26px}
+.toc-block .tb-title{font-size:11px;font-weight:600;letter-spacing:.2px;
+  color:var(--muted);border-bottom:1px solid var(--rule2);
+  padding-bottom:6px;margin-bottom:2px}
+.toc-list{list-style:none;margin:0;padding:0}
+.toc-list li{display:flex;align-items:baseline;gap:10px;padding:8px 0;
+  border-bottom:1px solid var(--rule);font-size:12.8px;text-align:right}
+.toc-list li::before{content:"";flex:0 0 5px;width:5px;height:5px;
+  border-radius:50%;background:var(--lc,var(--accent));margin-bottom:2px}
+.toc-list .tn{flex:0 0 26px;font-family:var(--mono);font-size:10.6px;
+  color:var(--lc,var(--accent));font-weight:700;direction:ltr}
+.toc-list .tt{flex:1 1 auto;color:var(--ink)}
+.toc-list .tt .en{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;
+  font-size:11.2px;color:var(--ink2)}
+.toc-list .tl{flex:0 1 52%;color:var(--muted);font-size:10.8px;
+  text-align:left;line-height:1.7}
+.toc-cols{display:flex;gap:36px}
+.toc-cols>div{flex:1 1 50%}
+
+/* ---------- figures ---------- */
+.fig{margin:10px 0 20px;page-break-inside:avoid}
+.fig img{display:block;width:100%;border:1px solid var(--rule);
+  border-radius:0;background:#fff}
+.fig .cap{display:block;margin-top:8px;font-size:10.8px;color:var(--muted);
+  text-align:center;line-height:1.75}
+.fig .cap .fn{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;
+  font-size:10px;color:var(--accent)}
+
+/* ---------- closing ---------- */
+.end-note{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule2);
+  text-align:center;color:var(--muted);font-size:11.5px;line-height:1.9}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .shell{grid-template-columns:244px minmax(0,1fr)}
+  .doc{padding:0 38px 40px}
+  .cv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cv-grid>div:nth-child(3){border-inline-start:0}
+  .cv-grid>div{border-bottom:1px solid var(--rule)}
+  .cv-grid>div:nth-child(n+3){border-bottom:0}
+  .kv{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+}
+@media (max-width:920px){
+  .shell{display:block}
+  .side{position:sticky;top:0;height:auto;overflow:visible;
+    flex-direction:row;align-items:center;gap:10px;padding:9px 16px;
+    border-inline-end:0;border-bottom:1px solid var(--rule);
+    background:rgba(246,244,238,.96);backdrop-filter:blur(8px)}
+  .brand{padding:0;border:0;flex:0 0 auto}
+  .brand .mk{width:30px;height:30px}
+  .brand small{display:none}
+  .brand b{font-size:12.5px;white-space:nowrap}
+  .side .navtag,.side-foot{display:none}
+  .nav{flex-direction:row;min-width:0;margin-inline-start:auto;gap:1px;overflow-x:auto;
+    scrollbar-width:none;border:0}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{padding:5px 8px;font-size:11.2px;white-space:nowrap;border:0}
+  .nav a i{display:none}
+  .nav a::before{display:none}
+  .nav a.on{background:var(--paper2)}
+  .pbar{position:absolute;left:0;right:0;bottom:-1px;margin:0;height:2px;background:none}
+  .doc{padding:0 22px 34px}
+  .cover{padding:34px 0 28px}
+  .cv-hero h1{font-size:32px}
+  .cv-sub{font-size:16px}
+  .sec-head{grid-template-columns:48px minmax(0,1fr) auto;gap:12px}
+  .sec-no{font-size:38px}
+  .sec-head h2{font-size:21px}
+  .toc-list .tl{display:none}
+}
+@media (max-width:640px){
+  .doc{padding:0 15px 28px}
+  .brand b{display:none}
+  .nav a{font-size:10.8px;padding:5px 7px}
+  .cv-hero h1{font-size:28px}
+  .cv-sub{font-size:15px;line-height:1.8}
+  .cv-grid{grid-template-columns:1fr 1fr}
+  .cv-grid>div{padding:12px 13px}
+  .sec-head{grid-template-columns:34px minmax(0,1fr);gap:9px}
+  .sec-stat{display:none}
+  .sec-no{font-size:24px;letter-spacing:-1px}
+  .sec-h h2{overflow-wrap:anywhere}
+  main table{font-size:11.6px}
+  .tblwrap>table{min-width:560px}
+  main th{font-size:11.2px;padding:7px 8px}
+  main td{padding:7px 8px}
+  .kv{grid-template-columns:1fr 1fr}
+  .kv>div{padding:11px 9px}
+  .kv .v{font-size:20px}
+  .code pre,.out pre{font-size:10.6px}
+}
+@media (max-width:420px){
+  .brand{display:none}
+  .side{padding:8px 10px}
+  .nav{margin-inline-start:0;width:100%}
+  .nav a{font-size:10.4px;padding:5px 6px}
+  .cv-grid{grid-template-columns:1fr}
+  .cv-grid>div{border-inline-start:0;border-bottom:1px solid var(--rule)}
+  .cv-grid>div:last-child{border-bottom:0}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{color-scheme:light}
+  html{scroll-padding-top:0}
+  body{background:#fff;font-size:10.4pt;line-height:1.8;color:#1d2126}
+  .shell{display:block;max-width:none;min-height:0}
+  .side,.nav2{display:none!important}
+  .tblwrap{overflow:visible}
+  .doc{padding:0}
+  .doc-top{padding:0 0 8px;border-color:#ddd8cc;font-size:8.6pt}
+  .cover{padding:0 0 14px;page-break-after:always}
+  .cv-hero{padding:0}
+  .cv-kicker{font-size:9.4pt;padding:0 7px 0 0}
+  .cv-hero h1{font-size:25pt;line-height:1.35;margin:8pt 0 0}
+  .cv-line{width:26pt;height:2px;margin:12pt 0}
+  .cv-sub{font-size:11.4pt;line-height:1.75}
+  .cv-tag{font-size:9pt;margin-top:10pt}
+  .cv-grid{margin-top:14pt;grid-template-columns:repeat(4,1fr)}
+  .cv-grid>div{padding:7pt 9pt}
+  .cv-grid .ck{font-size:8.2pt}
+  .cv-grid .cv{font-size:9.8pt}
+  .cv-note{margin-top:12pt;padding:8pt 10pt;font-size:9.4pt}
+  section{padding:0;border-top:0;margin:0;page-break-before:always}
+  .cover+section{page-break-before:auto;padding-top:0}
+  .sec-head{grid-template-columns:46pt minmax(0,1fr) auto;gap:8pt;
+    padding-bottom:7pt;margin-bottom:11pt;border-color:#ddd8cc}
+  .toc-page .sec-head{grid-template-columns:1fr auto}
+  .sec-no{font-size:30pt;color:#c6bda9}
+  .sec-head h2{font-size:15.5pt}
+  .sec-kicker{font-size:7.6pt;letter-spacing:.6pt}
+  .sec-stat .big{font-size:14pt}
+  h3{font-size:11.7pt;margin:11pt 0 4pt}
+  p{margin:0 0 7pt}
+  main table{font-size:9.2pt;margin:5pt 0 10pt}
+  main th{font-size:8.8pt;padding:4.5pt 5pt}
+  main td{padding:4pt 5pt;line-height:1.65}
+  main tbody tr:nth-child(even){background:#faf8f2}
+  .kv{margin:6pt 0 10pt}
+  .kv>div{padding:7pt 5pt}
+  .kv .v{font-size:16pt}
+  .kv .l{font-size:8.4pt}
+  .callout{padding:7pt 9pt;margin:8pt 0 10pt;font-size:9.6pt}
+  .code,.out{margin:0 0 8pt}
+  .code pre,.out pre{font-size:7.8pt;line-height:1.55;padding:7pt 9pt}
+  .code-bar{padding:3pt 7pt}
+  .fig{margin:6pt 0 10pt}
+  .toc-list li{padding:4.5pt 0;font-size:9.8pt}
+  .toc-list .tn{font-size:8.6pt}
+  .toc-list .tl{font-size:8.6pt}
+  .toc-block{margin-bottom:12pt}
+  .end-note{margin-top:14pt;font-size:9pt}
+  .toc-page{page-break-before:always}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
+</style>
+</head><body>
+<div class="shell">
+<aside class="side" aria-label="محتويات التقرير">
+  <a class="brand" href="#top" aria-label="أعلى المستند"><span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-28 12 12)"/><circle cx="19.4" cy="7.1" r="1.3"/></svg></span><span><b>المؤشرات والقرارات</b><small>المرحلة الخامسة · تقرير فني</small></span></a>
+  <span class="navtag">المحتويات</span>
+  <nav class="nav" aria-label="أقسام التقرير">
+      <a href="#p1"><i>01</i>الفهرس</a>
+      <a href="#p2"><i>02</i>كيف يُقرأ الكتالوج</a>
+      <a href="#p4"><i>03</i>المؤشرات حسب المحور</a>
+      <a href="#p10"><i>04</i>الأساس والحدود</a>
+      <a href="#p13"><i>05</i>خريطة اللوحة</a>
+      <a href="#p14"><i>06</i>القرارات</a>
+  </nav>
+  <div class="side-foot">
+    <div class="cap">بنية التقرير</div>
+    <div class="ticks" aria-hidden="true"><i class="g1"></i><i class="g1"></i><i class="g1"></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i></div>
+    <div class="tcap"><b>14</b> قسمًا في <b>3</b> أجزاء</div>
+  </div>
+  <div class="pbar" id="pbar" aria-hidden="true"><i></i></div>
+</aside>
+<main class="doc" id="top">
+<div class="doc-top"><span>تقرير فني · المرحلة الخامسة</span><span><b id="docMeta"></b></span></div>
+
+<div class="cover"><div class="cv-hero">
+<div class="cv-kicker">المشروع النهائي — الدورة الخامسة</div>
+<h1>كتالوج المؤشرات والقرارات</h1>
+<div class="cv-line"></div>
+<div class="cv-sub">ما يجب أن يخرج من التحليل ليتحوّل إلى قرار في سلسلة الإمداد</div>
+<div class="cv-tag">49 مؤشرًا · 76 عمودًا مشتقة موثّقة · 10 هويات تحقق · طبقة سيلفر واحدة</div>
+</div>
+<div class="cv-grid">
+<div><span class="ck">المصدر</span><span class="cv">طبقة السيلفر — 31 جدولًا و1,057,452 صفًا</span></div>
+<div><span class="ck">النافذة</span><span class="cv">1 يناير 2013 إلى 31 مايو 2016</span></div>
+<div><span class="ck">محور التحليل</span><span class="cv">أداء المخزون ومستوى الخدمة</span></div>
+<div><span class="ck">الاستخدام</span><span class="cv">عقد القياس لطبقة الذهب ولوحات Power BI</span></div>
+</div>
+<div class="cv-note">كل رقم في هذا الكتالوج مخرج تشغيل فعلي على طبقة السيلفر، وليس تقديرًا ولا نقلًا من تقرير سابق. العمود الأخير في كل جدول هو خط الأساس الذي تُقاس عليه أي لوحة تُبنى لاحقًا.</div>
+</div>
+
+<section id="p1" class="toc-page nar"><div class="sec-head">
+<div class="sec-no">&#8801;</div>
+<div class="sec-h"><div class="sec-kicker">دليل القراءة</div><h2>محتويات الكتالوج</h2></div>
+<div class="sec-stat"><span class="big">49</span><span class="lbl">مؤشرًا</span></div>
+</div>
+<div class="toc-block"><div class="tb-title">المدخل</div><ul class="toc-list">
+<li class="nar"><span class="tn">01</span><span class="tt">كيف يُقرأ الكتالوج: بنية بطاقة المؤشر وقواعد الحكم</span><span class="tl">صيغة، مصدر، قرار، خط أساس</span></li>
+<li class="nar"><span class="tn">02</span><span class="tt">خريطة القرارات السبعة</span><span class="tl">أي قرار تشغيلي يخدمه أي مؤشر</span></li>
+</ul></div>
+<div class="toc-block"><div class="tb-title">المؤشرات حسب المحور</div><ul class="toc-list">
+<li class="l-demand"><span class="tn">03</span><span class="tt">مؤشرات الطلب</span><span class="tl">الحجم، القيمة، النمو، الطلب المفتوح، الخصم</span></li>
+<li class="l-service"><span class="tn">04</span><span class="tt">مؤشرات مستوى الخدمة</span><span class="tl">التعبئة، الاكتمال، الموعد، الفوترة، النقص</span></li>
+<li class="l-stock"><span class="tn">05</span><span class="tt">مؤشرات المخزون</span><span class="tl">القيمة، التغطية، الحدود، ABC، الجرد، التبريد</span></li>
+<li class="l-supply"><span class="tn">06</span><span class="tt">مؤشرات الشراء والموردين</span><span class="tl">الالتزام، زمن التوريد، التركيز، الأوامر المفتوحة</span></li>
+<li class="l-finance"><span class="tn">07</span><span class="tt">مؤشرات العملاء والمال</span><span class="tl">الإيراد، الهامش، الخسارة، التركيز، الذمم</span></li>
+<li class="l-ops"><span class="tn">08</span><span class="tt">مؤشرات العمليات وسلسلة التبريد</span><span class="tl">المنتقون، سرعة التجهيز، الحرارة</span></li>
+</ul></div>
+<div class="toc-block"><div class="tb-title">الأساس التقني والحدود</div><ul class="toc-list">
+<li class="nar"><span class="tn">09</span><span class="tt">كتالوج الأعمدة المشتقة: 76 عمودًا وقاعدتها</span><span class="tl">ما حسبناه، وبأي صيغة، وأين يُستخدم</span></li>
+<li class="nar"><span class="tn">10</span><span class="tt">الهويات التي يجب أن تُغلق</span><span class="tl">عشر معادلات تحقق بين الجداول</span></li>
+<li class="nar"><span class="tn">11</span><span class="tt">حدود القياس: ما لا يجوز أن يظهر في لوحة</span><span class="tl">عشر حالات موثّقة بالرقم</span></li>
+<li class="nar"><span class="tn">12</span><span class="tt">خريطة اللوحة: ست صفحات وجمهورها</span><span class="tl">من الكتالوج إلى Power BI</span></li>
+<li class="nar"><span class="tn">13</span><span class="tt">الخلاصة: ستة قرارات تستند إليها الأرقام</span><span class="tl">ما تفعله الإدارة يوم الاثنين</span></li>
+</ul></div>
+<div class="callout good">هذا الكتالوج ليس تقرير نتائج جديدًا؛ هو <b>عقد قياس</b>. كل مؤشر فيه محدد بصيغته ومصدره وخط أساسه، حتى لا يُبنى في اللوحة رقم ثانٍ بنفس الاسم وبمعنى مختلف. وما لا يمكن قياسه مذكور صراحة في القسم الحادي عشر بدل أن يُترك فراغًا يُملأ بالافتراض.</div>
+</section>
+
+<section id="p2" class="nar-sec nar"><div class="sec-head">
+<div class="sec-no">01</div>
+<div class="sec-h"><div class="sec-kicker">المدخل</div><h2>كيف يُقرأ الكتالوج</h2>
+<div class="sec-role">كل مؤشر يُعرض بأربعة عناصر ثابتة: الصيغة التي تُحسب بها، والمصدر الذي تُقرأ منه، والقرار الذي يخدمه، وخط الأساس الحالي. مؤشر بلا قرار ليس مؤشرًا، ومؤشر بلا صيغة ليس قابلًا للتدقيق.</div></div>
+</div>
+<h3>بنية بطاقة المؤشر</h3>
+<ul>
+<li><b>المؤشر:</b> الاسم الذي سيظهر في اللوحة، ويجب أن يبقى واحدًا لا يتغير بين التقرير واللوحة.</li>
+<li><b>الصيغة والمصدر:</b> البسط والمقام وأسماء الأعمدة والجدول، مكتوبة كما تُحسب فعلًا لا كما تُشرح شفهيًا.</li>
+<li><b>القرار:</b> الفعل الإداري الذي يتغير إذا تحرك المؤشر، ومن يملك هذا الفعل.</li>
+<li><b>خط الأساس:</b> قيمة اليوم على طبقة السيلفر، وهي المرجع الذي يُثبت أن اللوحة تحسب الشيء نفسه.</li>
+</ul>
+<h3>ست قواعد تحكم كل رقم بعده</h3>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="data"><thead><tr><th style="width:5%">#</th><th style="width:26%">القاعدة</th><th>ما تعنيه عمليًا</th><th style="width:28%">مثالها في هذا الكتالوج</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><b>مقياسان لا مقياس واحد</b></td><td>التعبئة بالوحدات والموعد بالأيام لا يُدمجان في رقم «خدمة» واحد.</td><td>96.13% تعبئة مقابل 93.65% التزام، وهما لا يُجمعان.</td></tr>
+<tr><td class="num">2</td><td><b>الاستبعاد لا الافتراض</b></td><td>ما لا يُرصد يُخرج من المقام ويُعلَّم، ولا يُملأ بصفر.</td><td>84 فاتورة بلا تأكيد تسليم خارج نسبة الالتزام.</td></tr>
+<tr><td class="num">3</td><td><b>اللقطة ليست سلسلة</b></td><td>رصيد المخزون صورة يوم واحد، ولا يُنسب إليه اتجاه زمني.</td><td>قيمة المخزون وتغطيته بصيغة الحاضر فقط.</td></tr>
+<tr><td class="num">4</td><td><b>الرقم ليس قرارًا</b></td><td>كل مؤشر يجب أن يُسمّي الفعل الذي يحركه ومن يملكه.</td><td>تركيز الموردين 98.4% يقود إلى قرار تنويع المصدر.</td></tr>
+<tr><td class="num">5</td><td><b>النسبة من مجموع البسط والمقام</b></td><td>لا متوسط لنسب؛ تُحسب النسبة من إجمالي البسط على إجمالي المقام.</td><td>التعبئة = 8,950,628 ÷ 9,310,904 لا متوسط معدلات الأصناف.</td></tr>
+<tr><td class="num">6</td><td><b>النتيجة السلبية نتيجة</b></td><td>غياب الظاهرة يُعرض بعدد، ولا يُحذف لأنه لا يبيع شريحة.</td><td>صفر مخزون راكد وصفر قراءة حرارة خارج النطاق.</td></tr>
+</tbody></table></div></div></div></div>
+<div class="callout"><b>الفرق عن تقرير المرحلة الرابعة:</b> ذاك كان يسأل «ماذا تقول البيانات؟»، وهذا يسأل «ما الذي يجب أن يُقاس باستمرار، وبأي تعريف، حتى يتغير القرار؟». الأول يُنتج معرفة، والثاني يُنتج نظام قياس.</div>
+</section>
+
+<section id="p3" class="nar-sec nar"><div class="sec-head">
+<div class="sec-no">02</div>
+<div class="sec-h"><div class="sec-kicker">المدخل</div><h2>خريطة القرارات السبعة</h2>
+<div class="sec-role">سبعة قرارات تشغيلية يملكها فريق سلسلة الإمداد. كل قرار له مؤشرات مرشدة ومؤشرات تحقق، ولا يُعرض مؤشر في اللوحة إن لم يكن تابعًا لواحد منها.</div></div>
+<div class="sec-stat"><span class="big">7</span><span class="lbl">قرارات</span></div>
+</div>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="data"><thead><tr><th style="width:17%">القرار</th><th style="width:14%">مالكه</th><th style="width:24%">المؤشرات المرشدة</th><th>السؤال الذي يجيب عنه</th><th style="width:16%">الأثر المتوقع</th></tr></thead><tbody>
+<tr><td><b>1. تجميد أو استئناف الشراء</b></td><td>إدارة المخزون</td><td>أيام التغطية، الوحدات على الرف، الحدود</td><td>هل نشتري أكثر بينما الرف يكفي سنوات؟</td><td>تحرير رأس مال محتجز</td></tr>
+<tr><td><b>2. أولوية التوريد</b></td><td>المشتريات</td><td>تركيز الموردين، زمن التوريد، الالتزام بالوارد</td><td>أي صنف يُطلب أولًا وممن؟</td><td>تقليل النقص والانتظار</td></tr>
+<tr><td><b>3. إصلاح مستوى الخدمة</b></td><td>العمليات</td><td>التعبئة، الاكتمال، أصناف النقص، الطلب المفتوح</td><td>أين يفشل التسليم: الرف أم الموعد؟</td><td>رفع رضا العميل</td></tr>
+<tr><td><b>4. تسعير ومراجعة الهامش</b></td><td>المالية</td><td>مجمل الربح، أسطر الخاسرة، الأصناف ذات الهامش السالب</td><td>أي بيع يخسر وأي خصم يستهلك الهامش؟</td><td>حماية الربحية</td></tr>
+<tr><td><b>5. تخصيص العملاء والمخاطر</b></td><td>المبيعات</td><td>تركيز الإيراد، حدود الائتمان، الذمم</td><td>من يحمل المخاطر فعلًا ومن يستحق الأولوية؟</td><td>تركيز الجهد على الأثر</td></tr>
+<tr><td><b>6. ضبط الطاقة اليومية</b></td><td>المستودع</td><td>حمل المنتقين، سرعة التجهيز، الأوامر المفتوحة</td><td>هل الطاقة موزعة أم مركّزة على شخص؟</td><td>تقليل التأخير الداخلي</td></tr>
+<tr><td><b>7. الالتزام بسلسلة التبريد</b></td><td>الجودة</td><td>قراءات الحرارة، الأصناف المبردة، خارج النطاق</td><td>هل وصل المنتج المبرد داخل النطاق؟</td><td>منع التلف والمسؤولية</td></tr>
+</tbody></table></div></div></div></div>
+<h3>كيف تُقرأ الخريطة في المناقشة</h3>
+<p>السطر الأول في أي عرض إداري يجب أن يكون قرارًا لا رقمًا. الرقم «3,624 يوم تغطية» ليس رسالة؛ الرسالة «أوقف الشراء غير الضروري». ولهذا كل جدول في الأقسام التالية يحمل عمود قرار صريحًا، حتى لا يتحول العرض إلى قائمة أرقام بلا مالك.</p>
+<div class="callout good"><b>الترتيب ليس عشوائيًا:</b> القراران الأول والثاني (الشراء والتوريد) يسبقان قرار الخدمة، لأن بيانات هذه الشركة تقول إن المشكلة الكبرى ليست نقص الشراء بل زيادته. أي خطة تبدأ بزيادة الطلب على الموردين ستزيد المخزون الذي يكفي أصلًا سنوات.</div>
+</section>
+
+<section id="p4" class="nar-sec l-demand"><div class="sec-head">
+<div class="sec-no">03</div>
+<div class="sec-h"><div class="sec-kicker">محور أول</div><h2>مؤشرات الطلب</h2>
+<div class="sec-role">تجيب عن: كم يطلب السوق، وكيف يتغير، وكم منه لم يُنفَّذ بعد. هذه المؤشرات تُبنى من رؤوس الأوامر وسطورها فقط، ولا تحتاج أي تقدير.</div></div>
+<div class="sec-stat"><span class="big">10</span><span class="lbl">مؤشرات</span></div>
+</div>
+<div class="kv">
+<div><span class="v">9,310,904</span><span class="l">وحدة مطلوبة في أربع سنوات</span></div>
+<div><span class="v">73,595</span><span class="l">أمر بيع</span></div>
+<div><span class="v">3,085</span><span class="l">أمر ما زال مفتوحًا</span></div>
+<div><span class="v">+8.06%</span><span class="l">نمو الوحدات من 2013 إلى 2014</span></div>
+</div>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:19%">المؤشر</th><th style="width:34%">الصيغة والمصدر</th><th style="width:27%">القرار الذي يخدمه</th><th style="width:20%">خط الأساس</th></tr></thead><tbody>
+<tr><td><b>حجم الطلب بالوحدات</b></td><td><span class="fx">SUM(OrderLines.Quantity)</span></td><td>تخطيط السعة والمخزون الآمن على مستوى الشركة</td><td class="num">9,310,904</td></tr>
+<tr><td><b>قيمة الطلب الصافية</b></td><td><span class="fx">SUM(OrderLines.LineValueNet)</span></td><td>تقدير الإيراد المتوقع قبل الفوترة</td><td class="num">177,634,276.40</td></tr>
+<tr><td><b>متوسط قيمة الأمر</b></td><td><span class="fx">SUM(LineValueNet) / COUNT(DISTINCT OrderID)</span></td><td>سياسة الحد الأدنى وشرائح العملاء</td><td class="num">2,413.67</td></tr>
+<tr><td><b>متوسط السطور لكل أمر</b></td><td><span class="fx">COUNT(*) / COUNT(DISTINCT OrderID)</span></td><td>تقدير تعقيد التجهيز ووقت المنتقي</td><td class="num">3.14</td></tr>
+<tr><td><b>الطلب المفتوح (أوامر / قيمة)</b></td><td><span class="fx">Orders.IsOpenDemand = 1</span> مع قيمة السطور</td><td>متابعة الأوامر غير المجهزة قبل أن تتأخر</td><td class="num">3,085<br>5,372,935.20</td></tr>
+<tr><td><b>الطلب غير المكتمل (وحدات / أسطر)</b></td><td><span class="fx">SUM(UnmetUnits)</span> من <span class="fx">Quantity - PickedQuantity</span></td><td>تحديد موضع النقص: صنف أم أمر كامل</td><td class="num">360,276<br>3,147</td></tr>
+<tr><td><b>نمو الطلب السنوي</b></td><td>مجموع الوحدات لكل سنة مقابل التي قبلها</td><td>توسيع أم تثبيت الطاقة الشرائية</td><td class="num">+8.06%<br>+7.49%</td></tr>
+<tr><td><b>تنوع المحفظة (عملاء / أصناف)</b></td><td><span class="fx">COUNT(DISTINCT CustomerID)</span> و<span class="fx">COUNT(DISTINCT StockItemID)</span></td><td>قياس الاعتماد على عميل أو صنف</td><td class="num">663<br>227</td></tr>
+<tr><td><b>الخصم الترويجي (أسطر / قيمة)</b></td><td><span class="fx">PromotionalPriceFlag = 1</span> و<span class="fx">SUM(PromotionalValueGiven)</span></td><td>مراجعة تكلفة العروض على الهامش</td><td class="num">512<br>160,987.55</td></tr>
+<tr><td><b>الطلب الشهري</b></td><td>مجموع الوحدات لكل شهر مع استثناء مايو 2016</td><td>توزيع حمل العمل داخل السنة</td><td class="num">1,795</td></tr>
+</tbody></table></div></div></div></div>
+<h3>ماذا تقول هذه الأرقام قبل أن تُرسم</h3>
+<p>الطلب ينمو بنحو ثمانية في المئة سنويًا بلا موسمية حادة، ومتوسط الأمر صغير (2,413.67 لقيمة 3.14 سطرًا)، أي أن العمل هو كثرة أوامر لا ضخامة أوامر. هذا يفسّر لماذا يهم مؤشر «متوسط السطور» في قرار الطاقة أكثر من مؤشر القيمة.</p>
+<p>الطلب المفتوح وحدوده 3,085 أمرًا بقيمة 5,372,935.20، وهي نفسها قيمة النقص المحسوبة في محور الخدمة. تطابق الرقمين ليس صدفة: كل أمر لم يكتمل تجهيزه هو أمر ما زال مفتوحًا، والفرق بين 3,085 و3,147 أن الأمر قد يحتوي أكثر من سطر ناقص. أي لوحة تعرض الرقمين كأنهما ظاهرتان مختلفتان ستضلّل القارئ.</p>
+<div class="callout"><b>قاعدة العرض:</b> لا تُعرض قيمة الطلب المفتوح كخسارة. هي قيمة مؤجلة قابلة للتحقق، وتصبح خسارة فقط بعد أن يُثبت أن السطر لن يُنفَّذ داخل النافذة الزمنية.</div>
+</section>
+
+<section id="p5" class="nar-sec l-service"><div class="sec-head">
+<div class="sec-no">04</div>
+<div class="sec-h"><div class="sec-kicker">محور ثانٍ</div><h2>مؤشرات مستوى الخدمة</h2>
+<div class="sec-role">تجيب عن سؤالين لا يُخلطان: هل أخذ العميل الكمية التي طلبها، وهل أخذها في الموعد؟ الأول بالوحدات، والثاني بالأيام، ولا يصلح دمجهما في رقم واحد.</div></div>
+<div class="sec-stat"><span class="big">8</span><span class="lbl">مؤشرات</span></div>
+</div>
+<div class="kv">
+<div><span class="v">96.13%</span><span class="l">معدل التعبئة بالوحدات</span></div>
+<div><span class="v">95.81%</span><span class="l">أوامر اكتملت كل سطورها</span></div>
+<div><span class="v">93.65%</span><span class="l">التزام بموعد التسليم</span></div>
+<div><span class="v">7 أيام</span><span class="l">وسيط التأخر للفواتير المتأخرة</span></div>
+</div>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:19%">المؤشر</th><th style="width:34%">الصيغة والمصدر</th><th style="width:27%">القرار الذي يخدمه</th><th style="width:20%">خط الأساس</th></tr></thead><tbody>
+<tr><td><b>معدل التعبئة بالوحدات</b></td><td><span class="fx">SUM(PickedQuantity) / SUM(Quantity)</span></td><td>قرار التوفر: هل الرف يكفي الطلب؟</td><td class="num">96.13%</td></tr>
+<tr><td><b>معدل اكتمال الأوامر</b></td><td>أوامر بلا أي سطر ناقص ÷ إجمالي الأوامر</td><td>تجربة العميل: أمر كامل أم أمر ناقص؟</td><td class="num">95.81%<br>70,510 / 73,595</td></tr>
+<tr><td><b>الالتزام بموعد التسليم</b></td><td><span class="fx">IsOnTime = 1</span> ÷ الفواتير القابلة للرصد</td><td>قرار التوصيل والجدولة</td><td class="num">93.65%<br>65,956 / 70,426</td></tr>
+<tr><td><b>حجم التأخر (عدد / وسيط / أقصى)</b></td><td><span class="fx">COUNT(IsLate)</span> ووسيط وأقصى <span class="fx">LateDays</span></td><td>أولوية معالجة المتأخرات الكبيرة</td><td class="num">4,470<br>7<br>1,114</td></tr>
+<tr><td><b>فواتير بلا تأكيد تسليم</b></td><td><span class="fx">DeliveryNotObservable = 1</span></td><td>استبعاد من المقام لا احتسابها فشلًا</td><td class="num">84</td></tr>
+<tr><td><b>سرعة الفوترة (نفس اليوم)</b></td><td><span class="fx">OrderToInvoiceDays = 0</span></td><td>تقصير دورة الطلب إلى التحصيل</td><td class="num">93.66%</td></tr>
+<tr><td><b>تركّز النقص</b></td><td><span class="fx">COUNT(DISTINCT StockItemID)</span> حيث <span class="fx">IsUnmet = 1</span></td><td>شراء أصناف بعينها لا زيادة عامة</td><td class="num">9 / 227</td></tr>
+<tr><td><b>قيمة النقص وهامشه</b></td><td><span class="fx">SUM(UnmetRevenueNet)</span> و<span class="fx">SUM(UnmetMarginEstimate)</span></td><td>تكلفة الفرصة الضائعة من الهامش</td><td class="num">5,372,935.20<br>3,000,781.60</td></tr>
+</tbody></table></div></div></div></div>
+<h3>لماذا لا يُدمج المقياسان</h3>
+<p>يمكن أن تُلتقط كل الوحدات وتُسلَّم متأخرة، ويمكن أن تُلتقط كمية ناقصة وتُسلَّم في الموعد. دمج الرقمين في «مستوى خدمة 95%» يخفي أي الفشلين يحدث، ويجعل القرار أعمى. لهذا في اللوحة صفحتان مستقلتان: واحدة للوحدات وأخرى للأيام.</p>
+<p>وزيادة على ذلك، النقص ليس ظاهرة مستودع عامة: تسعة أصناف من 227 هي مصدر كل الوحدات الناقصة. مؤشر «أصناف النقص» هو الذي يحوّل الرقم من شكوى إلى أمر شراء محدد.</p>
+<div class="callout danger"><b>تحذير في القراءة:</b> 3.02% من قيمة الطلب لم تُنفَّذ (5,372,935.20 من 177,634,276.40). لكن الشهر الأخير (مايو 2016) مقصوص النتائج، فالأوامر فيه قد تبدو مفتوحة لأن البيانات تتوقف قبل مآلها. أي نسبة خدمة شهرية يجب أن تُعلَّم بهذا القيد أو تستثني الشهر.</div>
+</section>
+
+<section id="p6" class="nar-sec l-stock"><div class="sec-head">
+<div class="sec-no">05</div>
+<div class="sec-h"><div class="sec-kicker">محور ثالث</div><h2>مؤشرات المخزون</h2>
+<div class="sec-role">تجيب عن: كم رأس المال المحتجز، وكم يوم يكفي، وأي صنف يستحق المتابعة. الرصيد لقطة يوم 31 مايو 2016، فكل مؤشر هنا بصيغة الحاضر ولا يُنسب إليه اتجاه زمني.</div></div>
+<div class="sec-stat"><span class="big">10</span><span class="lbl">مؤشرات</span></div>
+</div>
+<div class="kv">
+<div><span class="v">475.3M</span><span class="l">قيمة المخزون بالتكلفة</span></div>
+<div><span class="v">3,624</span><span class="l">يوم تغطية تقريبًا</span></div>
+<div><span class="v">2</span><span class="l">صنفان تحت حد إعادة الطلب</span></div>
+<div><span class="v">0</span><span class="l">أصناف راكدة خلال 90 يومًا</span></div>
+</div>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:19%">المؤشر</th><th style="width:34%">الصيغة والمصدر</th><th style="width:27%">القرار الذي يخدمه</th><th style="width:20%">خط الأساس</th></tr></thead><tbody>
+<tr><td><b>قيمة المخزون بالتكلفة</b></td><td><span class="fx">SUM(StockValueAtCost)</span> = <span class="fx">QuantityOnHand × LastCostPrice</span></td><td>قياس رأس المال المحتجز في الرف</td><td class="num">475,279,296.35</td></tr>
+<tr><td><b>قيمة المخزون بسعر البيع</b></td><td><span class="fx">SUM(QuantityOnHand × UnitPrice)</span></td><td>قيمة البيع المحتملة مقابل التكلفة</td><td class="num">980,760,440.97</td></tr>
+<tr><td><b>الوحدات على الرف</b></td><td><span class="fx">SUM(QuantityOnHand)</span></td><td>حجم المركز ومقارنته بالطلب السنوي</td><td class="num">30,343,296</td></tr>
+<tr><td><b>أيام التغطية</b></td><td>الرصيد ÷ متوسط الصادر اليومي (1,069 يوم عمل)</td><td>تجميد أو استئناف الشراء</td><td class="num">3,624</td></tr>
+<tr><td><b>أصناف تحت حد إعادة الطلب</b></td><td><span class="fx">AtOrBelowReorderLevel = 1</span></td><td>إعادة طلب فورية للأصناف الحرجة</td><td class="num">2 / 227</td></tr>
+<tr><td><b>أصناف بهامش سالب</b></td><td><span class="fx">UnitPrice &lt; LastCostPrice</span></td><td>تسعير أو إيقاف بيع</td><td class="num">4</td></tr>
+<tr><td><b>تصنيف ABC (عدد الأصناف)</b></td><td>تراكمي الإيراد لكل صنف: 70% / 90% / الباقي</td><td>أولوية المتابعة والجرد الدوري</td><td class="num">53 / 48 / 126</td></tr>
+<tr><td><b>انحراف الجرد</b></td><td><span class="fx">QuantityOnHand - LastStocktakeQuantity</span></td><td>دقة السجلات قبل أي قرار شراء</td><td class="num">889,487<br>225 / 227</td></tr>
+<tr><td><b>المخزون المبرد</b></td><td><span class="fx">IsChillerStock = 1</span></td><td>متطلبات سلسلة التبريد والمسؤولية</td><td class="num">8</td></tr>
+<tr><td><b>المخزون الراكد</b></td><td>أصناف بلا صادر خلال 90 يومًا</td><td>تصفية أو إيقاف شراء</td><td class="num">0 / 227</td></tr>
+</tbody></table></div></div></div></div>
+<h3>الرقم الذي يقلب القرار</h3>
+<p>30,343,296 وحدة على الرف، والصادر السنوي نحو 2.9 مليون وحدة. النسبة نفسها تعني تغطية تقارب عشر سنوات. وهذه ليست حسبة تقديرية: هي قسمة الرصيد على متوسط الصادر اليومي المرصود في دفتر الحركات. أي حديث عن «نقص مخزون» في هذه الشركة يجب أن يبدأ بتحديد الصنف التسعة الذي يُحدث النقص، لا بزيادة أوامر الشراء.</p>
+<p>وحدود إعادة الطلب غير صالحة كمنبّه: 221 صنفًا من 227 فوق مستوى الهدف، و218 منها تتجاوزه بأكثر من مئة ضعف، وصنفان فقط تحت الحد. لذلك لا تُستخدم هذه الحدود في أي مؤشر قرار، بل تُستخدم كدليل على أن السياسة نفسها تحتاج إعادة ضبط.</p>
+<div class="callout"><b>تصنيف ABC محسوب من الإيراد لا من الوحدات:</b> الفئة A فيها 53 صنفًا تحمل 119,915,143 (69.6%)، والثانية 48 صنفًا تحمل 34,917,640.15 (20.3%)، والثالثة 126 صنفًا تحمل 17,428,558.05 (10.1%). أي جرد دوري يجب أن يبدأ بالـ53 لا بالـ227.</div>
+</section>
+
+<section id="p7" class="nar-sec l-supply"><div class="sec-head">
+<div class="sec-no">06</div>
+<div class="sec-h"><div class="sec-kicker">محور رابع</div><h2>مؤشرات الشراء والموردين</h2>
+<div class="sec-role">تجيب عن: هل نشتري بالقدر الصحيح، وهل يصل ما اشتريناه، ومن يتحمل المخاطرة إذا توقف مورد؟ المصدر رؤوس أوامر الشراء وسطورها وحركات الاستلام.</div></div>
+<div class="sec-stat"><span class="big">8</span><span class="lbl">مؤشرات</span></div>
+</div>
+<div class="kv">
+<div><span class="v">139.8M</span><span class="l">وحدة مشتراة في أربع سنوات</span></div>
+<div><span class="v">99.75%</span><span class="l">معدل توريد الوارد</span></div>
+<div><span class="v">98.4%</span><span class="l">حصة أعلى موردين اثنين</span></div>
+<div><span class="v">1 يوم</span><span class="l">وسيط زمن التوريد الفعلي</span></div>
+</div>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:19%">المؤشر</th><th style="width:34%">الصيغة والمصدر</th><th style="width:27%">القرار الذي يخدمه</th><th style="width:20%">خط الأساس</th></tr></thead><tbody>
+<tr><td><b>قيمة الشراء</b></td><td><span class="fx">SUM(PurchaseOrders.OrderedValueNet)</span></td><td>قياس حجم الالتزام الشرائي</td><td class="num">946,715,166.50</td></tr>
+<tr><td><b>الوحدات المشتراة مقابل المطلوبة</b></td><td><span class="fx">SUM(POL.OrderedUnits)</span> مقابل <span class="fx">SUM(OrderLines.Quantity)</span></td><td>موازنة الشراء بالطلب الفعلي</td><td class="num">139,778,604<br>9,310,904</td></tr>
+<tr><td><b>معدل توريد الوارد</b></td><td><span class="fx">SUM(OutersReceived) / SUM(OutersOrdered)</span></td><td>الزام المورد بالكميات المتعاقد عليها</td><td class="num">99.75%</td></tr>
+<tr><td><b>زمن التوريد الفعلي (وسيط / متوسط)</b></td><td><span class="fx">LastReceiptDate - OrderDate</span></td><td>ضبط المخزون الآمن ونقطة إعادة الطلب</td><td class="num">1<br>1.44</td></tr>
+<tr><td><b>تركيز الموردين (أعلى 1 / أعلى 2)</b></td><td>حصة كل مورد من عدد أوامر الشراء</td><td>قرار تنويع المصدر وتقليل المخاطرة</td><td class="num">50.9%<br>98.4%</td></tr>
+<tr><td><b>موردون بلا شراء</b></td><td><span class="fx">IsUsedInSourcing = 0</span></td><td>تنظيف القائمة أو تفعيل بديل</td><td class="num">6 / 13</td></tr>
+<tr><td><b>أوامر شراء مفتوحة</b></td><td><span class="fx">IsOpenOrder = 1</span></td><td>متابعة الاستلام وإغلاق الالتزام</td><td class="num">2</td></tr>
+<tr><td><b>تأخر الاستلام</b></td><td><span class="fx">IsLateReceipt = 1</span></td><td>لا يصلح لقرار: العلم ثابت في كل السطور</td><td class="num">—</td></tr>
+</tbody></table></div></div></div></div>
+<h3>الرقم الذي يجب أن يتصدر العرض</h3>
+<p>الشركة اشترت 139,778,604 وحدة في أربع سنوات، وطلبت العملاء 9,310,904 وحدة في الفترة نفسها. النسبة خمسة عشر إلى واحد. ومعدل توريد الوارد 99.75% يعني أن المشكلة ليست في وصول ما طُلب، بل في كمية ما طُلب أصلًا. أي لوحة تعرض «التزام المورد» كأول رقم ستُخفي هذا التناقض.</p>
+<p>وفي المقابل، تركيز الموردين خطر مستقل: موردان يحملان 98.4% من أوامر الشراء، وأحدهما وحده 50.9%. هذا قرار تنويع لا قرار تسعير.</p>
+<div class="callout danger"><b>ما لا يجوز رسمه:</b> «صفر تأخر استلام» ليس إنجازًا. العمود <span class="fx">IsLateReceipt</span> ثابت على القيمة الخطأ في كل السطور، و<span class="fx">PriceVarianceNet</span> ثابت على صفر. عرض أحدهما كأداء موردين يُعد ادعاءً غير مسنود بالبيانات.</div>
+</section>
+
+<section id="p8" class="nar-sec l-finance"><div class="sec-head">
+<div class="sec-no">07</div>
+<div class="sec-h"><div class="sec-kicker">محور خامس</div><h2>مؤشرات العملاء والمال</h2>
+<div class="sec-role">تجيب عن: من يدفع، وكم يترك هامشًا، وأين يتركّز الخطر. المصدر الفواتير وسطورها وحركات العملاء والموردين، بلا أي تقدير.</div></div>
+<div class="sec-stat"><span class="big">8</span><span class="lbl">مؤشرات</span></div>
+</div>
+<div class="kv">
+<div><span class="v">172.3M</span><span class="l">إيراد مفوتر</span></div>
+<div><span class="v">49.77%</span><span class="l">مجمل الربح</span></div>
+<div><span class="v">39</span><span class="l">عميلًا عليه رصيد مفتوح</span></div>
+<div><span class="v">2.11%</span><span class="l">حصة أعلى عشرة عملاء</span></div>
+</div>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:19%">المؤشر</th><th style="width:34%">الصيغة والمصدر</th><th style="width:27%">القرار الذي يخدمه</th><th style="width:20%">خط الأساس</th></tr></thead><tbody>
+<tr><td><b>الإيراد المفوتر</b></td><td><span class="fx">SUM(InvoiceLines.BilledNet)</span></td><td>قياس الأعمال الفعلي لا الوعد</td><td class="num">172,261,341.20</td></tr>
+<tr><td><b>مجمل الربح (قيمة / نسبة)</b></td><td><span class="fx">SUM(LineProfit) / SUM(BilledNet)</span></td><td>قرار التسعير والمزيج</td><td class="num">85,729,180.90<br>49.77%</td></tr>
+<tr><td><b>أسطر خاسرة (عدد / قيمة)</b></td><td><span class="fx">LineProfit &lt; 0</span> وعددها ونسبتها</td><td>مراجعة سعر أو إيقاف صنف</td><td class="num">4,626<br>4,962,959.45</td></tr>
+<tr><td><b>تركيز الإيراد (أعلى 10 / أعلى عميل)</b></td><td>حصة أعلى عشرة عملاء وأعلى عميل</td><td>مخاطر التركيز وتوزيع الجهد</td><td class="num">2.11%<br>0.22%</td></tr>
+<tr><td><b>الذمم المدينة (قيمة / عملاء)</b></td><td>آخر رصيد جارٍ لكل عميل في <span class="fx">CustomerTransactions</span></td><td>قرار التحصيل ومتابعة المتأخر</td><td class="num">113,371.57<br>39</td></tr>
+<tr><td><b>الذمم الدائنة (قيمة / صفوف)</b></td><td><span class="fx">SUM(SupplierTransactions.OutstandingBalance)</span></td><td>جدولة السداد والاستفادة من شروط المورد</td><td class="num">2,721,678.21<br>2</td></tr>
+<tr><td><b>حدود الائتمان (عملاء)</b></td><td><span class="fx">HasCreditLimit = 1</span></td><td>سياسة البيع الآجل</td><td class="num">261 / 663</td></tr>
+<tr><td><b>شريحة العملاء (عدد / نسبة)</b></td><td>عدد العملاء لكل فئة</td><td>تخصيص العرض والخدمة</td><td class="num">459<br>69.2%</td></tr>
+</tbody></table></div></div></div></div>
+<h3>ثلاث قراءات في هذا المحور</h3>
+<p><b>الأولى:</b> التحصيل ليس نقطة الألم. 97,131 حركة من 97,147 مصفّرة الرصيد، والرصيد المفتوح 113,371.57 على 39 عميلًا. أي خطة تبدأ بتحسين التحصيل ستستهلك جهدًا في مكان سليم.</p>
+<p><b>الثانية:</b> الهامش صحي إجمالًا (49.77%) لكن 4,626 سطرًا تبيع بخسارة بقيمة 4,962,959.45. هذه ليست مشكلة تسعير عامة بل أصناف بعينها، ويجب أن تُقاطع مع مؤشر الأصناف ذات الهامش السالب (4 أصناف) قبل اتخاذ قرار.</p>
+<p><b>الثالثة:</b> الطلب منتشر: أعلى عشرة عملاء 2.11% فقط وأكبر عميل 0.22%. هذا يعني أن قرار النمو لا يُبنى على عميل واحد، وأن مخاطر التركيز الحقيقية في جانب العرض (الموردين) لا الطلب.</p>
+<div class="callout"><b>دقة منهجية:</b> الرصيد في حركات العملاء رصيد جارٍ، لذلك لا يُجمع كل الصفوف (كان سيعطي 267,011.44 وهو رقم مضاعف). الصحيح آخر صف لكل عميل. هذه قاعدة يجب أن تُثبَّت في اللوحة باسم المؤشر نفسه.</div>
+</section>
+
+<section id="p9" class="nar-sec l-ops"><div class="sec-head">
+<div class="sec-no">08</div>
+<div class="sec-h"><div class="sec-kicker">محور سادس</div><h2>مؤشرات العمليات وسلسلة التبريد</h2>
+<div class="sec-role">تجيب عن: هل الطاقة موزعة، وهل الدورة الداخلية سريعة، وهل وصل المنتج المبرد داخل النطاق؟ هذه أقل المحاور بيانات، ولذلك حدودها معلنة.</div></div>
+<div class="sec-stat"><span class="big">5</span><span class="lbl">مؤشرات</span></div>
+</div>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:19%">المؤشر</th><th style="width:34%">الصيغة والمصدر</th><th style="width:27%">القرار الذي يخدمه</th><th style="width:20%">خط الأساس</th></tr></thead><tbody>
+<tr><td><b>حمل المنتقين (عدد / متوسط / أقصى)</b></td><td>عدد الأوامر لكل <span class="fx">PickedByPersonID</span></td><td>توزيع العمل وإعادة توزيع الأعباء</td><td class="num">19<br>3,314<br>4,042</td></tr>
+<tr><td><b>أوامر بلا منتقٍ</b></td><td><span class="fx">PickerMissing = 1</span></td><td>كشف الأوامر التي لم تُسند</td><td class="num">10,623</td></tr>
+<tr><td><b>سرعة التجهيز (نفس اليوم / وسيط دقائق)</b></td><td><span class="fx">DATE(PickingCompletedWhen) = DATE(OrderDate)</span></td><td>قياس الدورة الداخلية قبل الشحن</td><td class="num">93.29%<br>660</td></tr>
+<tr><td><b>حرارة المركبات (قراءات / مدى / خارج النطاق)</b></td><td>قراءات <span class="fx">VehicleTemperatures</span> ونطاقها</td><td>الالتزام بسلسلة التبريد ومنع التلف</td><td class="num">65,998<br>3–5<br>0</td></tr>
+<tr><td><b>حرارة غرفة التبريد (قراءات / مدى)</b></td><td>قراءات <span class="fx">ColdRoomTemperatures</span></td><td>قرار غير ممكن: أربع قراءات فقط</td><td class="num">4<br>3.0–4.7</td></tr>
+</tbody></table></div></div></div></div>
+<h3>ما يقوله هذا المحور وما لا يقوله</h3>
+<p>الحمل موزّع نسبيًا: 19 منتقيًا بمتوسط 3,314 أمرًا ووسيط 3,235، وأقصى 4,042. الفرق بين الأقصى والوسيط 25% أي أن التوزيع غير كارثي لكنه غير متساوٍ. أما 10,623 أمرًا بلا منتقٍ فهي أوامر لم تُسند في البيانات، ولا يجوز قراءتها كلها كإهمال: منها 3,085 أمرًا لم يُجهَّز أصلًا.</p>
+<p>قراءات الحرارة سليمة داخل 3–5 درجات، ولا قراءة خارج نطاق صفر إلى ثماني درجات. لكن الدليل ضعيف: مركبة واحدة وحساسان فقط، وغرفة التبريد أربع قراءات. لذلك المؤشر يُعرض كحالة تحقق لا كتغطية كاملة لسلسلة التبريد.</p>
+<div class="callout"><b>ملاحظة دفاعية:</b> نطاق صفر إلى ثماني درجات هو الافتراض التشغيلي المعلن لقراءة النتائج، وليس معيارًا مأخوذًا من البيانات. تغييره يغيّر النتيجة، ولهذا يجب أن يُكتب على اللوحة نفسها.</div>
+</section>
+
+<section id="p10" class="nar-sec nar"><div class="sec-head">
+<div class="sec-no">09</div>
+<div class="sec-h"><div class="sec-kicker">الأساس التقني</div><h2>كتالوج الأعمدة المشتقة</h2>
+<div class="sec-role">76 عمودًا محسوبًا في طبقة السيلفر، كل عمود بقاعدته الحرفية والاستخدام الذي يبرر وجوده. أي عمود بلا استخدام في هذا الجدول يُحذف من طبقة الذهب، لأن العمود الذي لا يخدم قرارًا يصبح ضجيجًا في الموديل.</div></div>
+<div class="sec-stat"><span class="big">76</span><span class="lbl">عمودًا</span></div>
+</div>
+
+<h3>سطور الطلبات — 13 عمودًا</h3>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:22%">العمود</th><th style="width:44%">القاعدة</th><th>الاستخدام</th></tr></thead><tbody>
+<tr><td class="ref">UnmetUnits</td><td class="num">Quantity - PickedQuantity</td><td>قياس النقص بالوحدات</td></tr>
+<tr><td class="ref">LineValueNet</td><td class="num">Quantity * UnitPrice</td><td>قيمة الطلب الصافية</td></tr>
+<tr><td class="ref">LineValueGross</td><td class="num">LineValueNet * (1 + TaxRate/100)</td><td>القيمة مع الضريبة</td></tr>
+<tr><td class="ref">FillRate</td><td class="num">PickedQuantity / Quantity</td><td>تعبئة السطر الواحد</td></tr>
+<tr><td class="ref">IsUnmet</td><td class="num">UnmetUnits &gt; 0</td><td>علم السطر الناقص</td></tr>
+<tr><td class="ref">IsFullPick</td><td class="num">PickedQuantity = Quantity</td><td>سطر مكتمل</td></tr>
+<tr><td class="ref">IsPartialPick</td><td class="num">0 &lt; PickedQuantity &lt; Quantity</td><td>نقص جزئي لا كلي</td></tr>
+<tr><td class="ref">InvoiceCount</td><td>عدد الفواتير المرتبطة بالسطر</td><td>ربط الطلب بالفوترة</td></tr>
+<tr><td class="ref">IsInvoiced</td><td class="num">InvoiceCount &gt; 0</td><td>هل تحوّل السطر إلى إيراد</td></tr>
+<tr><td class="ref">PromotionalPriceFlag</td><td class="num">UnitPrice &lt; MasterUnitPrice</td><td>كشف البيع بخصم</td></tr>
+<tr><td class="ref">PromotionalValueGiven</td><td class="num">(MasterUnitPrice - UnitPrice) * Quantity</td><td>تكلفة الخصم الممنوح</td></tr>
+<tr><td class="ref">UnmetRevenueNet</td><td class="num">UnmetUnits * UnitPrice</td><td>قيمة الفرصة الضائعة</td></tr>
+<tr><td class="ref">UnmetMarginEstimate</td><td class="num">UnmetUnits * (UnitPrice - LastCostPrice)</td><td>الهامش المفقود لا الإيراد فقط</td></tr>
+</tbody></table></div></div></div></div>
+
+<h3>رؤوس الأوامر — 4 أعمدة</h3>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:22%">العمود</th><th style="width:44%">القاعدة</th><th>الاستخدام</th></tr></thead><tbody>
+<tr><td class="ref">IsOpenDemand</td><td class="num">PickingCompletedWhen IS NULL</td><td>الطلب المفتوح ومتابعته</td></tr>
+<tr><td class="ref">RaisedBackorder</td><td class="num">BackorderOrderID IS NOT NULL</td><td>كشف الأوامر بأثر رجعي</td></tr>
+<tr><td class="ref">PickerMissing</td><td class="num">PickedByPersonID IS NULL</td><td>أوامر بلا منتقٍ</td></tr>
+<tr><td class="ref">PromiseBeyondWindow</td><td class="num">ExpectedDeliveryDate &gt; 2016-05-31</td><td>وعود خارج نافذة البيانات</td></tr>
+</tbody></table></div></div></div></div>
+
+<h3>الفواتير — 6 أعمدة</h3>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:22%">العمود</th><th style="width:44%">القاعدة</th><th>الاستخدام</th></tr></thead><tbody>
+<tr><td class="ref">DeliveryNotObservable</td><td class="num">ConfirmedDeliveryTime IS NULL</td><td>استبعاد من نسبة الالتزام</td></tr>
+<tr><td class="ref">LateDays</td><td class="num">ConfirmedDeliveryDate - ExpectedDeliveryDate</td><td>قياس التأخر بالأيام</td></tr>
+<tr><td class="ref">IsOnTime</td><td class="num">LateDays &lt;= 0</td><td>بسط نسبة الالتزام</td></tr>
+<tr><td class="ref">IsLate</td><td class="num">LateDays &gt; 0</td><td>حجم التأخر</td></tr>
+<tr><td class="ref">OrderToInvoiceDays</td><td class="num">InvoiceDate - OrderDate</td><td>سرعة دورة الفوترة</td></tr>
+<tr><td class="ref">IsBilledToGroupHead</td><td class="num">CustomerID &lt;&gt; BillToCustomerID</td><td>الفوترة المركزية</td></tr>
+</tbody></table></div></div></div></div>
+
+<h3>سطور الفواتير — 3 أعمدة</h3>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:22%">العمود</th><th style="width:44%">القاعدة</th><th>الاستخدام</th></tr></thead><tbody>
+<tr><td class="ref">BilledNet</td><td class="num">ExtendedPrice - TaxAmount</td><td>الإيراد الصافي</td></tr>
+<tr><td class="ref">BilledGross</td><td class="num">ExtendedPrice</td><td>القيمة الإجمالية</td></tr>
+<tr><td class="ref">IsLossLine</td><td class="num">LineProfit &lt; 0</td><td>الأسطر الخاسرة</td></tr>
+</tbody></table></div></div></div></div>
+
+<h3>سطور أوامر الشراء — 10 أعمدة</h3>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:22%">العمود</th><th style="width:44%">القاعدة</th><th>الاستخدام</th></tr></thead><tbody>
+<tr><td class="ref">OrderedUnits</td><td class="num">OrderedOuters * QuantityPerOuter</td><td>الكمية المطلوبة بالوحدات</td></tr>
+<tr><td class="ref">ReceivedUnits</td><td class="num">ReceivedOuters * QuantityPerOuter</td><td>الكمية المستلمة بالوحدات</td></tr>
+<tr><td class="ref">UnreceivedUnits</td><td class="num">OrderedUnits - ReceivedUnits</td><td>الكمية المعلقة</td></tr>
+<tr><td class="ref">OrderedValueNet</td><td class="num">OrderedOuters * ExpectedUnitPricePerOuter</td><td>قيمة الالتزام</td></tr>
+<tr><td class="ref">ReceivedValueNet</td><td class="num">ReceivedOuters * ExpectedUnitPricePerOuter</td><td>قيمة المستلم</td></tr>
+<tr><td class="ref">UnreceivedValueNet</td><td class="num">OrderedValueNet - ReceivedValueNet</td><td>قيمة معلقة</td></tr>
+<tr><td class="ref">ActualLeadDays</td><td class="num">LastReceiptDate - OrderDate</td><td>زمن التوريد الفعلي</td></tr>
+<tr><td class="ref">DaysVsPromise</td><td class="num">ExpectedDeliveryDate - LastReceiptDate</td><td>الفارق عن الوعد</td></tr>
+<tr><td class="ref">IsLateReceipt</td><td class="num">DaysVsPromise &lt; 0</td><td>ثابت على الخطأ: لا يُستخدم</td></tr>
+<tr><td class="ref">ReceiptNotObservable</td><td class="num">LastReceiptDate IS NULL</td><td>استلام غير مرصد</td></tr>
+</tbody></table></div></div></div></div>
+
+<h3>رؤوس أوامر الشراء — 5 أعمدة</h3>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:22%">العمود</th><th style="width:44%">القاعدة</th><th>الاستخدام</th></tr></thead><tbody>
+<tr><td class="ref">IsOpenOrder</td><td class="num">IsOrderFinalized = FALSE</td><td>أوامر مفتوحة</td></tr>
+<tr><td class="ref">IsFullyReceived</td><td class="num">UnitsUnreceived = 0</td><td>اكتمال الاستلام</td></tr>
+<tr><td class="ref">InboundFillRate</td><td class="num">OutersReceived / OutersOrdered</td><td>التزام المورد بالكمية</td></tr>
+<tr><td class="ref">InvoicedNet</td><td>مجموع <span class="fx">SupplierTransactions</span> لنوع الفاتورة 5</td><td>مقارنة المفوتر بالمستلم</td></tr>
+<tr><td class="ref">PriceVarianceNet</td><td class="num">ReceivedValueNet - InvoicedNet</td><td>ثابت على صفر: لا يُستخدم</td></tr>
+</tbody></table></div></div></div></div>
+
+<h3>العملاء — 5 أعمدة</h3>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:22%">العمود</th><th style="width:44%">القاعدة</th><th>الاستخدام</th></tr></thead><tbody>
+<tr><td class="ref">HasCreditLimit</td><td class="num">CreditLimit IS NOT NULL</td><td>سياسة البيع الآجل</td></tr>
+<tr><td class="ref">IsBuyingGroupMember</td><td class="num">BuyingGroupID IS NOT NULL</td><td>الانتماء لمجموعة شراء</td></tr>
+<tr><td class="ref">AccountAgeDays</td><td class="num">2016-05-31 - AccountOpenedDate</td><td>عمر العلاقة</td></tr>
+<tr><td class="ref">InvoiceCount</td><td>عدد فواتير العميل</td><td>حجم النشاط الفعلي</td></tr>
+<tr><td class="ref">IsActiveInWindow</td><td class="num">InvoiceCount &gt; 0</td><td>نشط مقابل مسجّل فقط</td></tr>
+</tbody></table></div></div></div></div>
+
+<h3>المورّدون — 5 أعمدة</h3>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:22%">العمود</th><th style="width:44%">القاعدة</th><th>الاستخدام</th></tr></thead><tbody>
+<tr><td class="ref">PaymentTermsLabel</td><td>7 أسبوعي · 14 نصف شهري · 30 شهري</td><td>قراءة الشروط بلا رقم</td></tr>
+<tr><td class="ref">PurchaseOrderCount</td><td>عدد أوامر الشراء للمورد</td><td>حجم التعامل</td></tr>
+<tr><td class="ref">ItemsSourcedCount</td><td>عدد الأصناف الموردة</td><td>اتساع التعامل</td></tr>
+<tr><td class="ref">IsUsedInSourcing</td><td class="num">PurchaseOrderCount &gt; 0</td><td>مورد فاعل أو على الورق</td></tr>
+<tr><td class="ref">PurchaseOrderSharePct</td><td>حصة المورد من إجمالي الأوامر</td><td>مخاطر التركيز</td></tr>
+</tbody></table></div></div></div></div>
+
+<h3>الأشخاص — 3 أعمدة</h3>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:22%">العمود</th><th style="width:44%">القاعدة</th><th>الاستخدام</th></tr></thead><tbody>
+<tr><td class="ref">PersonRole</td><td>بائع ← موظف مستودع ← حساب نظام ← جهة اتصال</td><td>دور واحد بلا تكرار</td></tr>
+<tr><td class="ref">ReferencedInFacts</td><td class="num">PersonID موجود في أي جدول حركة</td><td>فصل من له أثر فعلي</td></tr>
+<tr><td class="ref">IsOperationalStaff</td><td class="num">PersonRole IN (Salesperson, WarehouseStaff)</td><td>حمل العمل التشغيلي</td></tr>
+</tbody></table></div></div></div></div>
+
+<h3>أرصدة المخزون — 11 عمودًا</h3>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:22%">العمود</th><th style="width:44%">القاعدة</th><th>الاستخدام</th></tr></thead><tbody>
+<tr><td class="ref">SnapshotDate</td><td class="num">ثابت: 2016-05-31</td><td>تأريخ اللقطة</td></tr>
+<tr><td class="ref">StockValueAtCost</td><td class="num">QuantityOnHand * LastCostPrice</td><td>رأس المال المحتجز</td></tr>
+<tr><td class="ref">UnitMargin</td><td class="num">UnitPrice - LastCostPrice</td><td>هامش الوحدة</td></tr>
+<tr><td class="ref">IsNegativeMarginItem</td><td class="num">UnitMargin &lt; 0</td><td>صنف يخسر عند السعر المعلن</td></tr>
+<tr><td class="ref">UnitsOverTarget</td><td class="num">QuantityOnHand - TargetStockLevel</td><td>الزيادة عن الهدف</td></tr>
+<tr><td class="ref">MultipleOfTarget</td><td class="num">QuantityOnHand / TargetStockLevel</td><td>قياس مبالغة الحد</td></tr>
+<tr><td class="ref">AtOrBelowReorderLevel</td><td class="num">QuantityOnHand &lt;= ReorderLevel</td><td>إشارة إعادة الطلب</td></tr>
+<tr><td class="ref">ThresholdsUsable</td><td class="num">MultipleOfTarget &lt;= 100</td><td>هل الحد صالح للاستخدام</td></tr>
+<tr><td class="ref">StocktakeVariance</td><td class="num">QuantityOnHand - LastStocktakeQuantity</td><td>دقة السجلات</td></tr>
+<tr><td class="ref">StocktakeMatchesOnHand</td><td class="num">StocktakeVariance = 0</td><td>مطابقة الجرد للرصيد</td></tr>
+<tr><td class="ref">StocktakeDateNotObservable</td><td class="num">ثابت: TRUE</td><td>تاريخ الجرد مجهول</td></tr>
+</tbody></table></div></div></div></div>
+
+<h3>حركات المخزون — 6 أعمدة</h3>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:22%">العمود</th><th style="width:44%">القاعدة</th><th>الاستخدام</th></tr></thead><tbody>
+<tr><td class="ref">TransactionDate</td><td>تاريخ الحركة بعد حذف الوقت</td><td>تجميع يومي</td></tr>
+<tr><td class="ref">MovementDirection</td><td>سالب خارج · موجب داخل · صفر محايد</td><td>اتجاه الحركة</td></tr>
+<tr><td class="ref">AbsoluteQuantity</td><td class="num">ABS(Quantity)</td><td>حجم بلا إشارة</td></tr>
+<tr><td class="ref">IsSaleIssue</td><td class="num">TransactionTypeID = 10</td><td>صادر بيع</td></tr>
+<tr><td class="ref">IsPurchaseReceipt</td><td class="num">TransactionTypeID = 11</td><td>استلام شراء</td></tr>
+<tr><td class="ref">IsStocktakeAdjustment</td><td class="num">TransactionTypeID = 12</td><td>تسوية جرد</td></tr>
+</tbody></table></div></div></div></div>
+
+<h3>ربط الصنف بالمجموعة — 3 أعمدة</h3>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:22%">العمود</th><th style="width:44%">القاعدة</th><th>الاستخدام</th></tr></thead><tbody>
+<tr><td class="ref">GroupsPerItem</td><td>عدد مجموعات الصنف</td><td>كشف التصنيف المتعدد</td></tr>
+<tr><td class="ref">IsMultiGroupItem</td><td class="num">GroupsPerItem &gt; 1</td><td>علم الصنف متعدد المجموعات</td></tr>
+<tr><td class="ref">GroupShare</td><td class="num">1.0 / GroupsPerItem</td><td>توزيع الإيراد على المجموعات</td></tr>
+</tbody></table></div></div></div></div>
+
+<h3>أبعاد مساندة — عمودان</h3>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="kpi"><thead><tr><th style="width:22%">العمود</th><th style="width:44%">القاعدة</th><th>الاستخدام</th></tr></thead><tbody>
+<tr><td class="ref">ItemCount</td><td>عدد الأصناف في كل مجموعة</td><td>حجم المجموعة</td></tr>
+<tr><td class="ref">IsEmptyGroup</td><td class="num">ItemCount = 0</td><td>مجموعة بلا أصناف</td></tr>
+</tbody></table></div></div></div></div>
+<div class="callout"><b>ثلاثة أعمدة محسوبة لا تدخل طبقة الذهب:</b> <span class="fx">IsLateReceipt</span> و<span class="fx">PriceVarianceNet</span> لأنهما ثابتان ولا يحملان معلومة، و<span class="fx">IsPartialPick</span> لأنه ثابت على الخطأ أيضًا في هذه البيانات. تُحذف من الموديل وتُذكر في حدود القياس، لا تُعرض كأعلام أداء.</div>
+</section>
+
+<section id="p11" class="nar-sec nar"><div class="sec-head">
+<div class="sec-no">10</div>
+<div class="sec-h"><div class="sec-kicker">التحقق</div><h2>الهويات التي يجب أن تُغلق</h2>
+<div class="sec-role">عشر معادلات تُثبت أن الأرقام المعروضة ليست عينات ولا تقديرات. أي لوحة أو تقرير يخالف واحدة منها يكون قد قرأ من جدول ناقص أو كرّر صفوفًا.</div></div>
+<div class="sec-stat"><span class="big">10</span><span class="lbl">هويات</span></div>
+</div>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="data"><thead><tr><th style="width:26%">الهوية</th><th style="width:22%">الطرفان</th><th style="width:16%">الفرق</th><th>ما تحميه</th></tr></thead><tbody>
+<tr><td><b>الطلب = المفوتر + النقص</b></td><td class="num">177,634,276.40 = 172,261,341.20 + 5,372,935.20</td><td class="num">0.00</td><td>يمنع اعتبار النقص خسارة مزدوجة</td></tr>
+<tr><td><b>الأوامر = المفوترة + المفتوحة</b></td><td class="num">73,595 = 70,510 + 3,085</td><td class="num">0</td><td>يمنع عدّ الأمر مرتين</td></tr>
+<tr><td><b>الوحدات = المنفذة + الناقصة</b></td><td class="num">9,310,904 = 8,950,628 + 360,276</td><td class="num">0</td><td>يحمي معدل التعبئة</td></tr>
+<tr><td><b>الفواتير القابلة للرصد = في الموعد + متأخرة</b></td><td class="num">70,426 = 65,956 + 4,470</td><td class="num">0</td><td>يحمي نسبة الالتزام</td></tr>
+<tr><td><b>حركات المخزون = بيع + استلام + جرد</b></td><td class="num">236,667 = 228,265 + 8,358 + 44</td><td class="num">0</td><td>يحمي تحليل الحركة</td></tr>
+<tr><td><b>الفواتير = الأوامر مكتملة التجهيز</b></td><td class="num">70,510 = 70,510</td><td class="num">0</td><td>يحمي ربط الطلب بالفاتورة</td></tr>
+<tr><td><b>حصة المجموعات لكل صنف = 1</b></td><td class="num">227 / 442</td><td class="num">0.00</td><td>يحمي توزيع الإيراد على المجموعات</td></tr>
+<tr><td><b>الطلب المفتوح = قيمة النقص</b></td><td class="num">5,372,935.20 = 5,372,935.20</td><td class="num">0.00</td><td>يمنع عرضهما كظاهرتين</td></tr>
+<tr><td><b>الوارد = المستلم + غير المستلم</b></td><td class="num">139,778,604 = 139,418,326 + 360,278</td><td class="num">0</td><td>يحمي معدل توريد الوارد</td></tr>
+<tr><td><b>قيمة البيع − التكلفة = الهامش المحتمل</b></td><td class="num">980,760,440.97 − 475,279,296.35 = 505,481,144.62</td><td class="num">0.00</td><td>يحمي تقييم المخزون</td></tr>
+</tbody></table></div></div></div></div>
+<div class="callout danger"><b>فخ الرقمين المتشابهين:</b> غير المستلم من الشراء 360,278 وحدة، والنقص في الطلب 360,276 وحدة. الرقمان متقاربان لدرجة الالتباس وليسا متطابقين، ولا يجمعهما أي سبب حسابي. أي عرض يضع أحدهما مكان الآخر يُعد خطأ قراءة لا اكتشافًا.</div>
+</section>
+
+<section id="p12" class="nar-sec nar"><div class="sec-head">
+<div class="sec-no">11</div>
+<div class="sec-h"><div class="sec-kicker">الحدود</div><h2>حدود القياس: ما لا يجوز أن يظهر في لوحة</h2>
+<div class="sec-role">عشر حالات موثّقة بالرقم. كل واحدة منها إما تستبعد من المقام، أو تُعلَّم على الشاشة، أو تُمنع من العرض أصلًا. الحد المعلن أقوى من الرقم المضلّل.</div></div>
+<div class="sec-stat"><span class="big">10</span><span class="lbl">حدود</span></div>
+</div>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="data"><thead><tr><th style="width:5%">#</th><th style="width:26%">القيد</th><th style="width:34%">الدليل الرقمي</th><th>الأثر على اللوحة</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><b>مايو 2016 مقصوص النتائج</b></td><td class="num">2,047<br>1,948</td><td>يُستثنى من نسب الاكتمال أو يُعلَّم صراحة</td></tr>
+<tr><td class="num">2</td><td><b>فواتير بلا تأكيد تسليم</b></td><td class="num">84<br>0.12%</td><td>خارج مقام الالتزام بالموعد</td></tr>
+<tr><td class="num">3</td><td><b>استلام غير مرصود</b></td><td class="num">9</td><td>خارج حساب زمن التوريد</td></tr>
+<tr><td class="num">4</td><td><b>علمان ثابتان</b></td><td class="num">0<br>0.0000</td><td>لا يُعرضان كأداء موردين</td></tr>
+<tr><td class="num">5</td><td><b>دفتر الحركات لا يطابق الرف</b></td><td class="num">0 / 227<br>−100,124,384</td><td>يُمنع رسم سلسلة مخزون تاريخية</td></tr>
+<tr><td class="num">6</td><td><b>حدود إعادة الطلب غير صالحة</b></td><td class="num">221<br>218<br>2</td><td>لا تُستخدم كمنبّه شراء</td></tr>
+<tr><td class="num">7</td><td><b>بيانات وصفية ناقصة</b></td><td class="num">Brand 209/227 · Barcode 219/227 · Size 64 · ColorID 99</td><td>لا تحليل بالعلامة أو الباركود</td></tr>
+<tr><td class="num">8</td><td><b>سلسلة تبريد ضعيفة التغطية</b></td><td class="num">1<br>2<br>4</td><td>المؤشر حالة تحقق لا تغطية</td></tr>
+<tr><td class="num">9</td><td><b>مجتمع صغير</b></td><td class="num">13<br>227<br>663</td><td>لا نماذج إحصائية ولا تنبؤ</td></tr>
+<tr><td class="num">10</td><td><b>تاريخ الجرد وانحرافه</b></td><td class="num">—<br>889,487<br>225 / 227</td><td>الرصيد غير موثق تاريخيًا</td></tr>
+</tbody></table></div></div></div></div>
+<div class="callout"><b>صياغة الحد في العرض:</b> لا يُكتب «لا توجد بيانات» بل يُكتب «غير قابل للقياس من هذه الطبقة، والسبب كذا». الأولى تُقرأ نقصًا في العمل، والثانية تُقرأ نضجًا في المنهج.</div>
+</section>
+
+<section id="p13" class="nar-sec nar"><div class="sec-head">
+<div class="sec-no">12</div>
+<div class="sec-h"><div class="sec-kicker">التنفيذ</div><h2>خريطة اللوحة: ست صفحات وجمهورها</h2>
+<div class="sec-role">الكتالوج يتحول إلى لوحة واحدة لا إلى عشرين شاشة. كل صفحة لها جمهور واحد وقرار واحد، والمؤشر الذي لا يخدم قرار الصفحة يُحذف منها.</div></div>
+<div class="sec-stat"><span class="big">6</span><span class="lbl">صفحات</span></div>
+</div>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="data"><thead><tr><th style="width:6%">#</th><th style="width:18%">الصفحة</th><th style="width:16%">الجمهور</th><th style="width:34%">المؤشرات المعروضة</th><th>القرار</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><b>نظرة عامة</b></td><td>الإدارة العليا</td><td>الإيراد · الهامش · التغطية · التعبئة · الالتزام · تركيز المورد</td><td>أين نوجه الانتباه هذا الشهر</td></tr>
+<tr><td class="num">2</td><td><b>الطلب والخدمة</b></td><td>المبيعات والعمليات</td><td>التعبئة · اكتمال الأوامر · الموعد · أيام التأخر · أصناف النقص التسعة</td><td>أولوية إصلاح الخدمة</td></tr>
+<tr><td class="num">3</td><td><b>المخزون</b></td><td>إدارة المخزون</td><td>القيمة · التغطية · ABC · تحت الحد · الهامش السالب · انحراف الجرد</td><td>تجميد شراء أو إعادة طلب</td></tr>
+<tr><td class="num">4</td><td><b>الشراء والموردون</b></td><td>المشتريات</td><td>قيمة الشراء · المشترى مقابل المطلوب · التوريد · التركيز · الموردون غير المستخدمين</td><td>تنويع المصدر وتقليص الكميات</td></tr>
+<tr><td class="num">5</td><td><b>العملاء والمال</b></td><td>المالية والمبيعات</td><td>الإيراد · مجمل الربح · الأسطر الخاسرة · تركيز العملاء · الذمم</td><td>تسعير ومراجعة ائتمان</td></tr>
+<tr><td class="num">6</td><td><b>العمليات والتبريد</b></td><td>المستودع والجودة</td><td>حمل المنتقين · التجهيز في نفس اليوم · أوامر بلا منتقٍ · الحرارة</td><td>توزيع العمل ومراقبة التبريد</td></tr>
+</tbody></table></div></div></div></div>
+<h3>قواعد ثابتة في كل صفحة</h3>
+<ul>
+<li><b>بطاقة مصدر:</b> أسفل كل صفحة اسم الجدول والأعمدة التي بُنيت عليها، حتى لا يُسأل المحلل عن مصدر رقم أمام الجمهور.</li>
+<li><b>خط الأساس:</b> كل بطاقة تحمل قيمة اليوم بجانب المؤشر، فاللوحة الفارغة تُقارن بعقد القياس لا بالانطباع.</li>
+<li><b>الفلاتر:</b> الشهر المقصوص والأصناف التسعة ونطاق حرارة التبريد مفاتيح ظاهرة لا إعدادات مخفية.</li>
+<li><b>عدم التكرار:</b> مؤشر واحد يظهر في صفحة واحدة فقط؛ صفحات النظرة العامة تعرض نسخة مصغرة وليست مصدرًا ثانيًا للحساب.</li>
+</ul>
+</section>
+
+<section id="p14" class="nar-sec nar"><div class="sec-head">
+<div class="sec-no">13</div>
+<div class="sec-h"><div class="sec-kicker">الخلاصة</div><h2>ستة قرارات تستند إليها الأرقام</h2>
+<div class="sec-role">هذه ليست توصيات عامة، بل أفعال محددة يقودها رقم محدد من هذا الكتالوج. كل قرار يمكن تبريره في جملة واحدة أمام أي جمهور.</div></div>
+</div>
+<div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><div class="tblwrap"><table class="data"><thead><tr><th style="width:5%">#</th><th style="width:25%">القرار</th><th style="width:30%">الرقم الذي يقوده</th><th>الأثر المتوقع</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><b>أوقف الشراء غير المرتبط بالطلب</b></td><td>تغطية 3,624 يومًا، مقابل شراء 139.8 مليون وحدة وطلب 9.3 مليون</td><td>تحرير رأس مال محتجز في الرف</td></tr>
+<tr><td class="num">2</td><td><b>أعد ضبط حدود إعادة الطلب</b></td><td>221 صنفًا من 227 فوق الهدف، و2 فقط تحت الحد</td><td>منبّه شراء صالح بدل حدود شكلية</td></tr>
+<tr><td class="num">3</td><td><b>ركّز إصلاح الخدمة على تسعة أصناف</b></td><td>360,276 وحدة نقص في 9 أصناف بقيمة 5,372,935.20</td><td>رفع التعبئة بأقل جهد شرائي</td></tr>
+<tr><td class="num">4</td><td><b>نوّع مصادر التوريد</b></td><td>أعلى موردين اثنين يحملان 98.4% من الأوامر</td><td>تقليل مخاطرة توقف المصدر</td></tr>
+<tr><td class="num">5</td><td><b>راجع الأصناف والأسطر الخاسرة</b></td><td>4 أصناف بهامش سالب، و4,626 سطرًا بقيمة 4,962,959.45</td><td>حماية الهامش دون رفع أسعار عام</td></tr>
+<tr><td class="num">6</td><td><b>لا توجّه الجهد إلى التحصيل الآن</b></td><td>ذمم 113,371.57 على 39 عميلًا، و97,131 حركة مصفّرة</td><td>توفير الجهد للمشكلة الحقيقية: المخزون</td></tr>
+</tbody></table></div></div></div></div>
+<h3>ما يليه في المشروع</h3>
+<p>هذا الكتالوج هو عقد القياس لطبقة الذهب. الخطوة التالية بناء الأبعاد والحقائق وفق خريطة العلاقات، ثم بناء الصفحات الست على مؤشرات هذا الملف بأسمائها وصيغها وخطوط أساسها، ثم تشغيل الهويات العشر كاختبار قبول قبل أي عرض. إن تحرّك رقم واحد عن خط أساسه، فالخطأ في الموديل لا في البيانات.</p>
+<div class="callout good"><b>الجملة التي تُقال في نهاية العرض:</b> المشكلة في هذه الشركة ليست أن الرف فارغ ولا أن العميل لا يدفع؛ المشكلة أن الرف ممتلئ بما يكفي عشر سنوات، والشراء يستمر كأن الطلب ثلاثة أضعافه. كل مؤشر في هذا الكتالوج يخدم هذه الجملة أو يُحذف.</div>
+</section>
+
+</main>
+</div>
+<script>
+(function(){
+  var pbar=document.querySelector('#pbar i');
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var secs=links.map(function(a){var h=a.getAttribute('href');return h?document.querySelector(h):null;});
+  var ticking=false;
+  function paint(){
+    var d=document.documentElement,max=d.scrollHeight-d.clientHeight;
+    var p=max>0?Math.min(1,Math.max(0,d.scrollTop/max)):0;
+    if(pbar){pbar.style.width=(p*100)+'%';pbar.style.opacity=p>0.01?1:0;}
+    var y=window.scrollY+150,best=0;
+    for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].offsetTop<=y)best=i;}
+    links.forEach(function(a,i){a.classList.toggle('on',i===best);});
+  }
+  addEventListener('scroll',function(){
+    if(!ticking){ticking=true;requestAnimationFrame(function(){paint();ticking=false;});}
+  },{passive:true});
+  paint();
+  var m=document.getElementById('docMeta');
+  if(m){m.textContent=document.querySelectorAll('main section').length+' قسمًا · '+document.querySelectorAll('main table').length+' جدولًا';}
+  if(location.hash){try{var t=document.querySelector(location.hash);if(t){setTimeout(function(){t.scrollIntoView();},60);}}catch(e){}}
+})();
+</script>
+</body></html>

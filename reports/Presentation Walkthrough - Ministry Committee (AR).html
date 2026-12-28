@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14161a">
+<title>غرفة العمليات — دليل التقديم أمام لجنة وزارة الاتصالات</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#f2efe6;--paper2:#fbf8f0;--ink:#15181d;--ink2:#3d434b;--muted:#72777e;--faint:#9a968b;
+  --line:#dcd5c6;--line2:#c8bfad;--stage:#14161a;--stage2:#1b1e24;--gold:#d3a44b;--gold2:#f0c97a;
+  --teal:#2c7a73;--red:#a8412f;--green:#2f6b4f;
+  --c-omar:#6f9fd8;--c-ola:#e08a63;--c-ab:#63b3aa;--c-sara:#a9b86a;--c-ahmed:#9b8bd8;--c-samir:#e0b45c;
+  --sans:"Segoe UI",Tahoma,Arial,system-ui,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:Consolas,"Courier New",monospace;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.2px;line-height:1.9;-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold);color:#15181d}
+a{color:inherit}
+bdi{unicode-bidi:isolate}
+.app{display:grid;grid-template-columns:292px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--stage);color:#dcd5c7;padding:24px 18px 18px;border-inline-end:1px solid #282c33;z-index:30}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#f4efe3;padding-bottom:16px;border-bottom:1px solid #2a2e35;flex:1;min-width:0}
+.brand .mark{flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(211,164,75,.6);color:var(--gold);font-family:var(--serif);font-size:19px;line-height:1}
+.brand b{display:block;font-size:15px;font-weight:700;line-height:1.4}
+.brand small{display:block;font-size:10px;color:#8f897c;line-height:1.6}
+.latin{direction:ltr;unicode-bidi:isolate;font-family:var(--mono);letter-spacing:.06em}
+.index-toggle{display:none;background:transparent;color:var(--gold);border:1px solid #3a3e46;font:inherit;font-size:11px;padding:4px 9px;cursor:pointer}
+.nav-wrap{margin-top:14px}
+.navtag{font-size:9.5px;letter-spacing:.8px;color:#817b6f;margin:16px 4px 6px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.navtag em{font-style:normal;font-family:var(--mono);font-size:9px;color:#625e55;direction:ltr}
+.nav{display:flex;flex-direction:column}
+.nav a{display:flex;align-items:baseline;gap:9px;padding:5px 9px;text-decoration:none;color:#aaa496;font-size:12.4px;line-height:1.6;border-inline-start:2px solid transparent;transition:background .15s,color .15s}
+.nav a b{font-family:var(--serif);font-weight:400;font-size:10.5px;color:#6f6a60;width:18px;flex:0 0 auto;direction:ltr;text-align:left}
+.nav a:hover{background:#1c1f25;color:#efe7d5}
+.nav a.on{background:rgba(211,164,75,.09);color:#f5ecda;border-inline-start-color:var(--gold)}
+.nav a.on b{color:var(--gold)}
+.side-bottom{margin-top:20px;padding-top:14px;border-top:1px solid #2a2e35}
+.side-bottom .cap{font-size:9.5px;color:#767166}
+.progress{height:2px;background:#2c3037;margin:8px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.side-bottom .hint{font-size:10px;color:#767166;line-height:1.7}
+.side-bottom .hint b{color:#bdb5a5;font-weight:600}
+.main{min-width:0}
+.page{display:none;min-height:100vh}
+.page.on{display:block}
+/* cover */
+.cover-stage{position:relative;min-height:100vh;background:var(--stage);color:#f5f0e3;padding:64px clamp(30px,6vw,104px) 48px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.cover-stage::before{content:"";position:absolute;top:-58%;left:-12%;width:76%;height:190%;background:radial-gradient(closest-side,rgba(211,164,75,.22),transparent 70%);transform:rotate(-14deg);pointer-events:none}
+.cover-stage::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(211,164,75,.6),transparent)}
+.cover-stage>*{position:relative}
+.cover-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#9e988b;font-size:10.5px}
+.cover-acts{position:absolute!important;left:clamp(28px,4vw,64px);top:15%;width:252px;padding-left:14px;border-left:1px solid rgba(211,164,75,.4);z-index:1}
+.ca-k{font-size:10px;color:var(--gold);letter-spacing:.1em;margin-bottom:8px;font-weight:700}
+.ca-row{display:flex;align-items:baseline;gap:9px;font-size:11px;color:#8f897c;line-height:1.75}
+.ca-row b{font-family:var(--mono);font-size:9px;color:#6f6a60;direction:ltr;width:16px;text-align:left;flex:0 0 auto}
+.ca-row span{flex:1;min-width:0}
+.ca-row em{font-style:normal;font-family:var(--mono);font-size:9px;color:#625e55;direction:ltr;flex:0 0 auto}
+.ca-foot{margin-top:10px;padding-top:8px;border-top:1px solid #2f333b;font-size:9.5px;color:#6f6a60;line-height:1.7}
+.cover-kicker{color:var(--gold);font-size:11px;letter-spacing:.14em}
+.cover h1{font-size:clamp(52px,8vw,96px);line-height:1.08;letter-spacing:-2.5px;margin:18px 0 14px;color:#f8f3e6;font-weight:700;max-width:900px}
+.cover-sub{font-size:clamp(17px,2.1vw,23px);line-height:1.85;color:#cbc4b5;max-width:780px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:1px solid #343840;border-bottom:1px solid #343840}
+.cover-stat{padding:15px 20px;border-inline-start:1px solid #343840}
+.cover-stat:first-child{border-inline-start:0}
+.cover-stat .v{display:block;font-family:var(--serif);font-size:32px;line-height:1.2;color:var(--gold);direction:ltr}
+.cover-stat .l{display:block;font-size:10.5px;color:#979184;margin-top:3px}
+.cover-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border:1px solid #454a53;color:#e4ddcd;text-decoration:none;font-size:12.5px;font-weight:600;transition:background .15s,color .15s}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#17191d}
+.btn:hover{background:#232730;color:#f5ecda}
+.btn.gold:hover{background:var(--gold2);color:#17191d}
+.cover-foot{background:#101216;color:#8f897c;padding:18px clamp(30px,6vw,104px);font-size:10.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #252830}
+.cover-foot b{color:#cfc7b7;font-weight:600}
+@media(max-width:1180px){.cover-acts{display:none}}
+/* generic page */
+.page-inner,.page-body{max-width:1080px;margin:0 auto;padding:34px 48px 64px}
+.crumb{font-size:10.5px;color:var(--muted);margin-bottom:14px;letter-spacing:.02em}
+.crumb a{text-decoration:none;color:var(--muted)}
+.crumb a:hover{color:var(--ink)}
+.page-title{font-size:clamp(30px,3.8vw,42px);line-height:1.35;letter-spacing:-.8px;margin:0 0 12px}
+.page-lead{font-size:18px;line-height:1.9;color:var(--ink2);max-width:850px;margin-bottom:26px}
+.block-h{font-size:13px;letter-spacing:.06em;color:var(--muted);margin:32px 0 12px;font-weight:700;display:flex;align-items:center;gap:10px}
+.block-h::after{content:"";flex:1;height:1px;background:var(--line)}
+/* cover slide header */
+.page-head{position:relative;background:var(--stage);color:#f4efe3;padding:32px 48px 26px;overflow:hidden;border-bottom:2px solid var(--gold)}
+.page-head::before{content:"";position:absolute;top:-120px;left:-80px;width:520px;height:420px;background:radial-gradient(closest-side,rgba(211,164,75,.17),transparent 70%);pointer-events:none}
+.page-head>*{position:relative}
+.ph-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ph-kicker{font-size:10.5px;color:var(--gold);font-weight:700;letter-spacing:.05em}
+.ph-time{font-family:var(--mono);font-size:10.5px;color:#aaa396;border:1px solid #3a3e46;padding:2px 9px;direction:ltr;unicode-bidi:isolate}
+.ph-main{display:flex;align-items:flex-end;gap:24px;margin-top:12px}
+.ph-no{font-family:var(--serif);font-size:68px;line-height:.82;color:rgba(211,164,75,.45);min-width:92px;text-align:left;direction:ltr;flex:0 0 auto}
+.ph-title-wrap{min-width:0}
+.ph-main h1{font-size:clamp(24px,3.2vw,36px);line-height:1.35;color:#f8f3e7;font-weight:700;letter-spacing:-.5px;margin:0}
+.real{display:block;margin-top:7px;font-family:var(--mono);font-size:11.5px;line-height:1.5;color:#9e988b;letter-spacing:.01em}
+.ph-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.who{display:inline-flex;align-items:center;gap:7px;border:1px solid #3a3e46;padding:2px 10px;font-size:10.5px;color:#c8c1b2;line-height:1.8}
+.who i{width:7px;height:7px;border-radius:50%;background:var(--who);display:inline-block}
+.ph-count{font-family:var(--mono);font-size:10px;color:#8d877b;direction:ltr;unicode-bidi:isolate;border:1px solid #30343b;padding:2px 8px}
+/* slide body */
+.lead{font-size:clamp(19px,2.2vw,23px);line-height:1.8;font-weight:600;color:var(--ink);border-inline-start:3px solid var(--who);padding-inline-start:16px;margin:0 0 26px}
+.grid-2{display:grid;grid-template-columns:1.3fr .9fr;gap:20px;align-items:start}
+.grid-2.lower{margin-top:20px}
+.card{background:var(--paper2);border:1px solid var(--line);padding:17px 19px;page-break-inside:avoid}
+.card-k{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin-bottom:8px}
+.script p{font-size:16.2px;line-height:2.05;text-align:justify;margin:0 0 9px}
+.script p:last-child{margin:0}
+.side-stack{display:flex;flex-direction:column;gap:14px}
+.point{border-top:2px solid var(--who);background:#f7f3e9}
+.point p{margin:0;font-size:14px;line-height:1.9;color:var(--ink2)}
+.nums-card{background:#fffdf7}
+.nums{display:flex;flex-direction:column;gap:0}
+.num{display:flex;align-items:baseline;gap:11px;padding:7px 0;border-top:1px dashed var(--line)}
+.num:first-child{border-top:0;padding-top:0}
+.num .v{font-family:var(--serif);font-size:25px;line-height:1.25;color:var(--ink);direction:ltr;unicode-bidi:isolate;white-space:nowrap;flex:0 0 auto}
+.num .v.long{font-size:19px}
+.num .l{font-size:12.2px;color:var(--ink2);line-height:1.6}
+.handoff{display:flex;gap:12px;align-items:flex-start;background:#eee8d8;border-inline-start:3px solid var(--gold);padding:12px 16px;margin:20px 0;page-break-inside:avoid}
+.handoff .tag{flex:0 0 auto;font-size:9.5px;font-weight:700;color:#7c5a17;border:1px solid #cdb57a;padding:1px 8px;line-height:1.9;margin-top:2px}
+.handoff p{font-size:15px;line-height:1.8;margin:0;font-weight:600;color:var(--ink)}
+.qa{border-top:2px solid var(--teal)}
+.qa .q{font-size:14.5px;font-weight:700;margin:0 0 6px}
+.qa .a{font-size:14px;line-height:1.9;color:var(--ink2);margin:0}
+.trap{border-top:2px solid var(--red);background:#fbf3ef}
+.trap .card-k{color:var(--red)}
+.trap p{font-size:14px;line-height:1.9;color:#5a342a;margin:0}
+.ev{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted)}
+.ev span{font-weight:700;color:var(--ink2)}
+.ev code{font-family:var(--mono);font-size:10.5px;color:var(--ink2);background:#eae5d7;padding:1px 6px}
+.pager{display:flex;justify-content:space-between;align-items:stretch;gap:10px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line);background:var(--paper2);padding:8px 13px;min-width:145px;transition:border-color .15s,background .15s}
+.pager a:hover{border-color:var(--gold);background:#fffdf6}
+.pager a span{font-size:9px;color:var(--muted);font-weight:700}
+.pager a b{font-size:11.5px;color:var(--ink);font-weight:600;line-height:1.5}
+.pager .next{text-align:left;margin-inline-start:auto}
+.pager .prev{text-align:right}
+.pager-void{flex:0 0 0}
+/* brief */
+.rule-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rule{background:var(--paper2);border:1px solid var(--line);padding:16px 17px;position:relative;page-break-inside:avoid}
+.rule .n{font-family:var(--serif);font-size:26px;color:var(--gold);line-height:1;direction:ltr;margin-bottom:8px}
+.rule h3{font-size:14.5px;line-height:1.6;margin:0 0 5px}
+.rule p{font-size:12.6px;line-height:1.85;color:var(--ink2);margin:0}
+.map{width:100%;border-collapse:collapse;background:var(--paper2);border:1px solid var(--line);font-size:12.8px}
+.map th,.map td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.map th{background:#eae4d5;font-size:10.5px;color:var(--ink2);font-weight:700}
+.map tr:last-child td{border-bottom:0}
+.map td.c{text-align:center;white-space:nowrap;font-family:var(--mono);font-size:11px}
+.map tfoot td{background:#eae4d5;font-weight:700}
+.opening{position:relative;background:var(--stage);color:#f4efe3;padding:26px 28px;margin-top:12px;overflow:hidden;page-break-inside:avoid}
+.opening::before{content:"";position:absolute;top:-80px;left:-40px;width:320px;height:300px;background:radial-gradient(closest-side,rgba(211,164,75,.22),transparent 70%)}
+.opening>*{position:relative}
+.opening .o-k{font-size:10px;color:var(--gold);font-weight:700;letter-spacing:.08em;margin-bottom:10px}
+.opening blockquote{font-size:clamp(17px,2vw,21px);line-height:1.85;color:#f4efe3;margin:0 0 10px;font-weight:600}
+.opening p{font-size:12.8px;line-height:1.9;color:#bdb6a7;margin:0}
+.kit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kit{background:var(--paper2);border:1px solid var(--line);border-top:2px solid var(--gold);padding:14px 16px;page-break-inside:avoid}
+.kit h3{font-size:13.5px;margin:0 0 5px}
+.kit p{font-size:12.5px;line-height:1.85;color:var(--ink2);margin:0}
+.howto{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.howto span{font-size:10.5px;color:var(--ink2);border:1px solid var(--line2);background:#ebe6da;padding:3px 10px}
+.note{margin-top:20px;font-size:12.5px;line-height:1.9;color:var(--ink2);border-inline-start:3px solid var(--teal);padding-inline-start:12px}
+/* compress */
+.cut-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cut{background:var(--paper2);border:1px solid var(--line);padding:20px;page-break-inside:avoid}
+.cut h3{font-family:var(--serif);font-size:24px;line-height:1.3;margin:0 0 6px;text-align:right}
+.cut p{font-size:13px;line-height:1.9;color:var(--ink2);margin:0 0 14px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chips b{font-family:var(--mono);font-size:10.5px;font-weight:600;color:#6f541c;background:#f1e4c4;border:1px solid #dcc48a;padding:2px 7px;direction:ltr}
+.keep{background:var(--stage);color:#f4efe3;padding:22px 24px;margin:16px 0;position:relative;overflow:hidden;page-break-inside:avoid}
+.keep::before{content:"";position:absolute;top:-70px;left:-30px;width:260px;height:240px;background:radial-gradient(closest-side,rgba(211,164,75,.22),transparent 70%)}
+.keep>*{position:relative}
+.keep .k{font-size:10px;color:var(--gold);letter-spacing:.08em;font-weight:700;margin-bottom:6px}
+.keep p{font-size:17px;line-height:1.8;margin:0;font-weight:600}
+.keep small{display:block;font-size:11.5px;color:#bdb6a7;margin-top:8px}
+/* mobile */
+@media(max-width:1040px){
+  .app{display:block}
+  .side{position:relative;height:auto;padding:16px 18px;overflow:visible}
+  .index-toggle{display:inline-block}
+  .nav-wrap{display:none;max-height:64vh;overflow:auto;margin-top:8px}
+  body.index-open .nav-wrap{display:block}
+  .side-bottom{display:none}
+  .page-inner,.page-body{padding:26px 20px 44px}
+  .page-head{padding:24px 20px 22px}
+  .ph-main{gap:14px}
+  .ph-no{font-size:50px;min-width:58px}
+  .grid-2,.rule-grid,.kit-grid,.cut-grid{grid-template-columns:1fr}
+  .cover-stage{min-height:82vh;padding:48px 22px 36px}
+  .cover h1{font-size:clamp(46px,13vw,70px);letter-spacing:-1.5px}
+  .cover-stats{grid-template-columns:1fr 1fr}
+  .cover-stat{border-top:1px solid #343840}
+  .cover-stat:nth-child(1),.cover-stat:nth-child(2){border-top:0}
+  .cover-stat:nth-child(3){border-inline-start:0}
+  .cover-foot{padding:16px 22px}
+  .map{font-size:11.5px;display:block;overflow:auto}
+}
+@media(max-width:620px){
+  body{font-size:14.5px}
+  .cover-actions{flex-direction:column;align-items:stretch}
+  .btn{justify-content:center}
+  .ph-no{display:none}
+  .ph-main h1{font-size:24px}
+  .lead{font-size:18px}
+  .script p{font-size:15.2px;line-height:1.95}
+  .map th,.map td{padding:7px 8px}
+}
+@media print{
+  @page{size:A4;margin:11mm}
+  body{background:#fff;font-size:11pt}
+  .side,.index-toggle,.pager,.cover-actions,.howto,.cover-foot,.cover-acts{display:none!important}
+  .app{display:block}
+  .page{display:block!important;min-height:0;page-break-before:always}
+  .page:first-child{page-break-before:auto}
+  .page-head{padding:11mm 8mm 8mm;background:#14161a!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .page-body,.page-inner{padding:7mm 5mm}
+  .cover-stage{min-height:auto;padding:16mm 12mm;background:#14161a!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .cover h1{font-size:54pt}
+  .cover-stats{grid-template-columns:repeat(4,1fr)}
+  .card,.handoff,.rule,.kit,.cut,.keep,.opening,.map,.page-head{page-break-inside:avoid}
+  .grid-2{grid-template-columns:1.3fr .9fr}
+  .page-body{max-width:none}
+  .lead{font-size:14pt}
+}
+</style>
+</head>
+<body>
+<noscript><style>.page{display:block!important}</style></noscript>
+<div class="app">
+<aside class="side">
+  <div class="brand-row">
+    <a class="brand" href="#cover" data-nav>
+      <span class="mark">W</span>
+      <span><b>غرفة العمليات</b><small>دليل التقديم · لجنة وزارة الاتصالات</small></span>
+    </a>
+    <button class="index-toggle" type="button" aria-label="فتح الفهرس">الفهرس</button>
+  </div>
+  <div class="nav-wrap">
+    <div class="nav-group"><div class="navtag">المقدمة</div><nav class="nav">
+      <a data-nav href="#cover"><b>00</b><span>الغلاف</span></a>
+      <a data-nav href="#brief"><b>—</b><span>قبل المسرح</span></a>
+    </nav></div>
+    <div class="nav-group"><div class="navtag">الشرائح <em>25</em></div><nav class="nav"><div class="nav-group"><div class="navtag">الافتتاح <em>0:45</em></div><a data-nav href="#s1"><b>01</b><span>سطر يفتح القصة</span></a></div><div class="nav-group"><div class="navtag">الحجم والفجوة <em>1:50</em></div><a data-nav href="#s2"><b>02</b><span>حجم الفجوة</span></a><a data-nav href="#s3"><b>03</b><span>وحدة التحليل</span></a></div><div class="nav-group"><div class="navtag">التنظيف والمستودع <em>2:35</em></div><a data-nav href="#s4"><b>04</b><span>تسوية المخزون</span></a><a data-nav href="#s5"><b>05</b><span>طبقات المستودع</span></a><a data-nav href="#s6"><b>06</b><span>تسوية الفاتورة</span></a></div><div class="nav-group"><div class="navtag">الموديل والمقاييس <em>4:45</em></div><a data-nav href="#s7"><b>07</b><span>أولوية الالتقاط</span></a><a data-nav href="#s8"><b>08</b><span>خريطة الموديل</span></a><a data-nav href="#s9"><b>09</b><span>علاقة العضوية</span></a><a data-nav href="#s10"><b>10</b><span>تداخل المجموعات</span></a><a data-nav href="#s11"><b>11</b><span>بيت المقاييس</span></a><a data-nav href="#s12"><b>12</b><span>معادلة <bdi>Fill</bdi></span></a></div><div class="nav-group"><div class="navtag">التقرير والإشارات <em>5:15</em></div><a data-nav href="#s13"><b>13</b><span>الصفحة الإدارية</span></a><a data-nav href="#s14"><b>14</b><span>الالتزام بالموعد</span></a><a data-nav href="#s15"><b>15</b><span>تركّز الموردين</span></a><a data-nav href="#s16"><b>16</b><span>رأس المال في المخزون</span></a><a data-nav href="#s17"><b>17</b><span>الهامش المخفي</span></a><a data-nav href="#s18"><b>18</b><span>خسائر المقاسات</span></a><a data-nav href="#s19"><b>19</b><span>التحصيل</span></a></div><div class="nav-group"><div class="navtag">الدليل والتسليم <em>2:45</em></div><a data-nav href="#s20"><b>20</b><span>دليل التسليم</span></a><a data-nav href="#s21"><b>21</b><span>أبواب التسليم</span></a><a data-nav href="#s22"><b>22</b><span>الفريق</span></a></div><div class="nav-group"><div class="navtag">التوقع والقرار <em>2:35</em></div><a data-nav href="#s23"><b>23</b><span>اختبار التوقع</span></a><a data-nav href="#s24"><b>24</b><span>القرارات الأربعة</span></a><a data-nav href="#s25"><b>25</b><span>الإغلاق</span></a></div></nav></div>
+    <div class="nav-group"><div class="navtag">الأدوات</div><nav class="nav">
+      <a data-nav href="#compress"><b>—</b><span>إذا قطعوا الوقت</span></a>
+    </nav></div>
+  </div>
+  <div class="side-bottom">
+    <div class="cap">التقدم داخل الدليل</div>
+    <div class="progress"><i id="pbar"></i></div>
+    <div class="hint"><b id="pnum">01 / 28</b><br>سهم يسار: التالي · سهم يمين: السابق</div>
+  </div>
+</aside>
+
+<main class="main">
+<section id="cover" class="page cover-page cover" data-title="الغلاف">
+  <div class="cover-stage">
+    <div class="cover-top"><span class="cover-kicker latin">DEPI ROUND 5 · GRADUATION DEFENSE</span><span>وزارة الاتصالات وتكنولوجيا المعلومات · ديسمبر 2026</span></div>
+    <div class="cover-acts" aria-hidden="true">
+      <div class="ca-k">خريطة الحكاية</div>
+      <div class="ca-row"><b>01</b><span>الافتتاح</span><em>0:45</em></div><div class="ca-row"><b>02</b><span>الحجم والفجوة</span><em>1:50</em></div><div class="ca-row"><b>03</b><span>التنظيف والمستودع</span><em>2:35</em></div><div class="ca-row"><b>04</b><span>الموديل والمقاييس</span><em>4:45</em></div><div class="ca-row"><b>05</b><span>التقرير والإشارات</span><em>5:15</em></div><div class="ca-row"><b>06</b><span>الدليل والتسليم</span><em>2:45</em></div><div class="ca-row"><b>07</b><span>التوقع والقرار</span><em>2:35</em></div>
+      <div class="ca-foot">25 شريحة · 6 متحدثين · 20:30</div>
+    </div>
+    <h1>غرفة العمليات</h1>
+    <p class="cover-sub">دليل تقديم العرض أمام لجنة الوزارة، شريحة بشريحة: إيه اللي تقوله، فين تشير، الرقم اللي تثبت بيه، وإزاي تسلّم للشريحة اللي بعدها.</p>
+    <div class="cover-stats">
+      <div class="cover-stat"><span class="v">25</span><span class="l">شريحة في العرض</span></div>
+      <div class="cover-stat"><span class="v">6</span><span class="l">متحدثين من الفريق</span></div>
+      <div class="cover-stat"><span class="v">20:30</span><span class="l">صافي زمن الكلام</span></div>
+      <div class="cover-stat"><span class="v">7</span><span class="l">مجموعات حكاية</span></div>
+    </div>
+    <div class="cover-actions">
+      <a class="btn gold" href="#brief" data-nav>اقرأ قواعد المسرح</a>
+      <a class="btn" href="#s1" data-nav>ابدأ من الشريحة 01</a>
+    </div>
+  </div>
+  <div class="cover-foot"><span><b>الفكرة:</b> اللجنة لا تحكم على شريحة، بل على هل تعرف رقمك وحدك وقرارك.</span><span class="latin">25 SLIDES · 6 SPEAKERS</span></div>
+</section>
+
+<section id="brief" class="page" data-title="قبل المسرح">
+  <div class="page-inner">
+    <div class="crumb"><a href="#cover" data-nav>الغلاف</a> / قبل المسرح</div>
+    <h1 class="page-title">قبل ما تقف على المسرح</h1>
+    <p class="page-lead">اللجنة مش بتقيّم شرائح؛ بتقيّم هل تعرف رقمك، وحدّك، وقرارك. الدليل ده مش سكريبت تقرأه؛ ده إشارات وقفات: تبدأ بالرقم، تعترف بالحد قبل السؤال، وتسلّم بالسؤال اللي بعده.</p>
+
+    <div class="rule-grid">
+      <div class="rule"><div class="n">01</div><h3>افتح بالرقم</h3><p>أول عشر ثوانٍ رقم أو سطر، مش شكر ولا تعريف. «240 مطلوبة، صفر ملتقطة» أقوى من «إحنا فريق مكوّن من…».</p></div>
+      <div class="rule"><div class="n">02</div><h3>الشريحة دليل، مش نص</h3><p>عينك على اللجنة، وإيدك بتشير للرقم اللي بتقوله. الشريحة تتأكد من كلامك، مش تتكلم بدالك.</p></div>
+      <div class="rule"><div class="n">03</div><h3>كل شريحة تجيب سؤالًا واحدًا</h3><p>قبل ما تتكلم اسأل نفسك: السؤال المكتوب في العنوان إيه؟ جوابه في أول جملة، مش في آخرها.</p></div>
+      <div class="rule"><div class="n">04</div><h3>قل الحد قبل السؤال</h3><p>«ده محسوب على البيانات دي، ومش بيثبت كذا» تسبق اعتراض اللجنة وتشتري ثقة. الاعتراف المحدد أقوى من العمومية.</p></div>
+      <div class="rule"><div class="n">05</div><h3>سلّم بالاسم والسؤال</h3><p>«علا تحط الرقم في إجمالي الطلبات» جملة انتقال واحدة. لا تشرح الشريحة اللي بعدها قبل صاحبها.</p></div>
+      <div class="rule"><div class="n">06</div><h3>لو الرقم مش متحقق</h3><p>متخترعش. قل «دي خارج اللي تحققنا منه» وارجع للدليل. اللجنة بتحترم الحد المعلن أكثر من رقم جاهز.</p></div>
+    </div>
+
+    <div class="howto"><span>الفهرس على اليمين</span><span>سهم يسار: التالي</span><span>سهم يمين: السابق</span><span>كل صفحة: رسالة · كلام · إشارة · أرقام · انتقال · سؤال · حد</span></div>
+
+    <h2 class="block-h">خريطة العرض · 20:30</h2>
+    <table class="map">
+      <thead><tr><th>المجموعة</th><th>الشرائح</th><th>الزمن</th><th>مين</th></tr></thead>
+      <tbody><tr><td>الافتتاح</td><td class="c" dir="ltr">01</td><td class="c" dir="ltr">0:45</td><td>عمر</td></tr><tr><td>الحجم والفجوة</td><td class="c" dir="ltr">02–03</td><td class="c" dir="ltr">1:50</td><td>علا، ثم عبدالرحمن</td></tr><tr><td>التنظيف والمستودع</td><td class="c" dir="ltr">04–06</td><td class="c" dir="ltr">2:35</td><td>سارة، ثم أحمد</td></tr><tr><td>الموديل والمقاييس</td><td class="c" dir="ltr">07–12</td><td class="c" dir="ltr">4:45</td><td>سارة، ثم عبدالرحمن، ثم سامر</td></tr><tr><td>التقرير والإشارات</td><td class="c" dir="ltr">13–19</td><td class="c" dir="ltr">5:15</td><td>علا، ثم سامر، ثم أحمد، ثم سارة</td></tr><tr><td>الدليل والتسليم</td><td class="c" dir="ltr">20–22</td><td class="c" dir="ltr">2:45</td><td>سامر، ثم عمر</td></tr><tr><td>التوقع والقرار</td><td class="c" dir="ltr">23–25</td><td class="c" dir="ltr">2:35</td><td>علا، ثم عمر</td></tr></tbody>
+      <tfoot><tr><td>الإجمالي</td><td class="c" dir="ltr">01–25</td><td class="c" dir="ltr">20:30</td><td>الفريق كامل</td></tr></tfoot>
+    </table>
+
+    <div class="opening">
+      <div class="o-k">الافتتاحية في 45 ثانية</div>
+      <blockquote>«سطر واحد: 240 وحدة مطلوبة، وصفر ملتقطة. لو عرفنا السبب، عندنا 360,276 وحدة و5.37 مليون قيمة غير ملبّاة نشتغل عليها. إحنا مش بنعرض بيانات؛ إحنا بنسلّم طريق من السطر للقرار.»</blockquote>
+      <p>بعد الجملة دي ادخل على الشريحة 01. متشرحش المنهجية قبل ما اللجنة تشوف السطر.</p>
+    </div>
+
+    <h2 class="block-h">الحقيبة · أربعة أجوبة جاهزة</h2>
+    <div class="kit-grid">
+      <div class="kit"><h3>الدليل فين؟</h3><p>الشريحة نفسها + ملف المصدر أو الاستعلام. كل صفحة فيها سطر «الدليل عند السؤال».</p></div>
+      <div class="kit"><h3>إيه اللي مش متحقق؟</h3><p>إعادة البناء الكاملة من المصدر، اختبار النقر الشامل، مطابقة الرصيد المفتوح ماليًا، والرصيد الافتتاحي للمخزون.</p></div>
+      <div class="kit"><h3>إيه الجديد؟</h3><p>مسار قابل للتتبع من سطر الطلب إلى القرار، مع حد معلن لكل ادعاء، لا لوحة أرقام منفصلة عن المصدر.</p></div>
+      <div class="kit"><h3>إيه القرار؟</h3><p>أربعة قرارات بمالك ومؤشر: المخزن، الشراء، التسعير، والتمويل والتخطيط.</p></div>
+    </div>
+
+    <p class="note">لو هتقدم لوحدك: انطق جملة الانتقال كسؤال أو موضوع، مش كاسم. «نسأل الآن: هل ربط <bdi>Gold</bdi> حافظ على كل سطر؟» بدل «أحمد هيثبت…». وكل شريحة تفضل واقفة لوحدها.</p>
+    <div class="pager"><span class="pager-void"></span><a class="next" data-nav href="#s1"><span>التالي</span><b>01 · سطر يفتح القصة</b></a></div>
+  </div>
+</section>
+
+
+<section id="s1" class="page slide-page who-omar" data-title="الشريحة 01 · سطر طلب واحد يفتح المشكلة" style="--who:var(--c-omar)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 01 · الافتتاح</span><span class="ph-time">45 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">01</div>
+      <div class="ph-title-wrap">
+        <h1>سطر طلب واحد يفتح المشكلة</h1>
+        <span class="real" dir="ltr">Supply Chain Analytics</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>عمر محمود · قائد الفريق والتكامل</span>
+      <span class="ph-count">01 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">القصة تبدأ من سطر حقيقي: 240 وحدة مطلوبة، وصفر الالتقاط.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>لا تبدأ بتعريف المشروع. ابدأ بالسطر: الطلب 7773، الصنف 193، المطلوب 240، والملتقط صفر. قل إن هذا ليس تفسيرًا، بل نقطة تحقيق.</p><p>بعدها فقط اعرض المسار: المخزن يسجل، ثم <bdi>SQL</bdi> و<bdi>Python</bdi> ينظفان ويكشفان، ثم المستودع بطبقاته، ثم <bdi>Power BI</bdi>، ثم اختبار التوقع، وأخيرًا القرار.</p><p>الجملة المفتاحية: المشروع كله يحوّل سطرًا غامضًا إلى قرار يمكن متابعته.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>أشر إلى بطاقة السطر على يمين الشريحة عند 240 و0، ثم مرّ على المحطات الست أسفل الشاشة.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">24,692</span><span class="l">رقم سطر الطلب</span></div><div class="num"><span class="v">240</span><span class="l">وحدة مطلوبة</span></div><div class="num"><span class="v">0</span><span class="l">وحدة ملتقطة</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>لكن سطرًا واحدًا لا يثبت حجم المشكلة؛ علا تحط الرقم ده في إجمالي الطلبات.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">صفر الملتقط يعني إن العميل لم يستلم؟</p>
+        <p class="a">لا. السطر يثبت أن المخزن لم يلتقط الوحدات، ولا يثبت مصير الشحنة بعدها. الإلغاء أو التعويض يحتاج دليلًا مستقلًا.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تقل «العميل لم يستلم»؛ قل «لم يُلتقط من المخزن».</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">Sales_OrderLines.csv · OrderLineID 24692</code></div>
+    <div class="pager"><a class="prev" data-nav href="#brief"><span>السابق</span><b>قبل المسرح</b></a><a class="next" data-nav href="#s2"><span>التالي</span><b>02 · حجم الفجوة</b></a></div>
+  </div>
+</section>
+
+<section id="s2" class="page slide-page who-ola" data-title="الشريحة 02 · 360 ألف وحدة خارج الالتقاط" style="--who:var(--c-ola)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 02 · الحجم والفجوة</span><span class="ph-time">55 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">02</div>
+      <div class="ph-title-wrap">
+        <h1>360 ألف وحدة خارج الالتقاط</h1>
+        <span class="real" dir="ltr">Services and Access</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>د. علا عبدالقادر · تحليل الأعمال والتوثيق</span>
+      <span class="ph-count">02 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">فرق 360,276 وحدة بين المطلوب والملتقط، بقيمة 5.37 مليون صافي.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>من 9,310,904 وحدة مطلوبة، التُقط 8,950,628. الفرق 360,276 وحدة.</p><p>قيّمنا الفرق بسعر كل سطر، فطلع 5.37 مليون صافي. ده تقدير قيمة الطلب غير الملبّى، وليس خسارة محققة.</p><p>ثم نزّلنا من الإجمالي لصنف واحد: شريط التغليف 193 عليه 67,296 وحدة غير ملتقطة.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>قف عند 360,276، ثم معادلة الطرح، ثم سطر الصنف 193.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v long">9,310,904</span><span class="l">وحدة مطلوبة</span></div><div class="num"><span class="v long">8,950,628</span><span class="l">وحدة ملتقطة</span></div><div class="num"><span class="v">360,276</span><span class="l">الفجوة</span></div><div class="num"><span class="v">5.37M</span><span class="l">قيمة تقديرية</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>قبل تفسير الفجوة، عبدالرحمن يحدد وحدة التحليل: إيه اللي بيمثله السطر الواحد؟</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">5.37 مليون خسارة مؤكدة؟</p>
+        <p class="a">لا. دي قيمة الوحدات غير الملتقطة بسعر الطلب. جزء منها قد يكون تعويضًا أو إلغاءً؛ الرقم يحدد أولوية الفحص ولا يحكم على النتيجة المالية.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تسمّها «خسارة»؛ سمّها «قيمة الطلب غير الملبّى».</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">02_unmet_by_item.csv · installed-pbix-results.json</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s1"><span>السابق</span><b>01 · سطر يفتح القصة</b></a><a class="next" data-nav href="#s3"><span>التالي</span><b>03 · وحدة التحليل</b></a></div>
+  </div>
+</section>
+
+<section id="s3" class="page slide-page who-ab" data-title="الشريحة 03 · السطر هو الحبيبة… وكل حقيقة لها حبيبة" style="--who:var(--c-ab)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 03 · الحجم والفجوة</span><span class="ph-time">55 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">03</div>
+      <div class="ph-title-wrap">
+        <h1>السطر هو الحبيبة… وكل حقيقة لها حبيبة</h1>
+        <span class="real" dir="ltr">What does one row represent?</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>عبدالرحمن محمد · <bdi>SQL</bdi> وتصميم المستودع</span>
+      <span class="ph-count">03 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">سطر الطلب هو وحدة التحليل؛ خلط الحقائق على الصنف يضاعف الصفوف.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>المصدر قاعدة تشغيلية: الطلبات والفواتير في البيع، أوامر الشراء، وحركات المخزن.</p><p>أمامك ثلاث حبيبات مختلفة: 231,412 سطر طلب، 228,265 سطر فاتورة، و8,367 سطر شراء. رقم الطلب يتكرر على سطوره، وربط كل الحقائق على الصنف يضاعف الصفوف.</p><p>الحل: المستودع يحتفظ بحبيبة السطر، والموديل يجمع كل حقيقة على حدة. كود فحص الفرادة يثبت أن المفتاح المعلن فريد: الفرق بين عدد الصفوف والمفاتيح المميزة صفر.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>أشر إلى الأرقام الثلاثة، ثم لوحة الكود على اليمين عند صفر تكرار.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">231,412</span><span class="l">سطر طلب</span></div><div class="num"><span class="v">228,265</span><span class="l">سطر فاتورة</span></div><div class="num"><span class="v">8,367</span><span class="l">سطر شراء</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>الحبيبة وحدها لا تكفي؛ سارة هتوريك أول قرار تنظيف اتخذناه.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">ليه مش جدول واحد كبير؟</p>
+        <p class="a">لأن كل حقيقة لها حبيبة مختلفة. الجدول الواحد يجبرنا على تكرار الأبعاد أو مضاعفة الصفوف؛ الفصل مع أبعاد مشتركة يحافظ على الدقة.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تقل إن المصدر فيه تكرار؛ التكرار في رقم الطلب طبيعي، وليس تكرارًا في المفتاح.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">03_Uniqueness_Profiling.sql · counts from release engine</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s2"><span>السابق</span><b>02 · حجم الفجوة</b></a><a class="next" data-nav href="#s4"><span>التالي</span><b>04 · تسوية المخزون</b></a></div>
+  </div>
+</section>
+
+<section id="s4" class="page slide-page who-sara" data-title="الشريحة 04 · الرصيد والحركة لا يتطابقان… ونحفظ الفرق" style="--who:var(--c-sara)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 04 · التنظيف والمستودع</span><span class="ph-time">45 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">04</div>
+      <div class="ph-title-wrap">
+        <h1>الرصيد والحركة لا يتطابقان… ونحفظ الفرق</h1>
+        <span class="real" dir="ltr">Can stock movements explain the balance on hand?</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>سارة مصطفى · التنقيب وجودة البيانات</span>
+      <span class="ph-count">04 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">227 صنفًا من 227 عليها فرق بين الرصيد وحركة المخزن؛ نحفظ الرقمين ونعلّم الفرق.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>الرصيد لحظة، والحركة تاريخ. جمعنا الحركات الموقعة لكل صنف وطرحناها من الرصيد.</p><p>كل الأصناف الـ227 ظهر عندها فرق. التسعة الأصغر توصل برصيد افتتاحي سالب، وده مستحيل.</p><p>الملفات مفيهاش رصيد افتتاحي، فمش هنخترع رقم. احتفظنا بقيم المصدر وعلّمنا الفرق لحد ما العميل يأكده.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>227 من 227، ثم 9 أصناف، ثم كود التجميع.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">227/227</span><span class="l">فيها فرق</span></div><div class="num"><span class="v">9</span><span class="l">أصناف برصيد افتتاحي سالب</span></div><div class="num"><span class="v">0</span><span class="l">رصيد افتتاحي متاح</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>ومن قرار التنظيف إلى المكان اللي بيحفظ البيانات: أحمد يشرح المستودع.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">ليه ما قدّرتوش رصيد افتتاحي؟</p>
+        <p class="a">لأن أي تقدير هيكون اختراعًا. الأصح نحتفظ بالرصيد والحركة ونعلّم التعارض لحد ما ييجي تأكيد تشغيلي.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تقل إن البيانات «غلط»؛ قل إنها «غير قابلة للتسوية» لغياب الافتتاحي.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">01_Full_Data_Cleaning.ipynb · section 6</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s3"><span>السابق</span><b>03 · وحدة التحليل</b></a><a class="next" data-nav href="#s5"><span>التالي</span><b>05 · طبقات المستودع</b></a></div>
+  </div>
+</section>
+
+<section id="s5" class="page slide-page who-ahmed" data-title="الشريحة 05 · أربع طبقات… ونسخة مستعادة" style="--who:var(--c-ahmed)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 05 · التنظيف والمستودع</span><span class="ph-time">65 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">05</div>
+      <div class="ph-title-wrap">
+        <h1>أربع طبقات… ونسخة مستعادة</h1>
+        <span class="real" dir="ltr">The report imports a restored SQL warehouse</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>أحمد صالح · هندسة البيانات و<bdi>ETL</bdi></span>
+      <span class="ph-count">05 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">المستودع أربع طبقات: <bdi>Bronze</bdi> خام، و<bdi>Silver</bdi> منظف، و<bdi>Gold</bdi> عروض تحليلية، و<bdi>Power BI</bdi> يقرأ 14 كائنًا.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>طبقة <bdi>Bronze</bdi> فيها 48 جدولًا خامًا. و<bdi>Silver</bdi> فيها 31 جدولًا بعد التنظيف والتوصيف. و<bdi>Gold</bdi> فيها 18 عرضًا تحليليًا.</p><p>أما <bdi>Power BI</bdi> فيستورد 14 كائنًا مباشرة: 11 من <bdi>Gold</bdi> و3 من <bdi>Silver</bdi>، وتسع استعلامات داعمة توصل إجمالي كائنات المصدر لـ23.</p><p>التشغيل الحالي قائم على نسخة مستعادة من باك أب على خادم محلي. إعادة البناء الكاملة من المصدر لم تُختبر بعد، وده حد معلن.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>امشِ من <bdi>Bronze</bdi> لـ<bdi>Power BI</bdi>، ثم 11+3.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">48</span><span class="l">جدول <bdi>Bronze</bdi></span></div><div class="num"><span class="v">31</span><span class="l">جدول <bdi>Silver</bdi></span></div><div class="num"><span class="v">18</span><span class="l">عرض <bdi>Gold</bdi></span></div><div class="num"><span class="v">14</span><span class="l">استيرادًا مباشرًا</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>قبل الموديل، أحمد يثبت إن ربط <bdi>Gold</bdi> حافظ على كل سطر فاتورة.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">إيه اللي مش متحقق في المستودع؟</p>
+        <p class="a">إعادة بناء كاملة من <bdi>OLTP</bdi> لم تُختبر؛ التسليم الحالي مبني على باك أب مستعاد. ده مذكور كحد، مش مخفي.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تقل «<bdi>ETL</bdi> كامل من المصدر»؛ قل «نشر من نسخة مستعادة».</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">FINAL_INTEGRATION.md · TECHNICAL_DOCUMENTATION.md §§5–6</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s4"><span>السابق</span><b>04 · تسوية المخزون</b></a><a class="next" data-nav href="#s6"><span>التالي</span><b>06 · تسوية الفاتورة</b></a></div>
+  </div>
+</section>
+
+<section id="s6" class="page slide-page who-ahmed" data-title="الشريحة 06 · كل سطر فاتورة موجود مرة واحدة" style="--who:var(--c-ahmed)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 06 · التنظيف والمستودع</span><span class="ph-time">45 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">06</div>
+      <div class="ph-title-wrap">
+        <h1>كل سطر فاتورة موجود مرة واحدة</h1>
+        <span class="real" dir="ltr">Did the Gold joins preserve every invoice line?</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>أحمد صالح · هندسة البيانات و<bdi>ETL</bdi></span>
+      <span class="ph-count">06 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">228,265 سطرًا في <bdi>Silver</bdi> و<bdi>Gold</bdi>، بلا تكرار أو فقدان، وبإجماليين متطابقين.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>الخطر في ربط <bdi>Gold</bdi> إن مفتاح يتكرر أو يختفي. عملنا <bdi>full outer join</bdi> على <bdi>InvoiceLineID.</bdi></p><p>كل مفتاح ظهر مرة واحدة على الجانبين: 228,265. وصافي الفوترة 172.26 مليون، وربح السطر 85.73 مليون، متطابقين مع الإصدار.</p><p>ده يثبت إن طبقة العرض لم تغيّر الحبيبة ولا القيمة.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>228,265 ثم 172.26<bdi>M</bdi> و85.73<bdi>M.</bdi></p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">228,265</span><span class="l">سطرًا</span></div><div class="num"><span class="v">172.26M</span><span class="l">صافي فوترة</span></div><div class="num"><span class="v">85.73M</span><span class="l">ربح سطر</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>سارة تاخد نفس السؤال على حبيبة الطلب وتشرح أولوية الالتقاط.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">إزاي ضامنين إن الربط مش بيضاعف؟</p>
+        <p class="a">لأننا قارنّا عدد المفاتيح المميزة على الجانبين واستخدمنا <bdi>full outer</bdi>؛ أي تكرار أو فقدان كان سيظهر كصف إضافي أو مفتاح بلا مقابل.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تقل «كل التقرير متطابق»؛ المتطابق هنا سطور الفاتورة وهذان الرقمان.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">WWI_SQL_Defense_Showcase.sql · Q6</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s5"><span>السابق</span><b>05 · طبقات المستودع</b></a><a class="next" data-nav href="#s7"><span>التالي</span><b>07 · أولوية الالتقاط</b></a></div>
+  </div>
+</section>
+
+<section id="s7" class="page slide-page who-sara" data-title="الشريحة 07 · قائمتان… حسب السؤال" style="--who:var(--c-sara)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 07 · الموديل والمقاييس</span><span class="ph-time">50 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">07</div>
+      <div class="ph-title-wrap">
+        <h1>قائمتان… حسب السؤال</h1>
+        <span class="real" dir="ltr">The picking priority depends on the question</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>سارة مصطفى · التنقيب وجودة البيانات</span>
+      <span class="ph-count">07 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">بالوحدات: الصنف 193 أولًا. بالقيمة: الصنف 204 أولًا.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>حسبنا غير الملتقط لكل سطر: المطلوب ناقص الملتقط، ثم قيّمناه بسعر السطر، وجمعنا حسب الصنف.</p><p>شريط التغليف 193 يقود بالوحدات: 67,296. الموزع الأحمر 204 يقود بقيمة الطلب غير الملتقط.</p><p>مفيش إجابة واحدة «مين الأهم»؛ الاختيار يتبع القرار: إصلاح مخزن ولا مراجعة تجارية.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>الرسمة: العمودين أو النقطتين للصنفين 193 و204.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">67,296</span><span class="l">وحدة غير ملتقطة لـ193</span></div><div class="num"><span class="v">204</span><span class="l">أعلى قيمة غير ملبّاة</span></div><div class="num"><span class="v">2</span><span class="l">قائمتان مختلفتان</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>عبدالرحمن يوريك إزاي الموديل يوصل من الصنف للفاتورة.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">نبدأ بمين؟</p>
+        <p class="a">لو الأولوية خدمة المخزن، ابدأ بـ193 لأن حجم الوحدات أكبر. لو الأولوية الأثر المالي، ابدأ بـ204 لأن قيمة الفجوة أعلى.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تقل إن 204 أكبر مشكلة تشغيلية؛ هو أكبر قيمة، وليس أكبر عدد وحدات.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">WWI_Python_Defense_Showcase.ipynb</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s6"><span>السابق</span><b>06 · تسوية الفاتورة</b></a><a class="next" data-nav href="#s8"><span>التالي</span><b>08 · خريطة الموديل</b></a></div>
+  </div>
+</section>
+
+<section id="s8" class="page slide-page who-ab" data-title="الشريحة 08 · ست حقائق… وجسر… وبيت واحد للمقاييس" style="--who:var(--c-ab)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 08 · الموديل والمقاييس</span><span class="ph-time">45 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">08</div>
+      <div class="ph-title-wrap">
+        <h1>ست حقائق… وجسر… وبيت واحد للمقاييس</h1>
+        <span class="real" dir="ltr">Inside the final Power BI model</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>عبدالرحمن محمد · <bdi>SQL</bdi> وتصميم المستودع</span>
+      <span class="ph-count">08 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">الصف العلوي ست حقائق معاملات، والأبعاد تشاركها السياق، والمقاييس في جدول واحد.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>اقرأ الموديل من أعلى: ست حقائق معاملات من حركة المخزون لسطور البيع والشراء والفاتورة.</p><p>الأبعاد الزمنية والصنف والعميل والمورد بتدي الحقائق سياقًا مشتركًا. جسر العضوية في أسفل اليمين، وجدول <bdi>Model Measures</bdi> في أقصى اليمين.</p><p>27 جدولًا في المحرك = 20 جدولًا آخر + 7 جداول تواريخ تلقائية. الرقم مش 27 جدول بيانات.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>الصف العلوي، ثم الجسر، ثم جدول المقاييس.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">6</span><span class="l">حقائق معاملات</span></div><div class="num"><span class="v">27</span><span class="l">جدول محرك</span></div><div class="num"><span class="v">20+7</span><span class="l">بيانات + تواريخ</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>نتبع جسر العضوية، لأنه أخطر خط في الموديل.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">ليه <bdi>Model Measures</bdi> منفصل؟</p>
+        <p class="a">لأنه يجمع تعريفات المؤشرات في مكان واحد، فتشتغل على أي سياق فلترة من غير نسخ المعادلة في كل صفحة.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تقل 27 جدول بيانات؛ 7 منها تواريخ تلقائية.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">relationships.tmdl · installed-pbix-metadata.json</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s7"><span>السابق</span><b>07 · أولوية الالتقاط</b></a><a class="next" data-nav href="#s9"><span>التالي</span><b>09 · علاقة العضوية</b></a></div>
+  </div>
+</section>
+
+<section id="s9" class="page slide-page who-ab" data-title="الشريحة 09 · واحد إلى متعدد… عبر الجسر" style="--who:var(--c-ab)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 09 · الموديل والمقاييس</span><span class="ph-time">40 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">09</div>
+      <div class="ph-title-wrap">
+        <h1>واحد إلى متعدد… عبر الجسر</h1>
+        <span class="real" dir="ltr">Follow the membership relationship</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>عبدالرحمن محمد · <bdi>SQL</bdi> وتصميم المستودع</span>
+      <span class="ph-count">09 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">الصنف له عضويات متعددة، والفلتر يمشي من المجموعة للجسر للصنف للحقائق.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>البطاقة المكبرة توريك طرف واحد عند الصنف ونجمة عند جسر العضوية؛ الصنف الواحد له أكثر من عضوية.</p><p>من 32 علاقة <bdi>many-to-one</bdi>، 31 اتجاهًا واحدًا وواحدة فقط ثنائية الاتجاه. 29 نشطة و3 غير نشطة لمسارات بديلة.</p><p>فلتر <bdi>StockGroup</bdi> يوصل للجسر، والجسر يوصل للصنف، والصنف يوصل لسطور الطلب والفاتورة.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>علامة 1:* والنجمة، ثم العدادات الأربعة.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">32</span><span class="l">علاقة</span></div><div class="num"><span class="v">31</span><span class="l">أحادية الاتجاه</span></div><div class="num"><span class="v">1</span><span class="l">ثنائية الاتجاه</span></div><div class="num"><span class="v">29 / 3</span><span class="l">نشطة / غير نشطة</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>والنتيجة العملية للتداخل تظهر في الشريحة التالية: سامر يثبت 42 صنفًا مشتركًا.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">ليه فيه علاقة ثنائية واحدة؟</p>
+        <p class="a">لأن فلتر المجموعة لازم يوصل للصنف ومنه للحقائق؛ باقي العلاقات سبناها أحادية لمنع انتشار فلتر غير مقصود.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تقل <bdi>many-to-many</bdi> مباشرة؛ الطريق عبر جسر.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">relationships.tmdl</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s8"><span>السابق</span><b>08 · خريطة الموديل</b></a><a class="next" data-nav href="#s10"><span>التالي</span><b>10 · تداخل المجموعات</b></a></div>
+  </div>
+</section>
+
+<section id="s10" class="page slide-page who-ab" data-title="الشريحة 10 · 42 صنفًا مشتركًا… والجمع يضاعف" style="--who:var(--c-ab)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 10 · الموديل والمقاييس</span><span class="ph-time">55 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">10</div>
+      <div class="ph-title-wrap">
+        <h1>42 صنفًا مشتركًا… والجمع يضاعف</h1>
+        <span class="real" dir="ltr">Two stock groups share the same 42 mugs</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>عبدالرحمن محمد · <bdi>SQL</bdi> وتصميم المستودع</span>
+      <span class="ph-count">10 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">مجموعتا <bdi>Mugs</bdi> و<bdi>Novelty Items</bdi> تتشاركان 42 صنفًا؛ جمع الإجماليين يضاعف 3.17 مليون.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>فلتر المجموعتين مش مجموعتين منفصلتين. الأصناف الـ42 في <bdi>Mugs</bdi> كلها ضمن 91 صنفًا في <bdi>Novelty Items.</bdi></p><p>لو جمعت إجمالي المجموعتين، هتعد 3,172,130 مرتين. الاختيار الموحّد يعطي 34,880,309.65، وللسنة 2015 وحدها 10,802,831.00.</p><p>الموديل المصحح يعيد نفس الاختيار من غير تكرار.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>3.17<bdi>M</bdi> ثم 34.88<bdi>M</bdi> ثم شبكة النتائج.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">42</span><span class="l">صنفًا مشتركًا</span></div><div class="num"><span class="v">3.17M</span><span class="l">مكرر</span></div><div class="num"><span class="v">34.88M</span><span class="l">موحّد</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>سامر يوريك إن نفس المقاييس بتتحرك مع الفلتر من غير تكرار.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">إزاي عالجتوا التكرار؟</p>
+        <p class="a">كل صنف له سطر عضوية واحد وسطر فاتورة واحد قبل الربط، والاختيار اتحسب على <bdi>union</bdi> الصنف، لا بجمع إجمالي المجموعتين.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تجمع مبلغين أو نسبتين من مجموعتين متداخلتين.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">Q5.csv · Q5 Result.png</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s9"><span>السابق</span><b>09 · علاقة العضوية</b></a><a class="next" data-nav href="#s11"><span>التالي</span><b>11 · بيت المقاييس</b></a></div>
+  </div>
+</section>
+
+<section id="s11" class="page slide-page who-samir" data-title="الشريحة 11 · 71 مقياسًا… في مكان واحد" style="--who:var(--c-samir)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 11 · الموديل والمقاييس</span><span class="ph-time">45 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">11</div>
+      <div class="ph-title-wrap">
+        <h1>71 مقياسًا… في مكان واحد</h1>
+        <span class="real" dir="ltr">One home for all 71 DAX measures</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>سامر مجدي · <bdi>Power BI</bdi> و<bdi>DAX</bdi></span>
+      <span class="ph-count">11 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">57 مقياسًا تحليليًا و14 مقياس واجهة داخل 8 مجلدات.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>جدول <bdi>Model Measures</bdi> منفصل بالتصميم، وبيقيّم السياق الحالي من خلال علاقات الجداول.</p><p>57 مقياسًا تحليليًا موزعة على سبعة مجلدات، و14 مقياس واجهة في مجلد ثامن. الأسماء الدقيقة موجودة في ملاحظات العرض.</p><p>الفايدة: مؤلف التقرير يلاقي المؤشر ويعيد استخدامه بدل ما ينسخ المعادلة.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>قصاصة <bdi>Measure detail</bdi> ثم أعداد المجلدات.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">71</span><span class="l">إجمالًا</span></div><div class="num"><span class="v">57</span><span class="l">تحليليًا</span></div><div class="num"><span class="v">14</span><span class="l">واجهة</span></div><div class="num"><span class="v">8</span><span class="l">مجلدات</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>والمعادلة نفسها تشتغل على أي سياق؛ سامر يشرح <bdi>Fill</bdi> %.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">ليه 14 مقياس واجهة منفصلة؟</p>
+        <p class="a">لأنها مقاييس عرض وتنسيق، مش مؤشرات تحليلية معتمدة؛ فصلها يمنع الخلط بينها وبين الـ57.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تقل 71 مؤشرًا تحليليًا؛ 57 تحليليًا و14 للواجهة.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">MEASURES.md</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s10"><span>السابق</span><b>10 · تداخل المجموعات</b></a><a class="next" data-nav href="#s12"><span>التالي</span><b>12 · معادلة <bdi>Fill</bdi></b></a></div>
+  </div>
+</section>
+
+<section id="s12" class="page slide-page who-samir" data-title="الشريحة 12 · تعريف واحد… ونتيجة تتبع الفلتر" style="--who:var(--c-samir)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 12 · الموديل والمقاييس</span><span class="ph-time">50 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">12</div>
+      <div class="ph-title-wrap">
+        <h1>تعريف واحد… ونتيجة تتبع الفلتر</h1>
+        <span class="real" dir="ltr">One definition follows the selection</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>سامر مجدي · <bdi>Power BI</bdi> و<bdi>DAX</bdi></span>
+      <span class="ph-count">12 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">نسبة الالتزام = الملتقط ÷ المطلوب؛ 96.13% إجمالًا، و100% لـ<bdi>Mugs.</bdi></p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>المعادلة بسيطة: مجموع الوحدات الملتقطة على مجموع الوحدات المطلوبة، في سياق الفلتر الحالي.</p><p>على كل الفترة النتيجة 96.13%. لما نفلتر على <bdi>Mugs</bdi>، نفس التعريف يرجع 100%.</p><p>الرقم مش ثابت في شريحة؛ هو تعريف واحد بيتحرك مع الاختيار.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>المعادلة، ثم 96.13%، ثم ملاحظة 100%.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">96.13%</span><span class="l">إجمالًا</span></div><div class="num"><span class="v">100%</span><span class="l">لـ<bdi>Mugs</bdi></span></div><div class="num"><span class="v">57+14</span><span class="l">مقياسًا</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>علا توريك نفس الرقم في صفحة الإدارة وتفتح ملف الخدمة.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">ليه <bdi>Mugs 100%</bdi> والكل 96.13%؟</p>
+        <p class="a">لأن <bdi>Fill</bdi> % نسبة وحدات مرجحة. <bdi>Mugs</bdi> مجموعة مغلقة كل وحداتها اتلقطت، أما الإجمالي فيتأثر بمجموعات أخرى فيها نواقص.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تقارن نسبة وحدات بنسبة فواتير؛ كل مؤشر له حبيبته.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">Full-context and Mugs release comparisons</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s11"><span>السابق</span><b>11 · بيت المقاييس</b></a><a class="next" data-nav href="#s13"><span>التالي</span><b>13 · الصفحة الإدارية</b></a></div>
+  </div>
+</section>
+
+<section id="s13" class="page slide-page who-ola" data-title="الشريحة 13 · صفحة واحدة… ثلاث عدسات" style="--who:var(--c-ola)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 13 · التقرير والإشارات</span><span class="ph-time">40 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">13</div>
+      <div class="ph-title-wrap">
+        <h1>صفحة واحدة… ثلاث عدسات</h1>
+        <span class="real" dir="ltr">One report connects service, stock and purchasing</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>د. علا عبدالقادر · تحليل الأعمال والتوثيق</span>
+      <span class="ph-count">13 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">96.13% هي نفسها على صفحة الإدارة؛ والمدير ينتقل منها للخدمة والشراء والمخزون.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>الصفحة الإدارية مش لوحة أرقام منفصلة؛ هي نفس التعريف على كل الاختيار وعلى المجموعات.</p><p>96.13% هنا، ومنها المدير يفتح خدمة العملاء، الاعتماد على الموردين، والمخزون.</p><p>لاحظ إن 2016 جزئية، فأي مقارنة سنوية لازم تعالج ده.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>مؤشر 96.13% ثم ملاحظة 2016.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">96.13%</span><span class="l">نفس التعريف</span></div><div class="num"><span class="v">2016</span><span class="l">سنة جزئية</span></div><div class="num"><span class="v">3</span><span class="l">مسارات قرار</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>ومن الوحدات للفواتير: سامر يجيب أي الفواتير اتأخرت.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">هل 96.13% رقم إداري نهائي؟</p>
+        <p class="a">هو مقياس التشغيل المعتمد لفترة الاستيراد، لكنه ليس حكمًا على الأداء المستقبلي؛ و2016 الجزئية تمنع مقارنة سنوية مباشرة.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تعرض 2016 كسنة كاملة.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">Executive Overview · Fill %</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s12"><span>السابق</span><b>12 · معادلة <bdi>Fill</bdi></b></a><a class="next" data-nav href="#s14"><span>التالي</span><b>14 · الالتزام بالموعد</b></a></div>
+  </div>
+</section>
+
+<section id="s14" class="page slide-page who-samir" data-title="الشريحة 14 · 4,470 فاتورة متأخرة… من 70,426" style="--who:var(--c-samir)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 14 · التقرير والإشارات</span><span class="ph-time">45 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">14</div>
+      <div class="ph-title-wrap">
+        <h1>4,470 فاتورة متأخرة… من 70,426</h1>
+        <span class="real" dir="ltr">Which invoices arrived late?</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>سامر مجدي · <bdi>Power BI</bdi> و<bdi>DAX</bdi></span>
+      <span class="ph-count">14 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">93.65% من الفواتير ذات تاريخ تسليم قابل للملاحظة وصلت في الموعد.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>هنا الحبيبة فاتورة، مش وحدة. عدد الفواتير اللي لها تاريخ تسليم قابل للملاحظة 70,426.</p><p>منها 4,470 اتأخرت، والباقي في الموعد، يعني 93.65%.</p><p>الفاتورة المتأخرة سؤال مختلف عن السطر غير الملتقط؛ كل واحد له مسار متابعة.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>4,470 ثم 70,426 ثم 93.65%.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">70,426</span><span class="l">فاتورة قابلة للملاحظة</span></div><div class="num"><span class="v">4,470</span><span class="l">متأخرة</span></div><div class="num"><span class="v">93.65%</span><span class="l">في الموعد</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>علا تنتقل من الخدمة إلى الاعتماد على الموردين.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">ليه المقام 70,426 مش 70,510؟</p>
+        <p class="a">لأن 84 فاتورة ليس لها تاريخ تسليم قابل للملاحظة. لا نحسبها في البسط ولا المقام، ولا نعتبرها في الموعد.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تخلط الفاتورة المتأخرة بالسطر غير الملتقط.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">installed-pbix-results.json · PageChecks</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s13"><span>السابق</span><b>13 · الصفحة الإدارية</b></a><a class="next" data-nav href="#s15"><span>التالي</span><b>15 · تركّز الموردين</b></a></div>
+  </div>
+</section>
+
+<section id="s15" class="page slide-page who-ola" data-title="الشريحة 15 · موردان… و99.98%" style="--who:var(--c-ola)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 15 · التقرير والإشارات</span><span class="ph-time">50 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">15</div>
+      <div class="ph-title-wrap">
+        <h1>موردان… و99.98%</h1>
+        <span class="real" dir="ltr">Two suppliers dominate expected order value</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>د. علا عبدالقادر · تحليل الأعمال والتوثيق</span>
+      <span class="ph-count">15 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">موردا <bdi>Fabrikam</bdi> و<bdi>Litware</bdi> يمثلان 99.98% من قيمة أوامر الشراء المتوقعة.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>القيمة المتوقعة على سطور أوامر الشراء، مش النقد المدفوع. <bdi>Fabrikam 71.80%</bdi> و<bdi>Litware 28.19%</bdi> بعد التقريب.</p><p>المقياس المحسوب قبل التقريب يعطي الاثنين 99.98%.</p><p>الخطوة مش «نغيّر الموردين»؛ الخطوة نفحص الأصناف اللي لها مصدر عملي واحد، ونقارن <bdi>lead time</bdi> والبدائل.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>99.98% ثم النسبتين.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">99.98%</span><span class="l">الاثنان</span></div><div class="num"><span class="v">71.80%</span><span class="l"><bdi>Fabrikam</bdi></span></div><div class="num"><span class="v">28.19%</span><span class="l"><bdi>Litware</bdi></span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>ومن الاعتماد إلى رأس المال المحبوس: أحمد.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">99.98% يعني خطر انقطاع مؤكد؟</p>
+        <p class="a">لا. ده تركّز في قيمة الطلب المتوقع، وليس دليل انقطاع. بيحدد أولوية فحص البدائل وزمن التوريد.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تقل «دفعنا» أو «انقطع التوريد»؛ الرقم على القيمة المتوقعة.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">05_supplier_spend.csv · Top 2 Supplier Share</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s14"><span>السابق</span><b>14 · الالتزام بالموعد</b></a><a class="next" data-nav href="#s16"><span>التالي</span><b>16 · رأس المال في المخزون</b></a></div>
+  </div>
+</section>
+
+<section id="s16" class="page slide-page who-ahmed" data-title="الشريحة 16 · 475 مليون في المخزون… وإنذاران فقط" style="--who:var(--c-ahmed)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 16 · التقرير والإشارات</span><span class="ph-time">45 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">16</div>
+      <div class="ph-title-wrap">
+        <h1>475 مليون في المخزون… وإنذاران فقط</h1>
+        <span class="real" dir="ltr">How much capital is held in stock?</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>أحمد صالح · هندسة البيانات و<bdi>ETL</bdi></span>
+      <span class="ph-count">16 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">475.28 مليون قيمة مخزون بالتكلفة، و2 فقط عند أو تحت حد إعادة الطلب.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>قيمة المخزون بالتكلفة 475.28 مليون، على 30,343,296 وحدة و227 صنفًا.</p><p>صنفان فقط عند أو تحت حد إعادة الطلب. ده مش دليل أمان؛ ممكن يكون الحد نفسه مضبوطًا غلط.</p><p>الرقم الإجمالي مدخل لفحص صنف بصنف: ابدأ بالأعلى قيمة، راجع الجرد، ثم حد إعادة الطلب والتاريخ.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>475.28<bdi>M</bdi> ثم 2 من 227.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">475.28M</span><span class="l">قيمة بالتكلفة</span></div><div class="num"><span class="v long">30,343,296</span><span class="l">وحدة</span></div><div class="num"><span class="v">2 / 227</span><span class="l">عند حد الطلب</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>سارة تسأل السؤال المعاكس: إيه اللي الهامش الإجمالي بيخفيه؟</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">2 من 227 يعني المخزون آمن؟</p>
+        <p class="a">لا. الرقم يقول إن السياسة الحالية لا تنبّه إلا على صنفين؛ قد يكون الحد منخفضًا أو قديمًا. القرار يحتاج مراجعة الحدود ومعدل الصرف.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تقل «المخزون يكفي كذا شهر»؛ البيانات لا تعطي تغطية موثوقة لكل صنف.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">Stock Value · At/Below Reorder</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s15"><span>السابق</span><b>15 · تركّز الموردين</b></a><a class="next" data-nav href="#s17"><span>التالي</span><b>17 · الهامش المخفي</b></a></div>
+  </div>
+</section>
+
+<section id="s17" class="page slide-page who-sara" data-title="الشريحة 17 · 49.77%… وماذا تخفي" style="--who:var(--c-sara)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 17 · التقرير والإشارات</span><span class="ph-time">35 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">17</div>
+      <div class="ph-title-wrap">
+        <h1>49.77%… وماذا تخفي</h1>
+        <span class="real" dir="ltr">What does the overall margin conceal?</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>سارة مصطفى · التنقيب وجودة البيانات</span>
+      <span class="ph-count">17 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">هامش إجمالي 49.77%، لكن التجميع يخفي سطورًا خاسرة.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>ربح السطر المسجل 85.73 مليون على 172.26 مليون صافي الفوترة، يعني 49.77%.</p><p>الرقم الإجمالي لا يقول إن فيه سطورًا سالبة. الشريحة دي مدخل لسؤال: فين الخسارة؟</p><p>بعدها نعزل السطور السالبة ونرتب الأصناف.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>49.77% ثم 85.73 و172.26.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">49.77%</span><span class="l">هامش إجمالي</span></div><div class="num"><span class="v">85.73M</span><span class="l">ربح السطر</span></div><div class="num"><span class="v">172.26M</span><span class="l">صافي فوترة</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>سارة تفتح الخسارة نفسها وترتب الأصناف.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">49.77% كويس ولا وحش؟</p>
+        <p class="a">بدون مرجع خارجي مفيش حكم. الرقم يوصف المحفظة؛ القيمة الحقيقية في توزيع السطور الخاسرة وسببها.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تسميه صافي ربح؛ هو ربح السطر المسجل.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">README.md · CSV reconciliation</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s16"><span>السابق</span><b>16 · رأس المال في المخزون</b></a><a class="next" data-nav href="#s18"><span>التالي</span><b>18 · خسائر المقاسات</b></a></div>
+  </div>
+</section>
+
+<section id="s18" class="page slide-page who-sara" data-title="الشريحة 18 · أربعة مقاسات… و85.65% من الخسارة" style="--who:var(--c-sara)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 18 · التقرير والإشارات</span><span class="ph-time">55 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">18</div>
+      <div class="ph-title-wrap">
+        <h1>أربعة مقاسات… و85.65% من الخسارة</h1>
+        <span class="real" dir="ltr">Four mask sizes account for most line losses</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>سارة مصطفى · التنقيب وجودة البيانات</span>
+      <span class="ph-count">18 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">أربعة مقاسات من قناع واحد وراء 85.65% من إجمالي الخسارة على السطور السالبة.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>عندنا 4,626 سطر فاتورة خاسر على 18 صنفًا. رتبنا الخسارة الإجمالية من الأكبر.</p><p>أول ثلاثة مقاسات = 65.65%. إضافة المقاس <bdi>L</bdi> توصل 85.65%، أول مجموعة تعدي 80%.</p><p>الأربعة تمثل 274,500 من 320,493.55. المراجعة تبدأ بالتكلفة والسعر والخصم على هذه المقاسات.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>85.65% ثم 274,500 ثم شبكة التراكم.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">4,626</span><span class="l">سطرًا خاسرًا</span></div><div class="num"><span class="v">18</span><span class="l">صنفًا</span></div><div class="num"><span class="v">85.65%</span><span class="l">من الخسارة</span></div><div class="num"><span class="v">274,500</span><span class="l">من 320,493.55</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>ومن الخسارة إلى النقد: علا تسأل منين نبدأ التحصيل؟</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">دي خسائر محققة؟</p>
+        <p class="a">دي خسارة إجمالية على سطور ذات ربح سالب، محسوبة من فرق السعر والتكلفة. ليست بالضرورة نقدًا مفقودًا، لكنها تستدعي مراجعة تسعير.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تقل «الشركة خسرت 320 ألف»؛ ده إجمالي على سطور مختارة.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">Q1.csv · 06_loss_making_lines.csv</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s17"><span>السابق</span><b>17 · الهامش المخفي</b></a><a class="next" data-nav href="#s19"><span>التالي</span><b>19 · التحصيل</b></a></div>
+  </div>
+</section>
+
+<section id="s19" class="page slide-page who-ola" data-title="الشريحة 19 · 84 معاملة… و39 عميلًا" style="--who:var(--c-ola)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 19 · التقرير والإشارات</span><span class="ph-time">45 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">19</div>
+      <div class="ph-title-wrap">
+        <h1>84 معاملة… و39 عميلًا</h1>
+        <span class="real" dir="ltr">Where should collections begin?</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>د. علا عبدالقادر · تحليل الأعمال والتوثيق</span>
+      <span class="ph-count">19 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">84 معاملة برصيد غير صفري لـ39 عميلًا؛ والرصيد المفتوح تعريفه مختلف.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>دفتر العملاء فيه 97,147 معاملة. 84 فقط برصيد غير صفري، ولصالح 39 عميلًا.</p><p>لكن <bdi>Open Balance</bdi> مش مجموع الـ84؛ هو آخر معاملة ظاهرة لكل عميل، ومجموع الرصيد المتبقي عليها.</p><p>قبل استخدامه كميزانية، لازم مطابقة مالية. التحصيل يبدأ بالـ84 معاملة.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>84 ثم 39، ثم تعريف <bdi>Open Balance</bdi> في الفوتر.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">97,147</span><span class="l">معاملة</span></div><div class="num"><span class="v">84</span><span class="l">مفتوحة</span></div><div class="num"><span class="v">39</span><span class="l">عميلًا</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>وهنا نسأل: إيه اللي التسليم أثبته فعلًا؟ سامر.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">84 دي كل المديونية؟</p>
+        <p class="a">لا. دي معاملات برصيد غير صفري. الرصيد المفتوح ياخد آخر معاملة ظاهرة لكل عميل، ويحتاج مطابقة مع أعمار الديون.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تستخدم <bdi>Open Balance</bdi> كإجمالي ميزانية.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">Open Balance · Open Transactions</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s18"><span>السابق</span><b>18 · خسائر المقاسات</b></a><a class="next" data-nav href="#s20"><span>التالي</span><b>20 · دليل التسليم</b></a></div>
+  </div>
+</section>
+
+<section id="s20" class="page slide-page who-samir" data-title="الشريحة 20 · 213/213… و27/27… و342/342" style="--who:var(--c-samir)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 20 · الدليل والتسليم</span><span class="ph-time">65 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">20</div>
+      <div class="ph-title-wrap">
+        <h1>213/213… و27/27… و342/342</h1>
+        <span class="real" dir="ltr">What did the release checks establish?</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>سامر مجدي · <bdi>Power BI</bdi> و<bdi>DAX</bdi></span>
+      <span class="ph-count">20 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">تطابق رقمي كامل، مع اختبار نقر شامل لم يكتمل.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>بعد تحديث المستودع وإعادة فتح نسختي التسليم، قارنّا 71 مقياسًا في ثلاثة سياقات: الكل، <bdi>Mugs</bdi>، واتحاد 2015.</p><p>كل النتائج 213 من 213. عدّ الجداول 27 من 27، وتعريفات التقرير 342 من 342، منها 316 حاوية بصرية على 8 صفحات.</p><p>وفيه 7 مؤشرات اتطابقت مع حسابات <bdi>CSV</bdi> مستقلة. اللي لسه ناقص: اختبار تفاعلي شامل لكل عناصر التقرير.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>الأرقام الثلاثة ثم 316 على 8 صفحات.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">213/213</span><span class="l">نتيجة مقياس</span></div><div class="num"><span class="v">27/27</span><span class="l">جدولًا</span></div><div class="num"><span class="v">342/342</span><span class="l">تعريفًا</span></div><div class="num"><span class="v">316</span><span class="l">حاوية بصرية</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>عمر يوريك إزاي اللجنة تفتح كل ده بنفسها.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">إيه اللي لسه ناقص؟</p>
+        <p class="a">اختبار النقر الشامل على كل عناصر التقرير التفاعلية. التطابق الرقمي والتعريفات مكتمل، لكن كل نقرة لم تُغطَّ بعد.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تقل «التقرير متحقق 100%»؛ قل «التطابق الرقمي 100%، والتفاعل يحتاج فحصًا شاملًا».</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">FINAL_INTEGRATION.md · reopened-pbip-metadata.json</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s19"><span>السابق</span><b>19 · التحصيل</b></a><a class="next" data-nav href="#s21"><span>التالي</span><b>21 · أبواب التسليم</b></a></div>
+  </div>
+</section>
+
+<section id="s21" class="page slide-page who-omar" data-title="الشريحة 21 · ثلاثة أبواب… للتحقق بنفسك" style="--who:var(--c-omar)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 21 · الدليل والتسليم</span><span class="ph-time">40 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">21</div>
+      <div class="ph-title-wrap">
+        <h1>ثلاثة أبواب… للتحقق بنفسك</h1>
+        <span class="real" dir="ltr">Explore the project deliverables</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>عمر محمود · قائد الفريق والتكامل</span>
+      <span class="ph-count">21 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">ثلاثة أشكال للتسليم: <bdi>PBIX</bdi> للتشغيل، و<bdi>PBIP</bdi> لفحص الموديل والـ<bdi>DAX</bdi>، و<bdi>GitHub</bdi> للأدلة والتسليم.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>التسليم مش ملف عرض واحد. <bdi>PBIX</bdi> يفتح التقرير أوفلاين. <bdi>PBIP</bdi> يفتح التقرير والموديل لو عايزين تشوفوا العلاقات والـ<bdi>DAX.</bdi></p><p>مستودع <bdi>GitHub</bdi> فيه تسليم الفريق والأدلة، والـ<bdi>portfolio</bdi> يشرح دور عمر، و<bdi>Meridian</bdi> موقع حي للتجربة.</p><p>في العرض التقديمي، العناوين الفيروزية قابلة للفتح.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>البطاقتين ثم صف الروابط الثلاثة.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">PBIX</span><span class="l">تشغيل التقرير</span></div><div class="num"><span class="v">PBIP</span><span class="l">فحص الموديل</span></div><div class="num"><span class="v">3</span><span class="l">روابط تحقق</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>وقبل الختام: مين عمل إيه؟</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">إيه أسرع طريقة نشوف الشغل؟</p>
+        <p class="a">ملف <bdi>PBIX</bdi> للتقرير، و<bdi>PBIP</bdi> لو المطلوب فحص الـ<bdi>DAX</bdi> والعلاقات، و<bdi>GitHub</bdi> للأدلة والتسليم. لو فيه إنترنت، <bdi>Meridian</bdi> يوريك التوقع مباشرة.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تعد بفتح روابط خارجية في قاعة بدون إنترنت.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">Project deliverables</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s20"><span>السابق</span><b>20 · دليل التسليم</b></a><a class="next" data-nav href="#s22"><span>التالي</span><b>22 · الفريق</b></a></div>
+  </div>
+</section>
+
+<section id="s22" class="page slide-page who-omar" data-title="الشريحة 22 · كل دور… ومالكه" style="--who:var(--c-omar)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 22 · الدليل والتسليم</span><span class="ph-time">60 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">22</div>
+      <div class="ph-title-wrap">
+        <h1>كل دور… ومالكه</h1>
+        <span class="real" dir="ltr">Team responsibilities</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>عمر محمود · قائد الفريق والتكامل</span>
+      <span class="ph-count">22 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">القائد جمع الأجزاء، وكل تخصص له مالك واضح.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>أنا عمر، قائد الفريق والتكامل من البداية للنهاية: التخطيط، <bdi>SQL</bdi>، التنظيف، <bdi>Python</bdi>، <bdi>ETL</bdi>، المستودع، <bdi>Power BI</bdi>، التحقق، التوثيق، والنشر.</p><p>أحمد: هندسة البيانات و<bdi>ETL.</bdi> سارة: التنقيب وجودة البيانات. د. علا: تحليل الأعمال والتوثيق. عبدالرحمن: <bdi>SQL</bdi> وتصميم المستودع. سامر: <bdi>Power BI</bdi> و<bdi>DAX.</bdi></p><p>كل زميل يشرح مثالًا من شغله، مش عنوانًا.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>لوحة القائد ثم الأسماء الخمسة.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">6</span><span class="l">أدوار</span></div><div class="num"><span class="v">5</span><span class="l">متخصصين</span></div><div class="num"><span class="v">1</span><span class="l">تكامل</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>وعلا تقفل الجزء التحليلي بتجربة التوقع التاريخي.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">إيه اللي أنت عملته بنفسك؟</p>
+        <p class="a">قدت التخطيط والتكامل وأشتغلت على <bdi>SQL</bdi> والتنظيف و<bdi>Python</bdi> و<bdi>ETL</bdi> والمستودع و<bdi>Power BI</bdi> والتحقق والتوثيق والنشر. وكل زميل يملك مثالًا من تخصصه.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تقل «أنا عملت كل حاجة»؛ ده يهدم مصداقية الفريق.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">03_Team_Roles.docx</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s21"><span>السابق</span><b>21 · أبواب التسليم</b></a><a class="next" data-nav href="#s23"><span>التالي</span><b>23 · اختبار التوقع</b></a></div>
+  </div>
+</section>
+
+<section id="s23" class="page slide-page who-ola" data-title="الشريحة 23 · 6.1%… مقابل 9.0%" style="--who:var(--c-ola)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 23 · التوقع والقرار</span><span class="ph-time">60 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">23</div>
+      <div class="ph-title-wrap">
+        <h1>6.1%… مقابل 9.0%</h1>
+        <span class="real" dir="ltr">A moving average helped one month ahead</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>د. علا عبدالقادر · تحليل الأعمال والتوثيق</span>
+      <span class="ph-count">23 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">متوسط 3 أشهر أفضل من تكرار الشهر السابق في أفق شهر، ويخسر في أفق 3 أشهر.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>نموذج <bdi>Meridian</bdi> أعد تشغيل 41 شهرًا من إيراد الفواتير الفعلي، بعد 24 شهرًا تسخين، وكل توقع يستخدم معلومات متاحة وقتها فقط.</p><p>في أفق شهر: متوسط 3 أشهر يعطي 6.1% <bdi>MAPE</bdi>، مقابل 9.0% لتكرار الشهر السابق، على 17 شهر اختبار.</p><p>في أفق 3 أشهر: 15 شهرًا، وتكرار الشهر السابق الأفضل بـ6.3%. مفيش توقع بعد مايو 2016.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>6.1% و9.0% ثم 6.3%.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">41</span><span class="l">شهرًا</span></div><div class="num"><span class="v">17</span><span class="l">شهر اختبار</span></div><div class="num"><span class="v long">6.1% / 9.0%</span><span class="l">متوسط / تكرار</span></div><div class="num"><span class="v">6.3%</span><span class="l">أفق 3 أشهر</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>ومن التوقع إلى أربعة قرارات محددة: علا.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">التوقع ده للمخزون؟</p>
+        <p class="a">لا. ده إجمالي إيراد الفواتير الشهري. قرار الصنف يحتاج طلب ومخزون لذلك الصنف.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تعمم النموذج على مستوى الصنف.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">Meridian Analytics Lab · forecast-evidence.json</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s22"><span>السابق</span><b>22 · الفريق</b></a><a class="next" data-nav href="#s24"><span>التالي</span><b>24 · القرارات الأربعة</b></a></div>
+  </div>
+</section>
+
+<section id="s24" class="page slide-page who-ola" data-title="الشريحة 24 · أربعة قرارات… وأربعة مالكين" style="--who:var(--c-ola)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 24 · التوقع والقرار</span><span class="ph-time">65 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">24</div>
+      <div class="ph-title-wrap">
+        <h1>أربعة قرارات… وأربعة مالكين</h1>
+        <span class="real" dir="ltr">Four decisions for the next operating review</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>د. علا عبدالقادر · تحليل الأعمال والتوثيق</span>
+      <span class="ph-count">24 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">تشغيل، شراء، تسعير، تمويل — كل قرار بمؤشر متابعة.</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>القرار الأول للمخزن: راجع سطور الصنف 193، لأن 67,296 وحدة غير ملتقطة. المؤشر: الوحدات غير الملتقطة بالصنف.</p><p>الثاني للشراء: موردان يمثلان 99.98% من القيمة المتوقعة. افحص البدائل وزمن التوريد.</p><p>الثالث للتسعير: أربعة مقاسات = 85.65% من الخسارة. راجع التكلفة والسعر والخصم. الرابع للتمويل: جرّب متوسط 3 أشهر، وقيس الخطأ عند كل إغلاق.</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>الصفوف الأربعة من أعلى لأسفل.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">193</span><span class="l">الصنف 193</span></div><div class="num"><span class="v">99.98%</span><span class="l">موردان</span></div><div class="num"><span class="v">85.65%</span><span class="l">أربعة مقاسات</span></div><div class="num"><span class="v">6.1%</span><span class="l">توقع شهري</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>عمر يجمع الأربعة ويقفل.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">إيه أقرب قرار للتنفيذ؟</p>
+        <p class="a">فحص سطور 193، لأنه محدد وقابل للتحقق فورًا. التسعير يحتاج مراجعة تكلفة قبل أي تعديل.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تدّعي أن القرارات أثبتت أثرًا؛ دي فرضيات تشغيل بمؤشرات.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">Q1/Q3 · Meridian scoreboards</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s23"><span>السابق</span><b>23 · اختبار التوقع</b></a><a class="next" data-nav href="#s25"><span>التالي</span><b>25 · الإغلاق</b></a></div>
+  </div>
+</section>
+
+<section id="s25" class="page slide-page who-omar" data-title="الشريحة 25 · سؤال واحد… بدل شكر طويل" style="--who:var(--c-omar)">
+  <header class="page-head">
+    <div class="ph-top"><span class="ph-kicker">الشريحة 25 · التوقع والقرار</span><span class="ph-time">30 ثانية</span></div>
+    <div class="ph-main">
+      <div class="ph-no">25</div>
+      <div class="ph-title-wrap">
+        <h1>سؤال واحد… بدل شكر طويل</h1>
+        <span class="real" dir="ltr">Thank You / Questions &amp; Discussion</span>
+      </div>
+    </div>
+    <div class="ph-meta">
+      <span class="who"><i></i>عمر محمود · قائد الفريق والتكامل</span>
+      <span class="ph-count">25 / 25</span>
+    </div>
+  </header>
+  <div class="page-body">
+    <p class="lead">اختم بسؤال: أي قرار تحبوا نفتحه الأول؟</p>
+    <div class="grid-2">
+      <div class="card script">
+        <div class="card-k">ما تقوله</div>
+        <p>في 30 ثانية: وصلنا سطور الطلب بحركة المخزون والشراء والفوترة، في مستودع وموديل واحد، وكل رقم له طريق للمصدر.</p><p>التوقع التاريخي يضيف مرجعًا للمالية. القرارات الأربعة مقترحات، وأصحابها يتابعون المؤشرات.</p><p>ثم: شكرًا، وأي قرار أو دليل تحبوا نبدأ بيه؟</p>
+      </div>
+      <div class="side-stack">
+        <div class="card point">
+          <div class="card-k">أشر إلى</div>
+          <p>ملخص «ما سلّمناه» ثم سطر الأثر.</p>
+        </div>
+        <div class="card nums-card">
+          <div class="card-k">الأرقام التي تقولها</div>
+          <div class="nums"><div class="num"><span class="v">4</span><span class="l">قرارات</span></div><div class="num"><span class="v">25</span><span class="l">شريحة</span></div><div class="num"><span class="v">1</span><span class="l">مسار تتبع</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="handoff"><span class="tag">الانتقال</span><p>نفتح النقاش من القرار اللي تحبوا نبدأ بيه.</p></div>
+    <div class="grid-2 lower">
+      <div class="card qa">
+        <div class="card-k">سؤال متوقع</div>
+        <p class="q">ليه نثق في الشغل؟</p>
+        <p class="a">لأن كل رقم له مصدر، وكل ادعاء له حد. التطابق الرقمي 213/213، والتفاعل الكامل معلن كخطوة ناقصة.</p>
+      </div>
+      <div class="card trap">
+        <div class="card-k">احترس</div>
+        <p>لا تنهِ بـ«شكرًا» فقط؛ أنهِ بسؤال.</p>
+      </div>
+    </div>
+    <div class="ev"><span>الدليل عند السؤال</span> <code dir="ltr">Slides 4–24</code></div>
+    <div class="pager"><a class="prev" data-nav href="#s24"><span>السابق</span><b>24 · القرارات الأربعة</b></a><a class="next" data-nav href="#compress"><span>التالي</span><b>خطة الضغط</b></a></div>
+  </div>
+</section>
+
+<section id="compress" class="page" data-title="إذا قطعوا الوقت">
+  <div class="page-inner">
+    <div class="crumb"><a href="#s25" data-nav>الشريحة 25</a> / خطة الضغط</div>
+    <h1 class="page-title">إذا قطعوا الوقت</h1>
+    <p class="page-lead">مش كل شريحة لازم تتقال. الأولوية إن القصة والحد والدليل يوصلوا. دي خطة تدريب، مش وعد؛ عدّلها حسب اللجنة.</p>
+    <div class="cut-grid">
+      <div class="cut">
+        <h3><bdi>12 MIN</bdi></h3>
+        <p>اثبت على الافتتاح، الحجم، المستودع، التداخل، الدليل، والقرار. اربط التنظيف والتقرير بسطر واحد لكل واحد.</p>
+        <div class="chips"><b>01</b><b>02</b><b>04</b><b>05</b><b>08</b><b>10</b><b>12</b><b>14</b><b>18</b><b>20</b><b>23</b><b>24</b><b>25</b></div>
+      </div>
+      <div class="cut">
+        <h3><bdi>7 MIN</bdi></h3>
+        <p>سطر، حجم، تداخل، تأخر، خسارة، دليل، قرار، سؤال. اقطع التفاصيل لا الأدلة.</p>
+        <div class="chips"><b>01</b><b>02</b><b>10</b><b>14</b><b>18</b><b>20</b><b>24</b><b>25</b></div>
+      </div>
+    </div>
+    <div class="keep">
+      <div class="k">لا تُحذف مهما ضاق الوقت</div>
+      <p>01 · 02 · 20 · 24 · 25</p>
+      <small>السطر، الحجم، الدليل، القرار، والسؤال. لو اتشالت الأربعة دول، العرض يبقى شرائح بلا حكاية.</small>
+    </div>
+    <p class="note">وقبل أي نسخة مضغوطة: عرف مين بيتكلم بعدك. الانتقال المقطوع أفضل من متحدث بياخد وقت متحدث تاني.</p>
+    <div class="pager"><a class="prev" data-nav href="#s25"><span>السابق</span><b>25 · الإغلاق</b></a><a class="next" data-nav href="#cover"><span>العودة</span><b>الغلاف</b></a></div>
+  </div>
+</section>
+</main>
+</div>
+<script>
+(function(){
+  document.body.classList.add('js');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var pbar = document.getElementById('pbar');
+  var pnum = document.getElementById('pnum');
+  var total = pages.length;
+  function currentId(){ return location.hash ? location.hash.slice(1) : 'cover'; }
+  function show(id){
+    var page = document.getElementById(id);
+    if(!page || !page.classList.contains('page')) page = document.getElementById('cover');
+    pages.forEach(function(p){ p.classList.toggle('on', p === page); });
+    links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + page.id); });
+    var i = pages.indexOf(page);
+    if(pbar) pbar.style.width = (((i + 1) / total) * 100) + '%';
+    if(pnum) pnum.textContent = String(i + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+    document.title = (page.dataset.title ? page.dataset.title + ' — ' : '') + 'غرفة العمليات';
+    document.body.classList.remove('index-open');
+    window.scrollTo({top:0,left:0,behavior:"instant"});
+    requestAnimationFrame(function(){ window.scrollTo({top:0,left:0,behavior:"instant"}); });
+  }
+  function go(id){
+    if(currentId() === id){ show(id); }
+    else { history.pushState(null, '', '#' + id); show(id); }
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[data-nav]') : null;
+    if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.charAt(0) !== '#') return;
+    e.preventDefault();
+    go(href.slice(1));
+  });
+  window.addEventListener('popstate', function(){ show(currentId()); });
+  var toggle = document.querySelector('.index-toggle');
+  if(toggle) toggle.addEventListener('click', function(){ document.body.classList.toggle('index-open'); });
+  document.addEventListener('keydown', function(e){
+    if(e.target && e.target.closest && e.target.closest('input,textarea,select')) return;
+    if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    var i = pages.findIndex(function(p){ return p.classList.contains('on'); });
+    var ni = e.key === 'ArrowLeft' ? i + 1 : i - 1;
+    if(ni < 0 || ni >= pages.length) return;
+    go(pages[ni].id);
+  });
+  show(currentId());
+  setTimeout(function(){ window.scrollTo({top:0,left:0,behavior:"instant"}); }, 30);
+})();
+</script>
+</body>
+</html>

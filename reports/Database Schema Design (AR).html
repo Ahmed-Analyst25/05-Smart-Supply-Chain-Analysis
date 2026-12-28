@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تصميم قاعدة البيانات — من البرونز إلى الذهب</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+@page{size:A4;margin:12mm 11mm}
+:root{
+  --paper:#f6f4ee;--paper2:#fffdf8;--ink:#171a1f;--ink2:#3d4650;
+  --muted:#6d7680;--faint:#9aa1a8;--rule:#e3ded2;--rule2:#cec7b7;
+  --accent:#1f4e8c;--tint:#eef2f8;--green:#1f7a5a;--terracotta:#b4562f;
+  --olive:#5c6b33;--amber:#96690f;--red:#a8412f;--violet:#5b4a9e;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Tahoma,system-ui,sans-serif;
+  --mono:Consolas,"Courier New",monospace;
+}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:14.5px;line-height:1.95;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#fff}
+.ltr{direction:ltr;unicode-bidi:isolate}
+code{font-family:var(--mono);font-size:12.2px;direction:ltr;unicode-bidi:isolate;
+  color:var(--ink);background:#f4efe3;border:1px solid #e7e0d1;border-radius:4px;
+  padding:1px 5px;white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 44px 56px}
+.prog{position:fixed;top:0;inset-inline-start:0;height:2px;width:0;z-index:60;
+  background:var(--accent)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(246,244,238,.94);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.top-in{max-width:1120px;margin:0 auto;padding:10px 44px;display:flex;
+  align-items:center;gap:14px;flex-wrap:wrap}
+.top .mk{width:28px;height:28px;display:grid;place-items:center;
+  background:var(--ink);border-radius:3px;flex:0 0 auto}
+.top .mk svg{width:15px;height:15px;stroke:#f6f4ee;fill:none}
+.top b{font-size:12.5px;font-weight:600;line-height:1.4}
+.top small{display:block;font-size:10px;color:var(--muted)}
+.top nav{margin-inline-start:auto;display:flex;gap:14px;flex-wrap:wrap}
+.top nav a{font-size:11.5px;color:var(--ink2);text-decoration:none;
+  border-bottom:1px solid transparent;padding:2px 0}
+.top nav a:hover,.top nav a.active{color:var(--accent);border-color:var(--accent)}
+
+/* dark cover */
+.dcov{position:relative;max-width:1120px;margin:22px auto 0;border-radius:18px;
+  overflow:hidden;color:#e8f4f2;border:1px solid #1c2d38;
+  background:
+    radial-gradient(1200px 520px at 88% -10%,rgba(53,224,176,.16),transparent 62%),
+    radial-gradient(900px 420px at 0% 18%,rgba(90,120,255,.14),transparent 60%),
+    linear-gradient(160deg,#0a141d,#060a10 55%,#08131a)}
+.dcov::after{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.06);
+  border-radius:12px;pointer-events:none}
+.dcov-in{position:relative;padding:36px 40px 28px}
+.dcov-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.8fr);
+  gap:34px;align-items:start}
+.cv-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;
+  letter-spacing:.12em;color:#7ef0cf;border:1px solid rgba(53,224,176,.35);
+  background:rgba(53,224,176,.07);border-radius:999px;padding:5px 12px}
+.dcov h1{margin:16px 0 0;font-size:clamp(28px,3vw,38px);line-height:1.45;
+  font-weight:800;letter-spacing:-.6px;
+  background:linear-gradient(92deg,#ffffff 0%,#d9fff4 34%,#35e0b0 70%,#8fb0ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.cv-line{width:64px;height:3px;border-radius:2px;margin:16px 0 0;
+  background:linear-gradient(90deg,#35e0b0,#8fb0ff)}
+.dcov .cv-sub{margin-top:14px;font-size:14px;line-height:1.95;color:#b9cbd2;max-width:60ch}
+.rail{border:1px solid rgba(255,255,255,.09);border-radius:14px;overflow:hidden;
+  background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+.rail>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.rail>div:last-child{border-bottom:0}
+.rail .k{font-size:10px;color:#8ba0aa;letter-spacing:.05em}
+.rail .v{font-family:var(--mono);font-size:12px;color:#eaf6f4;direction:ltr;
+  unicode-bidi:isolate;white-space:nowrap}
+.dcov .cv-note{margin-top:22px;padding-top:14px;font-size:12px;line-height:1.9;
+  color:#9fb4bd;border-top:1px solid rgba(255,255,255,.08)}
+.qstrip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.09)}
+.qstrip>div{padding:4px 12px;border-inline-start:1px solid rgba(255,255,255,.07)}
+.qstrip>div:first-child{border-inline-start:0;padding-inline-start:0}
+.qstrip b{display:block;font-family:var(--serif);font-size:26px;line-height:1.2;
+  color:#7ef0cf;direction:ltr}
+.qstrip span{display:block;font-size:10.5px;color:#95aab4;margin-top:3px}
+
+/* toc */
+.toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 0}
+.toc a{display:flex;gap:10px;align-items:baseline;border:1px solid var(--rule);
+  background:var(--paper2);border-radius:9px;padding:11px 12px;text-decoration:none;
+  font-size:12.5px;color:var(--ink);line-height:1.6}
+.toc a:hover{border-color:var(--accent);color:var(--accent)}
+.toc b{font-family:var(--mono);font-size:9.5px;color:var(--accent);
+  border:1px solid rgba(31,78,140,.25);background:var(--tint);border-radius:4px;
+  padding:2px 5px;direction:ltr;flex:0 0 auto}
+
+/* sections */
+.sec{padding-top:42px;margin-top:26px;border-top:1px solid var(--rule)}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;
+  align-items:start;border-bottom:1px solid var(--rule2);padding-bottom:14px;
+  margin-bottom:18px}
+.sec-no{font-family:var(--mono);font-size:10px;color:var(--accent);direction:ltr;
+  border:1px solid rgba(31,78,140,.3);background:var(--tint);border-radius:5px;
+  padding:4px 7px;margin-top:8px;letter-spacing:.04em}
+.sec-head h2{font-size:clamp(21px,2.2vw,27px);line-height:1.5;letter-spacing:-.3px}
+.sec-kick{display:block;font-size:9.6px;letter-spacing:.14em;color:var(--muted);
+  font-weight:700;margin-bottom:4px}
+.sec-stat{text-align:center;border-inline-start:1px solid var(--rule);
+  padding:2px 0 2px 4px;min-width:84px}
+.sec-stat b{display:block;font-family:var(--serif);font-size:21px;color:var(--accent);
+  line-height:1.3;direction:ltr}
+.sec-stat span{display:block;font-size:9.6px;color:var(--muted)}
+.lead{font-size:14.5px;color:var(--ink2);line-height:2;max-width:92ch;margin:2px 0 8px}
+.sec h3{font-size:14px;color:var(--accent);margin:20px 0 6px}
+.sec p{margin:8px 0;color:var(--ink2)}
+.sec p b{color:var(--ink)}
+
+/* number strips */
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--rule2);
+  background:var(--paper2);border-radius:10px;margin:16px 0;overflow:hidden}
+.nums>div{padding:12px 8px;text-align:center;border-inline-start:1px solid var(--rule)}
+.nums>div:first-child{border-inline-start:0}
+.nums b{display:block;font-family:var(--serif);font-size:23px;color:var(--accent);
+  line-height:1.35;direction:ltr}
+.nums span{display:block;font-size:10.5px;color:var(--muted);line-height:1.5}
+
+/* cards and callouts */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{border:1px solid var(--rule);background:var(--paper2);border-radius:10px;
+  padding:14px 16px}
+.card h3{margin:0 0 6px;font-size:12.8px}
+.card p{font-size:12.4px;line-height:1.9;margin:0}
+.call{border:1px solid var(--rule);border-inline-start:3px solid var(--accent);
+  background:var(--paper2);padding:12px 16px;margin:12px 0;font-size:12.8px;
+  line-height:1.95;color:var(--ink2)}
+.call b{color:var(--ink)}
+.call.warn{border-inline-start-color:var(--amber);background:#fbf6ea}
+.call.ok{border-inline-start-color:var(--green);background:#f0f7f2}
+.call.violet{border-inline-start-color:var(--violet);background:#f4f1fb}
+
+/* delta */
+.delta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.dcard{border:1px solid var(--rule);background:var(--paper2);border-radius:10px;padding:14px 16px}
+.dcard .dtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.dcard b{font-family:var(--serif);font-size:26px;direction:ltr;line-height:1.2}
+.dcard .add b{color:var(--green)}
+.dcard .sub b{color:var(--terracotta)}
+.dcard span{font-size:11.5px;color:var(--muted)}
+.bar{height:8px;border-radius:4px;margin-top:10px;background:#ece7da;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px}
+.bar.add i{width:100%;background:linear-gradient(90deg,#1f7a5a,#49a583)}
+.bar.sub i{width:73%;background:linear-gradient(90deg,#b4562f,#cf7c55)}
+.dnet{grid-column:1/-1;font-size:12.3px;color:var(--ink2);line-height:1.9;
+  border-top:1px dashed var(--rule2);padding-top:10px}
+
+/* tables */
+.tblwrap{overflow:auto;border:1px solid var(--rule2);border-radius:10px;margin:14px 0;
+  background:var(--paper2)}
+table{width:100%;border-collapse:collapse;font-size:12.2px;line-height:1.7}
+thead th{background:#f1ede2;text-align:start;font-size:10.8px;padding:8px 10px;
+  border-bottom:1px solid var(--rule2);white-space:nowrap;color:var(--ink)}
+td{padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink2)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fbf8f0}
+td strong{color:var(--ink);font-weight:600}
+.num{font-family:var(--mono);font-size:11.4px;direction:ltr;unicode-bidi:isolate;
+  white-space:nowrap;color:var(--ink)}
+.tag{font-family:var(--mono);font-size:9.6px;letter-spacing:.03em;border:1px solid var(--rule2);
+  border-radius:4px;padding:1px 6px;color:var(--muted);background:#f7f3e9;direction:ltr;
+  unicode-bidi:isolate;white-space:nowrap}
+.tag.g{color:#1f6a4d;border-color:#bcd9cc;background:#eef7f1}
+.tag.s{color:#7a5320;border-color:#e2cfa8;background:#fbf3e2}
+
+/* dark diagram panels */
+.dgm{background:#071018;border:1px solid #1b2b36;border-radius:14px;margin:18px 0;
+  overflow:hidden}
+.dgm-h{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.08);color:#dcebf2}
+.dgm-h b{font-size:12px;font-weight:600}
+.dgm-h span{font-family:var(--mono);font-size:9.6px;color:#7ef0cf;direction:ltr}
+.dgm-b{padding:16px 18px 12px}
+.dgm-note{padding:10px 18px 14px;font-size:11.5px;color:#8fa5b1;line-height:1.9;
+  border-top:1px solid rgba(255,255,255,.06)}
+.flow{display:flex;align-items:stretch;gap:8px;justify-content:space-between}
+.fn{flex:1;min-width:0;border:1px solid rgba(255,255,255,.12);border-radius:10px;
+  padding:12px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+.fn b{display:block;font-family:var(--mono);font-size:11.6px;color:#9ef2d8;
+  direction:ltr;unicode-bidi:isolate;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fn span{display:block;font-size:10.6px;color:#a9bcc6;margin-top:3px;line-height:1.6}
+.fn small{display:block;font-family:var(--mono);font-size:9.6px;color:#7f93a0;
+  margin-top:7px;direction:ltr;unicode-bidi:isolate}
+.fn.hot{border-color:rgba(53,224,176,.35);
+  background:linear-gradient(160deg,rgba(53,224,176,.09),rgba(53,224,176,.02))}
+.fa{display:grid;place-items:center;font-size:18px;color:#6b8b9c;flex:0 0 26px}
+.dgm-cols{display:flex;justify-content:space-between;gap:12px;font-size:10.5px;
+  color:#8fa5b1;padding:0 6px;margin-bottom:6px}
+.dgm svg{display:block;width:100%;height:auto}
+.mob-hint{display:none;border:1px dashed var(--rule2);border-radius:8px;
+  padding:9px 12px;margin:12px 0 0;font-size:11.5px;color:var(--muted);
+  background:#fbf8f0;line-height:1.8}
+.n-fact rect{fill:#0d1c27;stroke:#26414f}
+.n-dim rect{fill:#0e1830;stroke:#314a78}
+.n-dim.sv rect{fill:#101a24;stroke:#5c5170}
+.t-name{fill:#eef8ff;font-family:var(--mono);font-size:12px;direction:ltr}
+.t-role{fill:#9db0bd;font-family:var(--sans);font-size:10.5px;direction:rtl}
+.t-val{fill:#7ef0cf;font-family:var(--serif);font-size:16px;direction:ltr}
+.t-key{fill:#7f9bd6;font-family:var(--mono);font-size:9.5px;direction:ltr}
+.lk{fill:none;stroke-width:1.8;opacity:.55}
+.lk-item{stroke:#35e0b0}
+.lk-cust{stroke:#7fa7ff}
+.lk-sup{stroke:#f0c060}
+
+/* qa + footer */
+.qa{border:1px solid var(--rule);background:var(--paper2);border-radius:10px;
+  margin:10px 0;padding:12px 16px}
+.qa b.q{display:block;color:var(--accent);font-size:12.8px;margin-bottom:4px}
+.qa p{font-size:12.6px;line-height:1.9;margin:0;color:var(--ink2)}
+.foot{margin-top:40px;border-top:1px solid var(--rule);padding-top:16px;
+  display:flex;justify-content:space-between;gap:12px;font-size:10.8px;
+  color:var(--muted);flex-wrap:wrap}
+.foot b{color:var(--ink2);font-weight:600}
+
+@media(max-width:980px){
+  .dcov{margin:14px 14px 0}
+  .wrap{padding:0 20px 44px}
+  .top-in{padding:10px 20px}
+  .dcov-in{padding:28px 22px 22px}
+  .dcov-grid{grid-template-columns:1fr;gap:18px}
+  .qstrip{grid-template-columns:repeat(3,1fr);row-gap:14px}
+  .qstrip>div:nth-child(4){border-inline-start:0;padding-inline-start:0}
+  .toc{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:1fr}
+  .nums{grid-template-columns:repeat(3,1fr);row-gap:10px}
+  .nums>div:nth-child(4){border-inline-start:0}
+  .flow{flex-wrap:wrap}
+  .fn{flex:1 1 38%}
+  .fa{display:none}
+}
+@media(max-width:620px){
+  .dcov-in{padding:24px 16px 18px}
+  .dgm-b{overflow-x:auto}
+  .dgm svg{min-width:720px}
+  .tblwrap table{min-width:620px}
+  .mob-hint{display:block}
+  .qstrip{grid-template-columns:1fr 1fr}
+  .qstrip>div{padding:6px 8px}
+  .qstrip>div:nth-child(odd){border-inline-start:0;padding-inline-start:0}
+  .nums{grid-template-columns:1fr 1fr}
+  .nums>div:nth-child(odd){border-inline-start:0}
+  .toc{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:auto minmax(0,1fr)}
+  .sec-stat{display:none}
+  .delta{grid-template-columns:1fr}
+  .dnet{grid-column:auto}
+  .top nav{width:100%;gap:10px}
+}
+
+@media print{
+  .top,.prog{display:none}
+  body{background:#fff;font-size:11.5px}
+  .wrap{padding:0;max-width:none}
+  .dcov{max-width:none;margin:0;border:0;border-radius:0;background:none;
+    color:var(--ink);page-break-after:always}
+  .dcov::after{display:none}
+  .dcov h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;
+    color:var(--ink);font-size:24pt}
+  .cv-kicker{color:#1f4e8c;border-color:#c6d3e4;background:#eef2f8}
+  .cv-line{background:#1f4e8c}
+  .dcov .cv-sub,.dcov .cv-note{color:var(--ink2)}
+  .rail{border-color:#e3ded2;background:none}
+  .rail>div{border-color:#e3ded2}
+  .rail .k{color:var(--muted)}
+  .rail .v{color:var(--ink)}
+  .qstrip{border-color:#e3ded2}
+  .qstrip>div{border-color:#e3ded2}
+  .qstrip b{color:#1f4e8c}
+  .qstrip span{color:var(--muted)}
+  .toc a{border-color:#e3ded2}
+  .qstrip{grid-template-columns:repeat(6,1fr)}
+  .nums{grid-template-columns:repeat(6,1fr)}
+  .toc{grid-template-columns:repeat(4,1fr)}
+  .flow{flex-wrap:nowrap}
+  .fn{flex:1 1 auto}
+  .fn b{white-space:normal;overflow:visible;text-overflow:clip;font-size:10px}
+  .fn small{font-size:9px}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .fa{display:grid;color:#9aa1a8}
+  .dgm{background:none;border-color:#e3ded2;break-inside:avoid}
+  .dgm-h{color:var(--ink);border-color:#e3ded2}
+  .dgm-h span{color:#1f4e8c}
+  .dgm-note{color:var(--muted);border-color:#e3ded2}
+  .dgm-cols{color:var(--muted)}
+  .fn{background:none;border-color:#d8d2c4}
+  .fn b{color:#1f4e8c}
+  .fn span,.fn small{color:var(--ink2)}
+  .fa{color:#9aa1a8}
+  .n-fact rect,.n-dim rect{fill:#fff;stroke:#cfc8b8}
+  .t-name{fill:#171a1f}
+  .t-role{fill:#6d7680}
+  .t-val{fill:#1f4e8c}
+  .t-key{fill:#5b4a9e}
+  .lk{stroke:#9aa1a8;opacity:.85}
+  .sec{border-color:#d8d2c4}
+  .tblwrap,.cards,.qa,.call,.delta{break-inside:avoid}
+  table{font-size:10px}
+  thead th{background:#eee9dd}
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-in">
+    <span class="mk" aria-hidden="true">
+      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="12" cy="6" rx="8" ry="3"></ellipse>
+        <path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"></path>
+        <path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path>
+      </svg>
+    </span>
+    <div>
+      <b>تصميم قاعدة البيانات</b>
+      <small>SupplyChainWarehouse · ثلاث طبقات</small>
+    </div>
+    <nav aria-label="أقسام التقرير">
+      <a href="#toc">المحتويات</a>
+      <a href="#s01">المعمارية</a>
+      <a href="#s02">البرونز</a>
+      <a href="#s03">الفضة</a>
+      <a href="#s04">الذهب</a>
+      <a href="#s05">المجرة</a>
+      <a href="#s06">الأدلة</a>
+      <a href="#s07">التشغيل</a>
+      <a href="#s08">الأسئلة</a>
+    </nav>
+  </div>
+</header>
+
+<header class="dcov" id="top">
+  <div class="dcov-in">
+    <div class="dcov-grid">
+      <div>
+        <span class="cv-kicker">تقرير تصميم · قاعدة البيانات</span>
+        <h1>ثلاث طبقات وقاعدة واحدة<br>من الخام إلى نموذج العرض</h1>
+        <div class="cv-line"></div>
+        <p class="cv-sub">البرونز يحفظ الأصل كما هو، والفضة تنضّفه وتضيف 131 عمودًا جديدًا، والذهب يعرض 18 كائنًا تقرأ منه التقارير. التقرير يوثّق كل جدول ومفتاح وحبيبة، والأدلة الرقمية التي تمنع تكرار الصفوف أو تضخّم الأرقام.</p>
+      </div>
+      <aside class="rail" aria-label="حقائق سريعة عن القاعدة">
+        <div><span class="k">الطبقات</span><span class="v">3</span></div>
+        <div><span class="k">جداول البرونز</span><span class="v">48 · 31 + 17</span></div>
+        <div><span class="k">جداول الفضة</span><span class="v">31</span></div>
+        <div><span class="k">عروض الذهب</span><span class="v">18</span></div>
+        <div><span class="k">صفوف الطبقتين</span><span class="v">1,057,452</span></div>
+        <div><span class="k">حجم القاعدة</span><span class="v">1,296 MB</span></div>
+      </aside>
+    </div>
+    <p class="cv-note">كل رقم في هذا التقرير مقروء من القاعدة نفسها بتاريخ 2026-11-28: أعداد الصفوف من عدّ مباشر، والأعمدة والمفاتيح من كتالوج النظام، وأعداد العروض من تنفيذها. لا رقم منقول من ذاكرة ولا تقدير.</p>
+    <div class="qstrip">
+      <div><b>48</b><span>جدول برونز</span></div>
+      <div><b>31</b><span>جدول فضة</span></div>
+      <div><b>18</b><span>عرض ذهب</span></div>
+      <div><b>404</b><span>عمود فضة</span></div>
+      <div><b>131</b><span>عمود مضاف</span></div>
+      <div><b>0</b><span>صف يتيم</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="toc" id="toc" aria-label="محتويات التقرير">
+    <a href="#s01"><b>01</b><span>المعمارية: ثلاث مسؤوليات</span></a>
+    <a href="#s02"><b>02</b><span>البرونز: مرآة المصدر وتاريخه</span></a>
+    <a href="#s03"><b>03</b><span>الفضة: الحساب مرة واحدة</span></a>
+    <a href="#s04"><b>04</b><span>الذهب: عقد القراءة</span></a>
+    <a href="#s05"><b>05</b><span>المجرة: الحقائق والأبعاد</span></a>
+    <a href="#s06"><b>06</b><span>الأدلة: فحوص مأخوذة من القاعدة</span></a>
+    <a href="#s07"><b>07</b><span>التشغيل وإعادة البناء</span></a>
+    <a href="#s08"><b>08</b><span>أسئلة المراجع</span></a>
+  </nav>
+
+  <p class="mob-hint">على شاشات الهاتف: الجداول العريضة تُسحب أفقيًا داخل إطارها، ومخطط المفاتيح يكبر بالسحب الأفقي أيضًا. كل بيانات التقرير نصية، فلا يحتاج أي جزء إلى إنترنت.</p>
+
+  <section class="sec" id="s01">
+    <div class="sec-head">
+      <div class="sec-no">01</div>
+      <div>
+        <span class="sec-kick">المعمارية</span>
+        <h2>ثلاث مسؤوليات، لا ثلاث نسخ</h2>
+      </div>
+      <div class="sec-stat"><b>3</b><span>schemas</span></div>
+    </div>
+    <p class="lead">الفصل بين الطبقات ليس ترتيبًا شكليًا: كل طبقة تجيب سؤالًا واحدًا. البرونز يجيب: هل احتفظنا بالأصل كاملًا؟ الفضة تجيب: هل البيانات مفهومة ومحسوبة مرة واحدة؟ الذهب يجيب: هل التقارير تقرأ من عقد ثابت لا يتغير مع كل سكربت؟</p>
+
+    <div class="dgm">
+      <div class="dgm-h"><b>مسار البيانات داخل القاعدة</b><span>source → bronze → silver → gold → bi</span></div>
+      <div class="dgm-b">
+        <div class="flow">
+          <div class="fn">
+            <b>WideWorldImporters</b>
+            <span>قاعدة المصدر</span>
+            <small>48 tables copied</small>
+          </div>
+          <div class="fa" aria-hidden="true">←</div>
+          <div class="fn">
+            <b>bronze</b>
+            <span>نسخة أمينة + توأم أرشيفي</span>
+            <small>1,057,452 + 1,645 rows</small>
+          </div>
+          <div class="fa" aria-hidden="true">←</div>
+          <div class="fn hot">
+            <b>silver</b>
+            <span>تنظيف واشتقاق وحبيبة ثابتة</span>
+            <small>31 tables · 404 columns</small>
+          </div>
+          <div class="fa" aria-hidden="true">←</div>
+          <div class="fn">
+            <b>gold</b>
+            <span>عروض قراءة فوق الفضة</span>
+            <small>18 views · 8 + 10</small>
+          </div>
+          <div class="fa" aria-hidden="true">←</div>
+          <div class="fn">
+            <b>Power BI</b>
+            <span>النموذج المجري والتقارير</span>
+            <small>import only</small>
+          </div>
+        </div>
+      </div>
+      <div class="dgm-note">اتجاه القراءة من اليمين إلى اليسار: المصدر يُنسخ مرة إلى البرونز، ثم تُبنى الفضة، ثم تُعرَّف عروض الذهب فوقها. لا شيء يعود من اليسار إلى اليمين؛ الطبقة الأعلى لا تكتب في الأدنى.</div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>الأصل يُحفظ ولا يُفسَّر</h3>
+        <p>البرونز يحتفظ بنفس أعمدة المصدر كما هي، بما فيها الأنواع الجغرافية، والمفاتيح الطبيعية. لا اشتقاق ولا تنظيف في هذه الطبقة.</p>
+      </div>
+      <div class="card">
+        <h3>التحويل مرة واحدة</h3>
+        <p>الفضة تخرج 95 عمودًا غير تحليلي وتضيف 131 عمودًا جديدًا. التعريف يُكتب مرة، فتقرأ كل التقارير الرقم نفسه.</p>
+      </div>
+      <div class="card">
+        <h3>عقد قراءة ثابت</h3>
+        <p>الذهب 18 عرضًا، كلها من الفضة، لا تضيف صفوفًا ولا تغيّر الحبيبة. الاستيراد لا يتأثر بتغيّر سكربتات التحويل.</p>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table>
+        <thead>
+          <tr><th>الطبقة</th><th>الكائنات</th><th>الصفوف</th><th>الأعمدة</th><th>المفاتيح</th><th>القارئ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>البرونز</strong> <code>bronze</code></td><td>48 جدولًا: 31 حيًّا و17 أرشيفًا</td><td class="num">1,057,452 + 1,645</td><td class="num">368 حيًّا</td><td><span class="num">31 PK</span> · <span class="num">0 FK</span></td><td>الأثر فقط</td></tr>
+          <tr><td><strong>الفضة</strong> <code>silver</code></td><td>31 جدولًا</td><td class="num">1,057,452</td><td class="num">404</td><td><span class="num">31 PK</span> · <span class="num">0 FK</span></td><td>التحليل والنموذج</td></tr>
+          <tr><td><strong>الذهب</strong> <code>gold</code></td><td>18 عرضًا: 8 مدموجة و10 عابرة</td><td>بحسب العرض</td><td>أعمدة الفضة</td><td>لا قيود على العروض</td><td><code>Power BI</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>مجموع صفوف الفضة يساوي مجموع صفوف البرونز الحيّة بالضبط: <span class="num">1,057,452</span> في الطبقتين. هذا التساوي ليس مصادفة؛ هو تعريف الحدّ بين الطبقتين.</p>
+  </section>
+
+  <section class="sec" id="s02">
+    <div class="sec-head">
+      <div class="sec-no">02</div>
+      <div>
+        <span class="sec-kick">الطبقة الأولى</span>
+        <h2>البرونز: مرآة المصدر وتاريخه</h2>
+      </div>
+      <div class="sec-stat"><b>48</b><span>جدولًا</span></div>
+    </div>
+    <p class="lead">البرونز هو اللقطة الوحيدة التي يمكن الرجوع إليها إذا شكّ أحد في رقم. يحمل الجداول الـ31 الحيّة كما هي، ويحمل بجانب كل جدول مرجعي توأمه الأرشيفي، فيبقى تاريخ تغيّر الأسماء والتصنيفات محفوظًا داخل القاعدة نفسها.</p>
+
+    <div class="nums">
+      <div><b>48</b><span>جدولًا إجمالًا</span></div>
+      <div><b>17</b><span>جدول أرشيف</span></div>
+      <div><b>368</b><span>عمودًا حيًّا</span></div>
+      <div><b>31</b><span>مفتاحًا أساسيًا</span></div>
+      <div><b>0</b><span>قيود FK</span></div>
+      <div><b>1,645</b><span>صفًا أرشيفيًا</span></div>
+    </div>
+
+    <h3>كيف تُملأ الطبقة</h3>
+    <p>كل عبارة تحميل نسخ مباشر <code>INSERT … SELECT</code> من جداول <code>WideWorldImporters.Application</code>، ومحمية بشرط <code>IF NOT EXISTS</code>. النتيجة لقطة ثابتة تُبنى مرة واحدة: إعادة تشغيل السكربت لا تكرر الصفوف، لكنها أيضًا لا تحدّثها. أي تحديث لاحق يحتاج قرارًا صريحًا بمسح الجدول أولًا.</p>
+
+    <div class="call">
+      <b>لماذا الأرشيف بلا مفتاح أساسي؟</b> الجدول الأساسي يحمل نسخة واحدة لكل كيان، فيصلح مفتاحه الطبيعي مفتاحًا أساسيًا. الأرشيف يحمل عدة نسخ زمنية للمفتاح نفسه؛ منحه مفتاحًا أساسيًا سيكسر التاريخ بدل أن يحفظه. لذلك أعمدة الأرشيف مطابقة للأصل، والفرق الوحيد هو غياب القيد.
+    </div>
+
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>جدول الأرشيف</th><th>الصفوف</th><th>ماذا يحفظ</th></tr></thead>
+        <tbody>
+          <tr><td><code>People_Archive</code></td><td class="num">961</td><td>النسخ السابقة من بيانات الأشخاص</td></tr>
+          <tr><td><code>StockItems_Archive</code></td><td class="num">444</td><td>النسخ السابقة من بيانات الأصناف</td></tr>
+          <tr><td><code>StateProvinces_Archive</code></td><td class="num">104</td><td>تغيّر المحافظات والأقاليم</td></tr>
+          <tr><td><code>Customers_Archive</code></td><td class="num">51</td><td>تغيّر بيانات العملاء</td></tr>
+          <tr><td><code>Countries_Archive</code></td><td class="num">37</td><td>تغيّر بيانات الدول</td></tr>
+          <tr><td><code>Cities_Archive</code></td><td class="num">28</td><td>تغيّر بيانات المدن</td></tr>
+          <tr><td>باقي الجداول (11 جدولًا)</td><td class="num">20</td><td>أرشيفات مرجعية صغيرة</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>الجداول الأكبر</h3>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>الجدول</th><th>الحبيبة</th><th>الصفوف</th></tr></thead>
+        <tbody>
+          <tr><td><code>StockItemTransactions</code></td><td>حركة صنف</td><td class="num">236,667</td></tr>
+          <tr><td><code>OrderLines</code></td><td>سطر طلب</td><td class="num">231,412</td></tr>
+          <tr><td><code>InvoiceLines</code></td><td>سطر فاتورة</td><td class="num">228,265</td></tr>
+          <tr><td><code>CustomerTransactions</code></td><td>حركة عميل</td><td class="num">97,147</td></tr>
+          <tr><td><code>Orders</code></td><td>طلب بيع</td><td class="num">73,595</td></tr>
+          <tr><td><code>Invoices</code></td><td>فاتورة</td><td class="num">70,510</td></tr>
+          <tr><td><code>VehicleTemperatures</code></td><td>قراءة حرارة</td><td class="num">65,998</td></tr>
+          <tr><td><code>SupplierTransactions</code></td><td>حركة مورّد</td><td class="num">2,438</td></tr>
+          <tr><td><code>People</code></td><td>شخص</td><td class="num">1,111</td></tr>
+          <tr><td><code>Customers</code></td><td>عميل</td><td class="num">663</td></tr>
+          <tr><td><code>StockItems</code></td><td>صنف</td><td class="num">227</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>كل أعمدة الجغرافيا في القاعدة موجودة هنا: <span class="num">11</span> عمودًا من نوع جغرافي، منها موقع المدينة وحدود الدولة. لا يوجد منها عمود واحد في الفضة؛ هذا قرار تخفيف مقصود، لأن التحليل يعمل بالمفاتيح والمدن لا بالخطوط على الخريطة.</p>
+    <p>المفاتيح في هذه الطبقة طبيعية بالكامل، مثل <code>OrderID</code> و<code>StockItemID</code>، ولا يوجد عمود <code>IDENTITY</code> واحد. الهدف ليس توليد معرّفات جديدة، بل الحفاظ على المعرّف الأصلي الذي تتكلم به كل الأنظمة.</p>
+  </section>
+
+  <section class="sec" id="s03">
+    <div class="sec-head">
+      <div class="sec-no">03</div>
+      <div>
+        <span class="sec-kick">الطبقة الثانية</span>
+        <h2>الفضة: مكان الحساب مرة واحدة</h2>
+      </div>
+      <div class="sec-stat"><b>31</b><span>جدولًا</span></div>
+    </div>
+    <p class="lead">الفضة ليست نسخة أخرى من البرونز. هي الطبقة التي تُفهم فيها البيانات: أعمدة غير تحليلية تخرج، وأعمدة محسوبة تدخل، والحبيبة لا تتغير. النتيجة 31 جدولًا يحمل كل واحد منها مفتاحه الأساسي وعدد صفوفه الأصلي بلا زيادة.</p>
+
+    <div class="nums">
+      <div><b>31</b><span>جدولًا</span></div>
+      <div><b>404</b><span>عمودًا</span></div>
+      <div><b>+131</b><span>عمودًا مضافًا</span></div>
+      <div><b>−95</b><span>عمودًا خارجًا</span></div>
+      <div><b>31/31</b><span>مفتاح أساسي</span></div>
+      <div><b>1,057,452</b><span>صفًا</span></div>
+    </div>
+
+    <div class="delta">
+      <div class="dcard add">
+        <div class="dtop"><b>+131</b><span>عمودًا أضافتهم الفضة</span></div>
+        <div class="bar add"><i></i></div>
+      </div>
+      <div class="dcard sub">
+        <div class="dtop"><b>−95</b><span>عمودًا خرجوا من الفضة</span></div>
+        <div class="bar sub"><i></i></div>
+      </div>
+      <div class="dnet">الحساب: <span class="num">368 + 131 − 95 = 404</span>. الأعمدة المضافة ليست كلها اشتقاقًا؛ جزء منها نسخ مقصود لمفاتيح وتواريخ داخل جداول السطور، حتى يقرأها النموذج دون رجوع إضافي.</div>
+    </div>
+
+    <h3>أين ذهبت الأعمدة الـ95؟</h3>
+    <p>معظمها بيانات تدقيق (<code>ValidFrom</code>، <code>ValidTo</code>، <code>LastEditedBy</code>)، وصور (<code>Photo</code>)، وأعمدة جغرافيا (<code>Location</code>، <code>Border</code>)، وبيانات بنكية وتسجيل دخول لا تدخل التحليل. أمثلة محسوبة من الفرق الفعلي: جدول <code>Customers</code> فقد 12 عمودًا، و<code>Suppliers</code> فقد 20، و<code>People</code> فقد 12. هذه المعلومات لم تختفِ من المشروع؛ ما زالت محفوظة في البرونز إذا احتاجها أحد.</p>
+
+    <h3>أكثر الجداول إضافةً</h3>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>الجدول</th><th>أعمدة مضافة</th><th>أعمدة خارجة</th><th>طبيعة الإضافة</th></tr></thead>
+        <tbody>
+          <tr><td><code>OrderLines</code></td><td class="num">+19</td><td class="num">−2</td><td>تعبئة، طلب غير ملبّى، قيمة وإيراد، اسم الصنف</td></tr>
+          <tr><td><code>PurchaseOrders</code></td><td class="num">+19</td><td class="num">−4</td><td>حالة الأمر، التأخير، تاريخ الوعد</td></tr>
+          <tr><td><code>StockItemHoldings</code></td><td class="num">+19</td><td class="num">−2</td><td>قيمة المخزون، الهامش، حدود إعادة الطلب</td></tr>
+          <tr><td><code>PurchaseOrderLines</code></td><td class="num">+15</td><td class="num">−3</td><td>مستلم وغير مستلم، قيمة، مدة توريد</td></tr>
+          <tr><td><code>Invoices</code></td><td class="num">+10</td><td class="num">−8</td><td>التزام التسليم والتأخير وأيام الطلب للفاتورة</td></tr>
+          <tr><td><code>StockItemTransactions</code></td><td class="num">+8</td><td class="num">0</td><td>اتجاه الحركة ومصدرها</td></tr>
+          <tr><td><code>Customers</code></td><td class="num">+7</td><td class="num">−12</td><td>عمر الحساب، عدد الفواتير، النشاط في النافذة</td></tr>
+          <tr><td><code>People</code></td><td class="num">+3</td><td class="num">−12</td><td>أعلام الدور الوظيفي</td></tr>
+          <tr><td><strong>الإجمالي</strong></td><td class="num">+131</td><td class="num">−95</td><td>عبر 31 جدولًا</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>عائلات الاشتقاق</h3>
+    <div class="cards">
+      <div class="card">
+        <h3>التعبئة والطلب غير الملبّى</h3>
+        <p><code>UnmetUnits</code> · <code>FillRate</code> · <code>IsFullPick</code> · <code>IsPartialPick</code> · <code>UnmetRevenueNet</code> · <code>UnmetMarginEstimate</code></p>
+      </div>
+      <div class="card">
+        <h3>الالتزام بالتسليم</h3>
+        <p><code>LateDays</code> · <code>IsOnTime</code> · <code>IsLate</code> · <code>DeliveryNotObservable</code> · <code>OrderToInvoiceDays</code></p>
+      </div>
+      <div class="card">
+        <h3>ضغط الأوامر</h3>
+        <p><code>IsOpenDemand</code> · <code>RaisedBackorder</code> · <code>PickerMissing</code> · <code>PromiseBeyondWindow</code> · <code>IsPartialMonth</code></p>
+      </div>
+      <div class="card">
+        <h3>المخزون والمشتريات</h3>
+        <p><code>StockValueAtCost</code> · <code>UnitMargin</code> · <code>AtOrBelowReorderLevel</code> · <code>ReceivedUnits</code> · <code>ActualLeadDays</code> · <code>IsOpenOrder</code></p>
+      </div>
+      <div class="card">
+        <h3>القيمة المالية</h3>
+        <p><code>LineValueNet</code> · <code>BilledNet</code> · <code>OutstandingBalance</code> · <code>LineProfit</code> · <code>IsLossLine</code></p>
+      </div>
+      <div class="card">
+        <h3>معرّفات عرض</h3>
+        <p><code>ItemName</code> · <code>CustomerID</code> داخل السطور · <code>OrderDate</code> · <code>StockGroupName</code> داخل الجسر</p>
+      </div>
+    </div>
+
+    <h3>الحبيبة كما هي</h3>
+    <p>الحبيبة هي معنى الصف الواحد. لا يُقبل في الفضة جدولان يفهمان الصف نفسه بشكلين، ولا يُقبل تغيير عدد الصفوف عند التنظيف. الجدول التالي هو إعلان الحبيبة لكل كائن صفّي:</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>الجدول</th><th>الحبيبة</th><th>المفتاح الأساسي</th><th>الصفوف</th></tr></thead>
+        <tbody>
+          <tr><td><code>Orders</code></td><td>طلب بيع واحد</td><td><code>OrderID</code></td><td class="num">73,595</td></tr>
+          <tr><td><code>OrderLines</code></td><td>سطر واحد داخل طلب</td><td><code>OrderLineID</code></td><td class="num">231,412</td></tr>
+          <tr><td><code>Invoices</code></td><td>فاتورة واحدة</td><td><code>InvoiceID</code></td><td class="num">70,510</td></tr>
+          <tr><td><code>InvoiceLines</code></td><td>سطر واحد داخل فاتورة</td><td><code>InvoiceLineID</code></td><td class="num">228,265</td></tr>
+          <tr><td><code>PurchaseOrders</code></td><td>أمر شراء واحد</td><td><code>PurchaseOrderID</code></td><td class="num">2,074</td></tr>
+          <tr><td><code>PurchaseOrderLines</code></td><td>سطر واحد داخل أمر شراء</td><td><code>PurchaseOrderLineID</code></td><td class="num">8,367</td></tr>
+          <tr><td><code>StockItemTransactions</code></td><td>حركة واحدة لصنف</td><td><code>StockItemTransactionID</code></td><td class="num">236,667</td></tr>
+          <tr><td><code>CustomerTransactions</code></td><td>حركة مالية لعميل</td><td><code>CustomerTransactionID</code></td><td class="num">97,147</td></tr>
+          <tr><td><code>SupplierTransactions</code></td><td>حركة مالية لمورّد</td><td><code>SupplierTransactionID</code></td><td class="num">2,438</td></tr>
+          <tr><td><code>VehicleTemperatures</code></td><td>قراءة حرارة واحدة</td><td><code>VehicleTemperatureID</code></td><td class="num">65,998</td></tr>
+          <tr><td><code>ColdRoomTemperatures</code></td><td>قراءة حرارة غرفة واحدة</td><td><code>ColdRoomTemperatureID</code></td><td class="num">4</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>صفر مفاتيح أجنبية: قرار لا سهو</h3>
+    <p>لا يحمل أي جدول في الفضة أو البرونز قيد <code>FOREIGN KEY</code>. السبب عملي: الطبقات تُبنى على مراحل، وترتيب التحميل يحكمه الـ ETL؛ وكانت القيود ستفرض ترتيبًا صارمًا وتُبطئ التحميل ثم تتعارض مع تحميل جداول الأبعاد لاحقًا. البديل ليس إهمالًا: خمسة فحوص تكامل صريحة على القاعدة نتيجتها <span class="num">0</span> صفًا يتيمًا (القسم 06).</p>
+
+    <div class="call violet">
+      <b>الجسر: <code>silver.StockItemStockGroups</code></b> — يحمل 442 صفًا لـ227 صنفًا، سبعة أعمدة، منها <code>GroupShare</code> و<code>IsMultiGroupItem</code> و<code>GroupsPerItem</code>. عدد الأصناف التي تنتمي لأكثر من مجموعة: <span class="num">133</span>. هذا الجسر هو الحل المقصود لعلاقة كثير لكثير؛ قراءته خامًا تُكرر الصنف، وقراءته عبر التجميع في <code>vw_ItemMaster</code> تحفظ له صفًا واحدًا.
+    </div>
+  </section>
+
+  <section class="sec" id="s04">
+    <div class="sec-head">
+      <div class="sec-no">04</div>
+      <div>
+        <span class="sec-kick">الطبقة الثالثة</span>
+        <h2>الذهب: عقد القراءة</h2>
+      </div>
+      <div class="sec-stat"><b>18</b><span>عرضًا</span></div>
+    </div>
+    <p class="lead">الذهب هو ما يراه المستهلك: 18 عرضًا كلها تقرأ من الفضة، ثمانية منها تدمج جداول لبناء حبيبة تحليلية، وعشرة تمرّر جداول مرجعية كما هي حتى تبقى كل قراءات النموذج من مخطط واحد اسمه <code>gold</code>.</p>
+
+    <div class="nums">
+      <div><b>18</b><span>عرضًا</span></div>
+      <div><b>8</b><span>مدموجة</span></div>
+      <div><b>10</b><span>عابرة</span></div>
+      <div><b>0</b><span>صفوف مضافة</span></div>
+      <div><b>0</b><span>صفوف مفقودة</span></div>
+      <div><b>18/18</b><span>من الفضة</span></div>
+    </div>
+    <p>فحص تعريفات العروض الثمانية عشر يُظهر أن كلها تقرأ من <code>silver</code> ولا تقرأ من <code>bronze</code> مباشرة. وفحص الأعداد يُظهر تطابق العروض المدموجة الثمانية مع مصادرها صفًا بصف: لا فلترة ولا <code>DISTINCT</code> ولا صفوف إضافية.</p>
+
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>العرض</th><th>النوع</th><th>الحبيبة</th><th>الصفوف</th></tr></thead>
+        <tbody>
+          <tr><td><code>vw_OrderLine</code></td><td><span class="tag g">مدموج</span></td><td>سطر طلب مع عميله وتاريخه</td><td class="num">231,412</td></tr>
+          <tr><td><code>vw_InvoiceLine</code></td><td><span class="tag g">مدموج</span></td><td>سطر فاتورة مع التزام التسليم</td><td class="num">228,265</td></tr>
+          <tr><td><code>vw_PurchaseLine</code></td><td><span class="tag g">مدموج</span></td><td>سطر شراء مع مورّده</td><td class="num">8,367</td></tr>
+          <tr><td><code>vw_ItemMaster</code></td><td><span class="tag g">مدموج</span></td><td>صنف واحد بكل مجموعاته</td><td class="num">227</td></tr>
+          <tr><td><code>vw_StockMovement</code></td><td><span class="tag g">مدموج</span></td><td>حركة صنف مع مصدرها</td><td class="num">236,667</td></tr>
+          <tr><td><code>vw_CustomerLedger</code></td><td><span class="tag g">مدموج</span></td><td>حركة عميل مع نوعها</td><td class="num">97,147</td></tr>
+          <tr><td><code>vw_SupplierLedger</code></td><td><span class="tag g">مدموج</span></td><td>حركة مورّد مع نوعها</td><td class="num">2,438</td></tr>
+          <tr><td><code>vw_Geography</code></td><td><span class="tag g">مدموج</span></td><td>مدينة واحدة بدولتها وإقليمها</td><td class="num">37,940</td></tr>
+          <tr><td><code>vw_People</code></td><td><span class="tag s">عابر</span></td><td>شخص واحد</td><td class="num">1,111</td></tr>
+          <tr><td><code>vw_CustomerCategories</code></td><td><span class="tag s">عابر</span></td><td>تصنيف عميل</td><td class="num">8</td></tr>
+          <tr><td><code>vw_BuyingGroups</code></td><td><span class="tag s">عابر</span></td><td>مجموعة شراء</td><td class="num">2</td></tr>
+          <tr><td><code>vw_SupplierCategories</code></td><td><span class="tag s">عابر</span></td><td>تصنيف مورّد</td><td class="num">9</td></tr>
+          <tr><td><code>vw_DeliveryMethods</code></td><td><span class="tag s">عابر</span></td><td>طريقة توصيل</td><td class="num">10</td></tr>
+          <tr><td><code>vw_StockGroups</code></td><td><span class="tag s">عابر</span></td><td>مجموعة أصناف</td><td class="num">10</td></tr>
+          <tr><td><code>vw_SpecialDeals</code></td><td><span class="tag s">عابر</span></td><td>عرض خاص واحد</td><td class="num">2</td></tr>
+          <tr><td><code>vw_SystemParameters</code></td><td><span class="tag s">عابر</span></td><td>صف إعدادات واحد</td><td class="num">1</td></tr>
+          <tr><td><code>vw_VehicleTemperatures</code></td><td><span class="tag s">عابر</span></td><td>قراءة حرارة مركبة</td><td class="num">65,998</td></tr>
+          <tr><td><code>vw_ColdRoomTemperatures</code></td><td><span class="tag s">عابر</span></td><td>قراءة حرارة غرفة</td><td class="num">4</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="call warn">
+      <b>لا تُجمع حبيبتان في سؤال واحد.</b> سطور الطلبات <span class="num">231,412</span> وسطور الفواتير <span class="num">228,265</span>، والفرق <span class="num">3,147</span> سطرًا هو الطلب الذي لم يُفوتر. دمج الجدولين يضاعف الصفوف ويحوّل الفرق إلى ربح وهمي؛ لذلك لا يوجد عرض يجمع الحبيبتين، وكل سؤال يختار واحدة.
+    </div>
+    <div class="call ok">
+      <b>الجسر لا يُقرأ خامًا.</b> 442 صفًا لـ227 صنفًا تعني أن قراءة الجسر مباشرة تُظهر الصنف أكثر من مرة. <code>vw_ItemMaster</code> يجمّع أسماء المجموعات في عمود واحد عبر <code>STRING_AGG</code>، فيبقى للصنف صف واحد مهما كان عدد مجموعاته.
+    </div>
+    <div class="call">
+      <b>الحرارة والمعروضات خارج حبيبة السطر.</b> قراءات الحرارة سلسلة زمنية مستقلة لكل مركبة أو غرفة، وربطها بسطور الطلبات يُفجّر عدد الصفوف بسبب اختلاف التوقيت. العروض الخاصة تحمل مفاتيح تواريخ تسبب التكرار نفسه، فبقيت خارج عروض السطور.
+    </div>
+  </section>
+
+  <section class="sec" id="s05">
+    <div class="sec-head">
+      <div class="sec-no">05</div>
+      <div>
+        <span class="sec-kick">نموذج العرض</span>
+        <h2>مجرة لا نجمة: الحقائق من الذهب والأبعاد المشتركة من الفضة</h2>
+      </div>
+      <div class="sec-stat"><b>4</b><span>مفاتيح مشتركة</span></div>
+    </div>
+    <p class="lead">الذهب وحده ليس نموذجًا نجميًا مكتملًا. فيه 18 عرضًا، لكنه لا يحمل عرضًا للعميل ولا للمورّد؛ الأسماء داخل الحقائق نسخ للعرض فقط. المفاتيح المشتركة الحقيقية أربعة، وثلاثة جداول من الفضة تكمل النموذج، ولذلك يُسمّى مجرة لا نجمة واحدة.</p>
+
+    <div class="dgm">
+      <div class="dgm-h"><b>خريطة المفاتيح المشتركة</b><span>stockitemid · customerid · supplierid</span></div>
+      <div class="dgm-b">
+        <div class="dgm-cols"><span>أبعاد من الذهب والفضة</span><span>حقائق من الذهب</span></div>
+        <svg viewBox="0 0 1080 520" role="img" aria-label="خطوط المفاتيح المشتركة بين حقائق الذهب وأبعاد الذهب والفضة">
+          <g class="lk lk-item">
+            <path d="M760 112 C560 112 540 63 340 63"></path>
+            <path d="M760 112 C560 112 540 145 340 145"></path>
+            <path d="M760 112 C560 112 540 227 340 227"></path>
+            <path d="M760 112 C560 112 540 309 340 309"></path>
+          </g>
+          <g class="lk lk-cust">
+            <path d="M760 252 C560 252 540 63 340 63"></path>
+            <path d="M760 252 C560 252 540 145 340 145"></path>
+            <path d="M760 252 C560 252 540 391 340 391"></path>
+          </g>
+          <g class="lk lk-sup">
+            <path d="M760 392 C560 392 540 227 340 227"></path>
+            <path d="M760 392 C560 392 540 309 340 309"></path>
+            <path d="M760 392 C560 392 540 473 340 473"></path>
+          </g>
+
+          <g class="n-fact">
+            <rect x="20" y="30" width="320" height="66" rx="10"></rect>
+            <text class="t-name" x="34" y="54">vw_OrderLine</text>
+            <text class="t-val" x="326" y="54" text-anchor="end">231,412</text>
+            <text class="t-role" x="326" y="79" text-anchor="start">سطر طلب</text>
+          </g>
+          <g class="n-fact">
+            <rect x="20" y="112" width="320" height="66" rx="10"></rect>
+            <text class="t-name" x="34" y="136">vw_InvoiceLine</text>
+            <text class="t-val" x="326" y="136" text-anchor="end">228,265</text>
+            <text class="t-role" x="326" y="161" text-anchor="start">سطر فاتورة</text>
+          </g>
+          <g class="n-fact">
+            <rect x="20" y="194" width="320" height="66" rx="10"></rect>
+            <text class="t-name" x="34" y="218">vw_PurchaseLine</text>
+            <text class="t-val" x="326" y="218" text-anchor="end">8,367</text>
+            <text class="t-role" x="326" y="243" text-anchor="start">سطر شراء</text>
+          </g>
+          <g class="n-fact">
+            <rect x="20" y="276" width="320" height="66" rx="10"></rect>
+            <text class="t-name" x="34" y="300">vw_StockMovement</text>
+            <text class="t-val" x="326" y="300" text-anchor="end">236,667</text>
+            <text class="t-role" x="326" y="325" text-anchor="start">حركة صنف</text>
+          </g>
+          <g class="n-fact">
+            <rect x="20" y="358" width="320" height="66" rx="10"></rect>
+            <text class="t-name" x="34" y="382">vw_CustomerLedger</text>
+            <text class="t-val" x="326" y="382" text-anchor="end">97,147</text>
+            <text class="t-role" x="326" y="407" text-anchor="start">حركة عميل</text>
+          </g>
+          <g class="n-fact">
+            <rect x="20" y="440" width="320" height="66" rx="10"></rect>
+            <text class="t-name" x="34" y="464">vw_SupplierLedger</text>
+            <text class="t-val" x="326" y="464" text-anchor="end">2,438</text>
+            <text class="t-role" x="326" y="489" text-anchor="start">حركة مورّد</text>
+          </g>
+
+          <g class="n-dim">
+            <rect x="760" y="70" width="320" height="84" rx="10"></rect>
+            <text class="t-name" x="774" y="94">gold.vw_ItemMaster</text>
+            <text class="t-val" x="1066" y="94" text-anchor="end">227</text>
+            <text class="t-role" x="1066" y="118" text-anchor="start">بُعد صنف من الذهب</text>
+            <text class="t-key" x="1066" y="140" text-anchor="end">StockItemID</text>
+          </g>
+          <g class="n-dim sv">
+            <rect x="760" y="210" width="320" height="84" rx="10"></rect>
+            <text class="t-name" x="774" y="234">silver.Customers</text>
+            <text class="t-val" x="1066" y="234" text-anchor="end">663</text>
+            <text class="t-role" x="1066" y="258" text-anchor="start">بُعد عميل من الفضة</text>
+            <text class="t-key" x="1066" y="280" text-anchor="end">CustomerID</text>
+          </g>
+          <g class="n-dim sv">
+            <rect x="760" y="350" width="320" height="84" rx="10"></rect>
+            <text class="t-name" x="774" y="374">silver.Suppliers</text>
+            <text class="t-val" x="1066" y="374" text-anchor="end">13</text>
+            <text class="t-role" x="1066" y="398" text-anchor="start">بُعد مورّد من الفضة</text>
+            <text class="t-key" x="1066" y="420" text-anchor="end">SupplierID</text>
+          </g>
+        </svg>
+      </div>
+      <div class="dgm-note">الخطوط هنا مفاتيح مشتركة مثبتة في تعريفات العروض والجداول، وليست رسمًا لعلاقات باور بي آي النشطة. بُعد التاريخ (<span class="ltr">1,267</span> يومًا، من 2013-01-01 إلى 2016-06-20) يُبنى داخل باور بي آي ولم يُضف كعرض في القاعدة. ولا يوجد مسار مورّد عبر الصنف، لأن ذلك يخلق مسارين للمورّد الواحد ويلتبس في النموذج.</div>
+    </div>
+
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>الكائن</th><th>الطبقة</th><th>الدور</th><th>الصفوف</th></tr></thead>
+        <tbody>
+          <tr><td><code>vw_ItemMaster</code></td><td>الذهب</td><td>بُعد صنف</td><td class="num">227</td></tr>
+          <tr><td><code>vw_Geography</code></td><td>الذهب</td><td>بُعد مدينة مسطّح</td><td class="num">37,940</td></tr>
+          <tr><td><code>Customers</code></td><td>الفضة</td><td>بُعد عميل مشترك</td><td class="num">663</td></tr>
+          <tr><td><code>Suppliers</code></td><td>الفضة</td><td>بُعد مورّد مشترك</td><td class="num">13</td></tr>
+          <tr><td><code>StockItemStockGroups</code></td><td>الفضة</td><td>جسر كثير لكثير</td><td class="num">442</td></tr>
+          <tr><td><code>DimDate</code></td><td>باور بي آي</td><td>بُعد تاريخ محسوب</td><td class="num">1,267</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>السبب في بقاء الجداول الثلاثة في الفضة بسيط: <code>Customers</code> يحمل التصنيف والائتمان وعمر الحساب، و<code>Suppliers</code> يحمل شروط السداد وحصة التوريد، والجسر يحمل <code>GroupShare</code>. هذه صفات بُعد لا توجد في عروض الحقائق، ووجود الاسم داخل الحقيقة لا يكفي لبناء بُعد: صف الحقيقة يتكرر، وصف البُعد يجب أن يظهر مرة واحدة. الحقائق من الذهب، والأبعاد المشتركة من الفضة، وهذا هو معنى المجرة.</p>
+    <p>النموذج المبني على هذا التقسيم يوثّق 29 علاقة (25 نشطة و4 معطلة) في تقرير النموذج المجري؛ أما هنا فنكتفي بالمفاتيح التي تثبتها القاعدة نفسها: <code>StockItemID</code> و<code>CustomerID</code> و<code>SupplierID</code> و<code>StockGroupID</code>.</p>
+  </section>
+
+  <section class="sec" id="s06">
+    <div class="sec-head">
+      <div class="sec-no">06</div>
+      <div>
+        <span class="sec-kick">الأدلة</span>
+        <h2>فحوص مأخوذة من القاعدة لا من التصور</h2>
+      </div>
+      <div class="sec-stat"><b>10</b><span>فحوص</span></div>
+    </div>
+    <p class="lead">كل سطر في الجدول التالي نُفّذ على <code>SupplyChainWarehouse</code> بتاريخ 2026-11-28. هذه ليست شهادات نيّة؛ هي نتائج قراءة فعلية، ويمكن إعادة تشغيلها في أي وقت.</p>
+
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>الفحص</th><th>النتيجة</th><th>ماذا تعني</th></tr></thead>
+        <tbody>
+          <tr><td>مفاتيح الفضة الأساسية</td><td><span class="num">31/31</span></td><td>كل جدول له مفتاح؛ لا صف مكرر بالتعريف.</td></tr>
+          <tr><td>مفاتيح البرونز الحيّة</td><td><span class="num">31/31</span></td><td>المعرّف الطبيعي محفوظ في كل جدول حي.</td></tr>
+          <tr><td>قيود المفاتيح الأجنبية</td><td><span class="num">0</span></td><td>التكامل مفحوص صراحة، لا مفروضًا بقيود.</td></tr>
+          <tr><td>تطابق صفوف البرونز والفضة</td><td><span class="num">1,057,452 = 1,057,452</span></td><td>لا حذف ولا تكرار عند التنظيف؛ 31 جدولًا متطابقًا.</td></tr>
+          <tr><td>صفوف يتيمة في خمس علاقات</td><td><span class="num">0</span></td><td>كل سطر يجد طلبه وفاتورته وصنفه ومورّده.</td></tr>
+          <tr><td>أعداد العروض المدموجة مقابل مصادرها</td><td><span class="num">8/8</span></td><td>العروض لا تضيف صفًا ولا تفقد صفًا.</td></tr>
+          <tr><td>صفوف الأرشيف</td><td><span class="num">1,645</span></td><td>التاريخ محفوظ ولم يُرمَ مع التنظيف.</td></tr>
+          <tr><td>أعمدة الجغرافيا</td><td><span class="num">11 / 0</span></td><td>11 في البرونز وصفر في الفضة: حجم محسوب.</td></tr>
+          <tr><td>الجسر</td><td><span class="num">442 · 227 · 133</span></td><td>442 صفًا، 227 صنفًا، و133 صنفًا في أكثر من مجموعة.</td></tr>
+          <tr><td>المدى الزمني</td><td><span class="num">2013-01-01 → 2016-05-31</span></td><td>الطلبات والفواتير والحركات في المدى نفسه.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="call ok">
+      <b>لماذا هذه الفحوص أهم من عدد الجداول؟</b> جدول إضافي لا يضر، أما صف مضاعف فيُضاعف كل مبيعات المشروع. التطابق الصفّي وأعداد العروض المتساوية هما الدليلان اللذان يمنعان هذا الخطر قبل أن يصل إلى باور بي آي.
+    </div>
+  </section>
+
+  <section class="sec" id="s07">
+    <div class="sec-head">
+      <div class="sec-no">07</div>
+      <div>
+        <span class="sec-kick">التشغيل</span>
+        <h2>إعادة البناء: الترتيب وما هو آمن</h2>
+      </div>
+      <div class="sec-stat"><b>6</b><span>خطوات</span></div>
+    </div>
+    <p class="lead">البناء له ترتيب واحد فقط، وأي إعادة تشغيل خارج هذا الترتيب قد تنتج قاعدة نصف مبنية. الجدول يفصل بين ما يمكن تشغيله بأمان وما يحتاج قرارًا صريحًا.</p>
+
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>الخطوة والسكربت</th><th>آمن لإعادة التشغيل؟</th><th>الأثر</th></tr></thead>
+        <tbody>
+          <tr><td><span class="num">1</span> <code>create_schemas_and_database.sql</code></td><td>لا</td><td>يحذف القاعدة كاملة إن وُجدت (<code>SINGLE_USER</code> مع <code>ROLLBACK IMMEDIATE</code>) ثم ينشئها.</td></tr>
+          <tr><td><span class="num">2</span> <code>ddl_bronze_layer.sql</code></td><td>نعم</td><td>ينشئ الجداول الناقصة فقط بشرط <code>IF NOT EXISTS</code>.</td></tr>
+          <tr><td><span class="num">3</span> <code>loading_data_to_bronze.sql</code></td><td>نعم، لكنه لا يحدّث</td><td>ينسخ فقط إذا كان الجدول فارغًا؛ إعادة التشغيل لا تكرر ولا تحدّث الصفوف.</td></tr>
+          <tr><td><span class="num">4</span> <code>ddl_silver_layer.sql</code></td><td>نعم</td><td>ينشئ جداول الفضة الناقصة فقط.</td></tr>
+          <tr><td><span class="num">5</span> تعبئة الفضة وقواعد الاشتقاق</td><td>حسب السكربت</td><td>تملأ الفضة من البرونز وتنفّذ قواعد الحساب المشتقة.</td></tr>
+          <tr><td><span class="num">6</span> <code>gold_layer.sql</code></td><td>نعم</td><td>يعيد بناء كل عرض: <code>DROP</code> ثم <code>CREATE</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="call warn">
+      <b>السكربت الأول هو الوحيد الخطير.</b> إعادة تشغيله تمسح القاعدة بكل طبقاتها قبل أن يعيد إنشاء الهياكل الفارغة. السكربتات من الثاني إلى السادس لا تمسح بيانات موجودة؛ لذلك أي إصلاح جزئي يبدأ منها لا من الأول.
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>خصائص القاعدة</h3>
+        <p>إصدار التوافق <span class="num">160</span>، ونظام الفرز <code>SQL_Latin1_General_CP1_CI_AS</code>، ونموذج الاستعادة <code>SIMPLE</code>، وحجم الملفات <span class="num">1,296 MB</span>.</p>
+      </div>
+      <div class="card">
+        <h3>ماذا لا يفعله التصميم</h3>
+        <p>لا يوجد تحديث تلقائي للبرونز، ولا قيود FK، ولا تاريخ SCD كامل للفواتير. هذه مقايضات معلنة، وكل واحدة لها بديل فحص في القسم 06.</p>
+      </div>
+      <div class="card">
+        <h3>قاعدة التعديل</h3>
+        <p>أي تغيير في التعريف يبدأ من سكربت الفضة ثم يعاد بناء الذهب. لا تُعدَّل view يدويًا في القاعدة، لأن إعادة تشغيل السكربت ستمسح التعديل.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s08">
+    <div class="sec-head">
+      <div class="sec-no">08</div>
+      <div>
+        <span class="sec-kick">الدفاع</span>
+        <h2>أسئلة يطرحها المراجع</h2>
+      </div>
+      <div class="sec-stat"><b>4</b><span>أسئلة</span></div>
+    </div>
+
+    <div class="qa">
+      <b class="q">ليه ثلاث schemas مش واحدة؟</b>
+      <p>لأن لكل طبقة جمهورًا ومسؤولية. لو قرأ تقرير من جدول نصف محسوب في البرونز، سيختلف رقمه عن تقرير آخر يقرأ من الفضة. الفصل يمنع هذا الخلط، ويسمح بمسح الفضة وإعادة بنائها دون مساس بالأصل.</p>
+    </div>
+    <div class="qa">
+      <b class="q">ليه مفيش مفاتيح أجنبية؟</b>
+      <p>التحميل يتم على مراحل، وبعض الأبعاد تُحمّل بعد الحقائق. القيود كانت ستفرض ترتيبًا صارمًا وتُبطئ التحميل. البديل فحوص تكامل صريحة على القاعدة نتيجتها صفر صف يتيم، و31 مفتاحًا أساسيًا يمنع تكرار الصفوف من أصله.</p>
+    </div>
+    <div class="qa">
+      <b class="q">ليه الفضة مش نسخة مطابقة من البرونز؟</b>
+      <p>لأن النسخة المطابقة تترك كل تقرير يحسب بنفسه: نسبة تعبئة هنا، وتأخير هناك. الفضة تخرج 95 عمودًا غير تحليلي وتضيف 131 عمودًا محسوبًا مرة واحدة، فيقرأ الجميع التعريف نفسه. والدليل أن عدد الصفوف لم يتغير: 1,057,452 في الطبقتين.</p>
+    </div>
+    <div class="qa">
+      <b class="q">ليه الذهب عروض مش جداول؟</b>
+      <p>لأن العروض لا تخزّن 1.06 مليون صف مرة ثانية، وتقرأ أحدث نسخة من الفضة مباشرة، وتتغير من مكان واحد. الأعداد تثبت أن العرض لا يضيف صفًا: العروض المدموجة الثمانية تطابق مصادرها 8/8. والجداول العشرة العابرة موجودة فقط لتوحيد المخطط تحت اسم <code>gold</code>.</p>
+    </div>
+    <div class="qa">
+      <b class="q">إزاي بتضمن إن الأرقام مش هتتضاعف؟</b>
+      <p>بثلاث قواعد: لكل جدول حبيبة معلنة ومفتاح أساسي، ولا يوجد عرض يجمع حبيبتين (الفرق بين سطور الطلبات والفواتير 3,147 سطرًا محفوظ كما هو)، والجسر لا يُقرأ خامًا بل عبر تجميع يحفظ للصنف صفًا واحدًا. وأي كسر في هذه القواعد يظهر فورًا كفرق في الأعداد المذكورة بالقسم 06.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span><b>تصميم قاعدة البيانات</b> · SupplyChainWarehouse · نسخة 2026-11-28</span>
+    <span>كل الأرقام من القاعدة مباشرة · الملف يعمل دون إنترنت</span>
+  </footer>
+</main>
+
+<script>
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+const links=[...document.querySelectorAll('.top nav a[href^="#s"]')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+    }
+  });
+},{rootMargin:'-35% 0px -55% 0px'});
+secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

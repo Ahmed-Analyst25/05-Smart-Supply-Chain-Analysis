@@ -1,0 +1,90 @@
+98
+
+(1 rows affected)
+OrderLines -> Orders|231412|0
+Invoices -> Orders|70510|0
+InvoiceLines -> Invoices|228265|0
+OrderLines -> StockItems|231412|0
+Orders -> Customers|73595|0
+
+(5 rows affected)
+PurchaseOrderLines -> PurchaseOrders|8367|0
+PurchaseOrders -> Suppliers|2074|0
+PurchaseOrderLines -> StockItems|8367|0
+StockItems -> Suppliers|227|0
+
+(4 rows affected)
+StockItemTransactions -> StockItems|236667|0
+StockItems -> StockItemHoldings|227|0
+StockItems -> StockItemStockGroups|442|0
+StockItemTransactions -> TransactionTypes|236667|0
+
+(4 rows affected)
+73595|3085|4.190000000000
+
+(1 rows affected)
+8367|9|9|9
+
+(1 rows affected)
+8367|9
+
+(1 rows affected)
+228265|0
+
+(1 rows affected)
+Application|Cities|CityID
+Application|Countries|CountryID
+Application|Countries|IsoAlpha3Code
+Application|Countries|IsoNumericCode
+Application|DeliveryMethods|DeliveryMethodID
+Application|PaymentMethods|PaymentMethodID
+Application|People|FaxNumber
+Application|People|PersonID
+Application|People|PhoneNumber
+Application|StateProvinces|StateProvinceCode
+Application|StateProvinces|StateProvinceID
+Application|SystemParameters|DeliveryPostalCode
+Application|SystemParameters|PostalPostalCode
+Application|SystemParameters|SystemParameterID
+Application|TransactionTypes|TransactionTypeID
+Purchasing|PurchaseOrderLines|PurchaseOrderLineID
+Purchasing|PurchaseOrders|PurchaseOrderID
+Purchasing|SupplierCategories|SupplierCategoryID
+Purchasing|Suppliers|BankAccountCode
+Purchasing|Suppliers|BankAccountNumber
+Purchasing|Suppliers|BankInternationalCode
+Purchasing|Suppliers|DeliveryPostalCode
+Purchasing|Suppliers|FaxNumber
+Purchasing|Suppliers|PhoneNumber
+Purchasing|Suppliers|PostalPostalCode
+Purchasing|Suppliers|SupplierID
+Purchasing|SupplierTransactions|SupplierInvoiceNumber
+Purchasing|SupplierTransactions|SupplierTransactionID
+Sales|BuyingGroups|BuyingGroupID
+Sales|CustomerCategories|CustomerCategoryID
+Sales|Customers|CustomerID
+Sales|Customers|DeliveryPostalCode
+Sales|Customers|FaxNumber
+Sales|Customers|PhoneNumber
+Sales|Customers|PostalPostalCode
+Sales|CustomerTransactions|CustomerTransactionID
+Sales|InvoiceLines|InvoiceLineID
+Sales|Invoices|CustomerPurchaseOrderNumber
+Sales|Invoices|InvoiceID
+Sales|OrderLines|OrderLineID
+Sales|Orders|CustomerPurchaseOrderNumber
+Sales|Orders|OrderID
+Sales|SpecialDeals|SpecialDealID
+Warehouse|ColdRoomTemperatures|ColdRoomSensorNumber
+Warehouse|ColdRoomTemperatures|ColdRoomTemperatureID
+Warehouse|Colors|ColorID
+Warehouse|PackageTypes|PackageTypeID
+Warehouse|StockGroups|StockGroupID
+Warehouse|StockItems|Barcode
+Warehouse|StockItems|StockItemID
+Warehouse|StockItemStockGroups|StockItemStockGroupID
+Warehouse|StockItemTransactions|StockItemTransactionID
+Warehouse|VehicleTemperatures|ChillerSensorNumber
+Warehouse|VehicleTemperatures|VehicleTemperatureID
+
+(54 rows affected)

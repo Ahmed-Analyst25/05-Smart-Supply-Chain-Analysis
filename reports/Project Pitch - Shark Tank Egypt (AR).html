@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f4ee">
+<title>من الجدول إلى القرار — عرض المشروع على مسرح شارك تانك</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+@page{size:A4;margin:13mm 12mm}
+:root{
+  color-scheme:light;
+  --paper:#f6f4ee;--paper2:#fffdf8;--ink:#171a1f;--ink2:#3d4650;
+  --muted:#6d7680;--faint:#9aa1a8;--rule:#e3ded2;--rule2:#cec7b7;
+  --accent:#1f4e8c;--tint:#eef2f8;--green:#1f7a5a;--terracotta:#b4562f;
+  --olive:#5c6b33;--amber:#96690f;--red:#a8412f;--violet:#5b4a9e;
+  --ghost:#d5cdbd;--gold:#d6a84a;--stage:#16181c;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Tahoma,system-ui,sans-serif;
+  --mono:Consolas,"Courier New",monospace;
+}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:14.5px;line-height:1.95;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#fff}
+.shell{display:grid;grid-template-columns:274px minmax(0,1fr);
+  max-width:1420px;margin:0 auto;min-height:100vh}
+.side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;
+  display:flex;flex-direction:column;padding:28px 22px 18px;
+  border-inline-end:1px solid var(--rule);background:var(--paper);z-index:40}
+.brand{display:flex;align-items:center;gap:11px;padding-bottom:18px;
+  border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.brand .mk{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;
+  background:var(--ink);border-radius:2px}
+.brand .mk svg{width:19px;height:19px;stroke:#f6f4ee;fill:none}
+.brand b{display:block;font-size:14.5px;font-weight:600;line-height:1.4}
+.brand small{display:block;font-size:10px;color:var(--muted);line-height:1.6}
+.side .navtag{margin:18px 0 6px;font-size:9.5px;letter-spacing:1.4px;
+  color:var(--faint);font-weight:600}
+.nav{display:flex;flex-direction:column}
+.nav a{position:relative;display:flex;align-items:baseline;gap:10px;
+  padding:6px 8px;text-decoration:none;color:var(--ink2);font-size:12.6px;
+  border-bottom:1px solid transparent;transition:background .15s,color .15s}
+.nav a i{font-family:var(--serif);font-style:normal;font-size:10.5px;
+  color:var(--faint);width:18px;flex:0 0 auto}
+.nav a::before{content:"";position:absolute;inset-inline-start:0;top:6px;bottom:6px;
+  width:2px;background:var(--accent);opacity:0;transition:opacity .15s}
+.nav a:hover{background:var(--paper2);color:var(--ink)}
+.nav a.on{color:var(--ink);font-weight:600}
+.nav a.on i{color:var(--accent)}
+.nav a.on::before{opacity:1}
+.side-foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--rule)}
+.side-foot .cap{font-size:9.5px;letter-spacing:.4px;color:var(--faint)}
+.side-foot .tcap{font-size:10px;color:var(--muted);line-height:1.7;margin-top:6px}
+.side-foot .tcap b{color:var(--ink);font-weight:600}
+.pbar{height:2px;background:var(--rule);margin-top:12px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);
+  transition:width .1s linear}
+.doc{min-width:0;padding:0 56px 46px}
+.doc-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:15px 0;border-bottom:1px solid var(--rule);
+  font-size:10.5px;color:var(--muted);letter-spacing:.4px}
+.doc-top b{color:var(--ink);font-weight:600}
+.cover{padding:34px 0 40px}
+.stage{position:relative;background:var(--stage);color:#f2efe6;
+  padding:46px 42px 38px;overflow:hidden;page-break-inside:avoid}
+.stage::before{content:"";position:absolute;top:-55%;left:-15%;width:75%;height:190%;
+  background:radial-gradient(closest-side,rgba(214,168,74,.30),transparent 72%);
+  transform:rotate(-14deg);pointer-events:none}
+.stage::after{content:"";position:absolute;inset:auto auto 0 0;width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(214,168,74,.55),transparent)}
+.stage>*{position:relative}
+.stage .cv-kicker{display:inline-block;color:var(--gold);border-inline-start:2px solid var(--gold);
+  padding:2px 10px 2px 0;font-size:12px;font-weight:600;letter-spacing:.6px;
+  direction:ltr;unicode-bidi:isolate}
+.stage h1{margin:16px 0 0;font-size:clamp(30px,3.8vw,44px);line-height:1.34;
+  font-weight:700;letter-spacing:-.6px;color:#f7f4ea}
+.goldline{width:52px;height:3px;background:var(--gold);margin:20px 0}
+.stage-sub{font-size:16.5px;color:#cfc9bb;line-height:1.85;max-width:760px}
+.stage-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.stage-meta span{font-size:10.5px;color:#b9b3a4;border:1px solid #3a3d44;
+  padding:2px 10px;line-height:1.8;direction:ltr;unicode-bidi:isolate}
+.cv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;margin-top:30px;border-top:1px solid var(--rule2);
+  border-bottom:1px solid var(--rule)}
+.cv-grid>div{border-inline-start:1px solid var(--rule);padding:14px 18px}
+.cv-grid>div:first-child{border-inline-start:0}
+.cv-grid .ck{display:block;font-size:10.5px;color:var(--muted);margin-bottom:4px}
+.cv-grid .cv{display:block;font-size:13.5px;color:var(--ink);font-weight:600;line-height:1.7}
+.cv-note{margin-top:26px;background:#f1ede2;border-inline-start:2px solid var(--amber);
+  padding:13px 16px;font-size:13px;color:var(--ink2);line-height:1.95}
+.cv-status{margin-top:12px;background:#eef4ee;border-inline-start:2px solid var(--green);
+  padding:11px 15px;font-size:12.5px;color:#2c5340;line-height:1.9}
+section{padding:54px 0 10px;border-top:1px solid var(--rule)}
+.cover+section{border-top:0;padding-top:44px}
+.sec-head{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:16px;
+  align-items:start;border-bottom:1px solid var(--rule2);
+  padding-bottom:18px;margin:0 0 26px;page-break-after:avoid}
+.sec-no{min-width:0;color:var(--ghost);font-family:var(--serif);font-size:52px;
+  font-weight:400;line-height:1;letter-spacing:-2px;text-align:right;direction:ltr}
+.sec-h{min-width:0}
+.sec-kicker{font-size:9.6px;font-weight:700;letter-spacing:1.2px;
+  color:var(--accent);margin-bottom:3px}
+.sec-kicker .tname{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;
+  color:var(--accent);font-size:9.8px;letter-spacing:0}
+.sec-head h2{margin:0;font-size:clamp(21px,2.3vw,27px);line-height:1.5;
+  font-weight:700;letter-spacing:-.4px}
+.sec-role{font-size:12.5px;color:var(--muted);line-height:1.85;margin-top:4px}
+.sec-stat{text-align:center;border-inline-start:1px solid var(--rule);
+  padding:2px 0 2px 2px;min-width:64px}
+.sec-stat .big{display:block;font-family:var(--serif);font-size:22px;
+  color:var(--accent);direction:ltr;line-height:1.3}
+.sec-stat .lbl{display:block;font-size:9.5px;color:var(--muted);line-height:1.5}
+h1{font-size:30px;color:var(--ink);margin:0 0 6pt}
+h2{color:var(--ink)}
+h3{color:var(--ink);font-size:17px;font-weight:600;letter-spacing:-.2px;
+  margin:28px 0 9px;padding-right:16px;line-height:1.65;position:relative}
+h3::before{content:"";position:absolute;right:0;top:.72em;width:8px;height:2px;background:var(--accent)}
+p{margin:0 0 11px;text-align:justify;color:var(--ink)}
+ul,ol{padding-right:20px;margin:0 0 12px}
+li{margin-bottom:5px;text-align:justify}
+li::marker{color:var(--accent)}
+b,strong{color:var(--ink)}
+.small{font-size:12px;color:var(--muted)}
+code{font-family:var(--mono);font-size:11.6px;color:#252a31;background:#f1efe8;
+  padding:1px 5px;direction:ltr;unicode-bidi:isolate;white-space:normal;
+  overflow-wrap:anywhere;border-radius:2px}
+main table{width:100%;border-collapse:collapse;border-spacing:0;
+  margin:10px 0 20px;font-size:12.6px;
+  border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2)}
+main th{background:#efece1;color:var(--ink);border:0;border-bottom:1px solid var(--rule2);
+  padding:9px 10px;text-align:right;font-weight:600;font-size:12px}
+main td{border:0;border-bottom:1px solid var(--rule);
+  padding:8px 10px;vertical-align:top;line-height:1.75;color:var(--ink)}
+main tbody tr:nth-child(even){background:#faf8f2}
+main tbody tr:last-child td{border-bottom:0}
+main td.num{font-family:var(--mono);font-size:11.6px;color:var(--ink2);
+  direction:ltr;text-align:right;unicode-bidi:isolate;white-space:nowrap}
+main td.ref{font-family:var(--mono);font-size:10.8px;color:var(--ink2);
+  direction:ltr;text-align:left;unicode-bidi:isolate;overflow-wrap:anywhere}
+.tblwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tblwrap::-webkit-scrollbar{height:6px}
+.tblwrap::-webkit-scrollbar-thumb{background:var(--rule2);border-radius:3px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:0;margin:12px 0 20px;border-top:1px solid var(--rule2);
+  border-bottom:1px solid var(--rule)}
+.kv>div{border-inline-start:1px solid var(--rule);padding:14px 12px;
+  text-align:center;page-break-inside:avoid}
+.kv>div:first-child{border-inline-start:0}
+.kv .v{display:block;margin-bottom:3px;font-family:var(--serif);
+  font-size:24px;color:var(--ink);direction:ltr;unicode-bidi:isolate;line-height:1.4}
+.kv .l{display:block;font-size:10.5px;color:var(--muted);line-height:1.65}
+.callout{background:#fbf6e9;border-inline-start:3px solid var(--amber);
+  padding:13px 16px;margin:16px 0 20px;font-size:13px;color:#5f5140;
+  line-height:1.95;page-break-inside:avoid}
+.callout b{color:#7a5609}
+.callout.danger{background:#f9efec;border-inline-start-color:var(--red);color:#7d3a2b}
+.callout.danger b{color:#7d3a2b}
+.callout.good{background:#eef4ee;border-inline-start-color:var(--green);color:#2c5340}
+.callout.good b{color:#2c5340}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.toc-block{margin-bottom:26px}
+.toc-block .tb-title{font-size:11px;font-weight:600;letter-spacing:.2px;
+  color:var(--muted);border-bottom:1px solid var(--rule2);
+  padding-bottom:6px;margin-bottom:2px}
+.toc-list{list-style:none;margin:0;padding:0}
+.toc-list li{display:flex;align-items:baseline;gap:10px;padding:8px 0;
+  border-bottom:1px solid var(--rule);font-size:12.8px;text-align:right}
+.toc-list li::before{content:"";flex:0 0 5px;width:5px;height:5px;
+  border-radius:50%;background:var(--accent);margin-bottom:2px}
+.toc-list .tn{flex:0 0 26px;font-family:var(--mono);font-size:10.6px;
+  color:var(--accent);font-weight:700;direction:ltr}
+.toc-list .tt{flex:1 1 auto;color:var(--ink)}
+.toc-list .tl{flex:0 1 52%;color:var(--muted);font-size:10.8px;
+  text-align:left;line-height:1.7}
+.toc-cols{display:flex;gap:36px}
+.toc-cols>div{flex:1 1 50%}
+.end-note{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule2);
+  text-align:center;color:var(--muted);font-size:11.5px;line-height:1.9}
+bdi{white-space:nowrap}
+
+/* ---------- stations ---------- */
+.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));
+  gap:0;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule);
+  margin:14px 0 22px}
+.stations>div{padding:12px 13px;border-inline-start:1px solid var(--rule);
+  page-break-inside:avoid}
+.stations>div:first-child{border-inline-start:0}
+.stations .sn{display:block;font-family:var(--serif);font-size:11px;
+  color:var(--accent);direction:ltr;line-height:1.5}
+.stations b{display:block;font-size:13px;margin:1px 0 3px}
+.stations p{font-size:11.6px;color:var(--ink2);line-height:1.75;margin:0}
+
+/* ---------- code ---------- */
+.code,.out{direction:ltr;text-align:left;margin:0 0 14px;
+  page-break-inside:avoid;overflow:hidden;border:1px solid var(--rule)}
+.code{background:#f1efe8;border-inline-start:3px solid var(--accent)}
+.out{background:#f3f1e9;border-inline-start:3px solid var(--olive)}
+.code-bar{display:flex;align-items:center;gap:7px;background:#e9e5d8;
+  border-bottom:1px solid var(--rule);padding:5px 10px;direction:ltr}
+.code-bar .cb-no{font-family:var(--mono);font-size:9px;font-weight:700;
+  color:#fff;background:var(--accent);padding:1px 6px}
+.code-bar .cb-name{font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.code-bar .cb-lang{margin-left:auto;font-family:var(--mono);font-size:9px;
+  color:var(--muted);letter-spacing:.4pt}
+.code pre,.out pre{margin:0;padding:12px 14px;font-family:var(--mono);
+  font-size:11.6px;line-height:1.75;white-space:pre-wrap;word-break:break-word;
+  background:transparent;color:#252a31}
+.out-bar{background:#eee9db;color:var(--olive);border-bottom:1px solid var(--rule);
+  padding:5px 10px;font-family:var(--mono);font-size:9px;letter-spacing:.4pt;
+  direction:ltr;text-transform:uppercase}
+.out.bad{border-inline-start-color:var(--red)}
+.out.bad .out-bar{color:var(--red)}
+.out.good{border-inline-start-color:var(--green)}
+.out.good .out-bar{color:var(--green)}
+.c{color:#7c7f77;font-style:italic}
+.s{color:#1f7a5a}
+.k{color:#8f3a6b}
+.f{color:#1b5fbf}
+.why{list-style:none;padding:0;margin:-2px 0 20px}
+.why li{position:relative;padding:5px 14px 5px 0;margin:0;
+  border-bottom:1px dashed var(--rule);font-size:12.4px;color:var(--ink2);line-height:1.85}
+.why li:last-child{border-bottom:0}
+.why li::before{content:"";position:absolute;right:0;top:15px;
+  width:5px;height:5px;background:var(--accent)}
+
+/* ---------- worked example ---------- */
+.ex{border:1px solid var(--rule2);background:#fdfbf5;margin:14px 0 20px;
+  page-break-inside:avoid}
+.ex-bar{display:flex;align-items:center;gap:8px;background:#f4efe1;
+  border-bottom:1px solid var(--rule2);padding:6px 12px;font-size:10.6px;
+  color:var(--amber);font-weight:600}
+.ex-bar .ex-tag{font-family:var(--mono);font-size:8.5px;font-weight:700;color:#fff;
+  background:var(--amber);padding:1px 6px;direction:ltr;unicode-bidi:isolate;
+  letter-spacing:.5px}
+.ex-in{padding:10px 12px 4px}
+.ex-in>p{font-size:12.6px;color:var(--ink2);margin:0 0 8px;line-height:1.9}
+.ex table{width:100%;margin:0 0 6px;border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);font-size:12.2px}
+.ex th{background:none;padding:5px 8px;font-size:11.2px;
+  border-bottom:1px solid var(--rule2);text-align:right}
+.ex td{padding:6px 8px;border-bottom:1px solid var(--rule);line-height:1.7}
+.ex tbody tr:nth-child(even){background:transparent}
+.ex tbody tr:last-child td{border-bottom:0}
+.ex .xm{font-family:var(--mono);font-size:11.4px;direction:ltr;
+  unicode-bidi:isolate;white-space:nowrap;text-align:right;color:var(--ink2)}
+.ex .ok{color:var(--green);font-weight:600}
+.ex .no{color:var(--red);font-weight:600}
+.ex-res{margin:8px 0 6px;padding:8px 11px;background:#eef4ee;
+  border-inline-start:2px solid var(--green);font-size:12.2px;
+  color:#2c5340;line-height:1.9}
+.ex-res.alt{background:#fbf6e9;border-inline-start-color:var(--amber);color:#5f5140}
+
+/* ---------- pocket ---------- */
+.pocket{background:var(--stage);color:#efece2;padding:26px 24px 24px;
+  margin:16px 0 12px;page-break-inside:avoid;position:relative;overflow:hidden}
+.pocket::before{content:"";position:absolute;top:-70%;left:-20%;width:80%;height:200%;
+  background:radial-gradient(closest-side,rgba(214,168,74,.22),transparent 72%);
+  transform:rotate(-12deg);pointer-events:none}
+.pocket>*{position:relative}
+.pocket .pk{font-size:10px;letter-spacing:1.4px;color:var(--gold);font-weight:700;
+  direction:ltr;unicode-bidi:isolate}
+.pnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+  margin:12px 0 4px;border-top:1px solid #33363d;border-bottom:1px solid #33363d}
+.pnums>div{padding:12px;border-inline-start:1px solid #33363d}
+.pnums>div:first-child{border-inline-start:0}
+.pnums .pv{display:block;font-family:var(--mono);font-size:12px;color:#fff;
+  direction:ltr;text-align:right;line-height:1.6}
+.pnums .pl{display:block;font-size:10px;color:#a9a397;line-height:1.6}
+.pocket .pp{color:#d8d3c6;font-size:13px;line-height:1.95;margin:10px 0 0}
+.pocket .pp b{color:#fff}
+.pocket .pp .gd{color:var(--gold)}
+
+@media (max-width:1180px){
+  .shell{grid-template-columns:244px minmax(0,1fr)}
+  .doc{padding:0 38px 40px}
+  .cv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cv-grid>div:nth-child(3){border-inline-start:0}
+  .cv-grid>div{border-bottom:1px solid var(--rule)}
+  .cv-grid>div:nth-child(n+3){border-bottom:0}
+}
+@media (max-width:920px){
+  .shell{display:block}
+  .side{position:sticky;top:0;height:auto;overflow:visible;
+    flex-direction:row;align-items:center;gap:10px;padding:9px 16px;
+    border-inline-end:0;border-bottom:1px solid var(--rule);
+    background:rgba(246,244,238,.96);backdrop-filter:blur(8px)}
+  .brand{padding:0;border:0;flex:0 0 auto}
+  .brand .mk{width:30px;height:30px}
+  .brand small{display:none}
+  .brand b{font-size:12.5px;white-space:nowrap}
+  .side .navtag,.side-foot{display:none}
+  .nav{flex-direction:row;min-width:0;margin-inline-start:auto;gap:1px;overflow-x:auto;
+    scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{padding:5px 8px;font-size:11.2px;white-space:nowrap}
+  .nav a i{display:none}
+  .nav a::before{display:none}
+  .nav a.on{background:var(--paper2)}
+  .pbar{position:absolute;left:0;right:0;bottom:-1px;margin:0;height:2px;background:none}
+  .doc{padding:0 22px 34px}
+  .cover{padding:24px 0 28px}
+  .stage{padding:32px 24px 28px}
+  .stage h1{font-size:30px}
+  .stage-sub{font-size:15.5px}
+  .sec-head{grid-template-columns:48px minmax(0,1fr) auto;gap:12px}
+  .sec-no{font-size:38px}
+  .sec-head h2{font-size:21px}
+  .toc-list .tl{display:none}
+}
+@media (max-width:640px){
+  .doc{padding:0 15px 28px}
+  .brand b{display:none}
+  .nav a{font-size:10.8px;padding:5px 7px}
+  .stage{padding:26px 18px 24px}
+  .stage h1{font-size:26px}
+  .stage-sub{font-size:14.5px;line-height:1.8}
+  .sec-head{grid-template-columns:34px minmax(0,1fr);gap:9px}
+  .sec-stat{display:none}
+  .sec-no{font-size:24px;letter-spacing:-1px}
+  .sec-h h2{overflow-wrap:anywhere}
+  main table{font-size:11.6px}
+  .tblwrap>table{min-width:560px}
+  main th{font-size:11.2px;padding:7px 8px}
+  main td{padding:7px 8px}
+  .kv{grid-template-columns:1fr 1fr}
+  .kv>div{padding:11px 9px}
+  .kv .v{font-size:20px}
+  .ex-in{padding:9px 10px 3px}
+  .ex table{font-size:10.8px}
+  .ex th{font-size:10.2px;padding:5px 6px}
+  .ex td{padding:5px 6px}
+  .ex .xm{font-size:10.2px}
+  .ex-res{font-size:11.4px}
+  .toc-cols{flex-direction:column;gap:0}
+  .pnums{grid-template-columns:1fr}
+  .pnums>div{border-inline-start:0;border-bottom:1px solid #33363d}
+  .pnums>div:last-child{border-bottom:0}
+}
+@media (max-width:420px){
+  .brand{display:none}
+  .side{padding:8px 10px}
+  .nav{margin-inline-start:0;width:100%}
+  .nav a{font-size:10.4px;padding:5px 6px}
+  .cv-grid{grid-template-columns:1fr}
+  .cv-grid>div{border-inline-start:0;border-bottom:1px solid var(--rule)}
+  .cv-grid>div:last-child{border-bottom:0}
+  .stage-meta span{font-size:9.6px}
+}
+@media print{
+  html{scroll-padding-top:0}
+  body{background:#fff;font-size:10.4pt;line-height:1.8;color:#1d2126}
+  .shell{display:block;max-width:none;min-height:0}
+  .side{display:none!important}
+  .tblwrap{overflow:visible}
+  .doc{padding:0}
+  .doc-top{padding:0 0 8pt;border-color:#ddd8cc;font-size:8.6pt}
+  .cover{padding:0 0 10pt;page-break-after:always}
+  .stage{background:#fff;color:#171a1f;padding:0 0 8pt;border-bottom:1px solid #ddd8cc}
+  .stage::before,.stage::after{display:none}
+  .stage .cv-kicker{color:#7a5609;border-color:#7a5609;font-size:9pt}
+  .stage h1{color:#171a1f;font-size:24pt;line-height:1.35;margin:8pt 0 0}
+  .goldline{background:#b08a35;width:26pt;height:2px;margin:10pt 0}
+  .stage-sub{color:#3d4650;font-size:11pt}
+  .stage-meta{margin-top:8pt}
+  .stage-meta span{color:#5f5a4e;border-color:#ccc5b5;font-size:8pt}
+  .cv-grid{margin-top:12pt;grid-template-columns:repeat(4,1fr)}
+  .cv-grid>div{padding:7pt 9pt}
+  .cv-grid .ck{font-size:8.2pt}
+  .cv-grid .cv{font-size:9.8pt}
+  .cv-note{margin-top:10pt;padding:7pt 9pt;font-size:9.2pt}
+  .cv-status{margin-top:8pt;padding:6pt 8pt;font-size:8.8pt}
+  section{padding:0;border-top:0;margin:0;page-break-before:always}
+  .cover+section{page-break-before:auto;padding-top:0}
+  .sec-head{grid-template-columns:46pt minmax(0,1fr) auto;gap:8pt;
+    padding-bottom:7pt;margin-bottom:11pt;border-color:#ddd8cc}
+  .sec-no{font-size:30pt;color:#c6bda9}
+  .sec-head h2{font-size:15.5pt}
+  .sec-kicker{font-size:7.6pt;letter-spacing:.6pt}
+  .sec-role{font-size:9pt}
+  .sec-stat .big{font-size:14pt}
+  h3{font-size:11.7pt;margin:11pt 0 4pt}
+  p{margin:0 0 7pt}
+  main table{font-size:9.2pt;margin:5pt 0 10pt}
+  main th{font-size:8.8pt;padding:4.5pt 5pt}
+  main td{padding:4pt 5pt;line-height:1.65}
+  .kv{margin:6pt 0 10pt}
+  .kv>div{padding:7pt 5pt}
+  .kv .v{font-size:16pt}
+  .kv .l{font-size:8.4pt}
+  .callout{padding:7pt 9pt;margin:8pt 0 10pt;font-size:9.6pt}
+  .toc-list li{padding:4.5pt 0;font-size:9.8pt}
+  .toc-block{margin-bottom:12pt}
+  .end-note{margin-top:14pt;font-size:9pt}
+  .stations{grid-template-columns:repeat(5,1fr)}
+  .stations>div{padding:6pt 7pt}
+  .stations p{font-size:8.2pt}
+  .code,.out{margin:0 0 8pt}
+  .code pre,.out pre{font-size:7.8pt;line-height:1.55;padding:7pt 9pt}
+  .code-bar{padding:3pt 7pt}
+  .why li{font-size:8.8pt;padding:3pt 10pt 3pt 0}
+  .ex{margin:7pt 0 9pt}
+  .ex-bar{padding:3pt 7pt;font-size:8.2pt}
+  .ex-in{padding:6pt 8pt 2pt}
+  .ex-in>p{font-size:8.8pt;margin:0 0 4pt}
+  .ex table{font-size:8.4pt;margin:0 0 4pt}
+  .ex th{font-size:8pt;padding:3pt 5pt}
+  .ex td{padding:3pt 5pt}
+  .ex .xm{font-size:8.2pt}
+  .ex-res{font-size:8.6pt;padding:4pt 7pt;margin:4pt 0 2pt}
+  .pocket{background:#fff;color:#1d2126;border:1px solid #d8d2c4;padding:10pt}
+  .pocket::before{display:none}
+  .pocket .pk{color:#7a5609}
+  .pnums{border-color:#d8d2c4}
+  .pnums>div{border-color:#d8d2c4}
+  .pnums .pv{color:#171a1f;font-size:9.6pt}
+  .pnums .pl{color:#5f5a4e;font-size:7.4pt}
+  .pocket .pp{color:#3d4650;font-size:9pt}
+  .pocket .pp b{color:#171a1f}
+  .pocket .pp .gd{color:#7a5609}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside class="side">
+  <a class="brand" href="#top">
+    <span class="mk"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/></svg></span>
+    <span><b>حكاية المشروع</b><small>على مسرح شارك تانك · عرض</small></span>
+  </a>
+  <div class="navtag">الحكاية</div>
+  <nav class="nav">
+    <a href="#s01"><i>01</i>تسعون ثانية</a>
+    <a href="#s02"><i>02</i>البيانات الخام</a>
+  </nav>
+  <div class="navtag">الطريق</div>
+  <nav class="nav">
+    <a href="#s03"><i>03</i>التنظيف</a>
+    <a href="#s04"><i>04</i>الاكتشاف</a>
+    <a href="#s05"><i>05</i>النموذج</a>
+  </nav>
+  <div class="navtag">النتيجة</div>
+  <nav class="nav">
+    <a href="#s06"><i>06</i>معاني المؤشرات</a>
+    <a href="#s07"><i>07</i>القرارات السبعة</a>
+    <a href="#s08"><i>08</i>اللوحة كقصة</a>
+    <a href="#s09"><i>09</i>الاعترافات والخاتمة</a>
+  </nav>
+  <div class="side-foot">
+    <div class="cap">مصدر الأرقام</div>
+    <div class="tcap">جداول وعروض <b><bdi>SupplyChainWarehouse</bdi></b> · تحقق نهائي 4 ديسمبر 2026.</div>
+    <div class="pbar"><i id="pbar"></i></div>
+  </div>
+</aside>
+
+<main class="doc">
+
+<div class="doc-top">
+  <span><b>PROJECT PITCH</b> · SUPPLY CHAIN INTELLIGENCE</span>
+  <span>نسخة العرض · 4 ديسمبر 2026</span>
+</div>
+
+<header class="cover" id="top">
+  <div class="stage">
+    <span class="cv-kicker">PROJECT PITCH · SHARK TANK EGYPT</span>
+    <h1>من الجدول إلى القرار<br>حكاية مشروع في خمس محطات</h1>
+    <div class="goldline"></div>
+    <p class="stage-sub">كيف وصلنا إلى المشكلة، وما نظّفناه حتى صارت الأرقام قابلة للمقارنة، وكيف بنينا نموذجًا يجيب على أي سؤال باستعلام واحد، وبأي أكواد أثبتنا كل رقم — ثم ما القرارات التي تخرج بها الشركة.</p>
+    <div class="stage-meta">
+      <span>2013-01 → 2016-05</span>
+      <span>41 MONTHS</span>
+      <span>31 TABLES</span>
+      <span>18 VIEWS</span>
+      <span>7 DECISIONS</span>
+    </div>
+  </div>
+  <div class="cv-grid">
+    <div><span class="ck">المحطات</span><span class="cv">خمس محطات</span></div>
+    <div><span class="ck">الأكواد</span><span class="cv">تسعة أكواد فقط</span></div>
+    <div><span class="ck">المؤشرات</span><span class="cv">اثنا عشر مؤشرًا</span></div>
+    <div><span class="ck">القرارات</span><span class="cv">سبعة قرارات</span></div>
+  </div>
+  <div class="cv-note"><b>فكرة العرض:</b> لا نعرض لوحة؛ نحكي كيف تحوّلت بيانات خام إلى قرار. كل رقم في هذه الصفحات يخرج من استعلام مكتوب هنا، وكل استعلام يعمل اليوم على نفس القاعدة — لا رقم من الذاكرة.</div>
+  <div class="cv-status"><b>مصدر الأرقام:</b> مستودع <b><bdi>SupplyChainWarehouse</bdi></b> (برونز وسيلفر وجولد) وتقرير «<bdi>Business Problems and Dashboard Plan (AR)</bdi>» بحالة التسليم 28 نوفمبر 2026. أُعيد تشغيل الاستعلامات في 4 ديسمبر 2026، ولم يتغيّر رقم.</div>
+</header>
+
+<section id="s00">
+  <div class="sec-head">
+    <div class="sec-no">00</div>
+    <div class="sec-h">
+      <div class="sec-kicker">CONTENTS · <span class="tname">the story in order</span></div>
+      <h2>خريطة الحكاية</h2>
+      <p class="sec-role">تسعة أقسام: اثنان للحكاية، وثلاثة للطريق، وأربعة للنتيجة.</p>
+    </div>
+    <div class="sec-stat"><span class="big">9</span><span class="lbl">أقسام</span></div>
+  </div>
+
+  <div class="toc-cols">
+    <div>
+      <div class="toc-block">
+        <div class="tb-title">الحكاية والطريق</div>
+        <ul class="toc-list">
+          <li><span class="tn">01</span><span class="tt">المشروع في تسعين ثانية</span><span class="tl">الجملة الأولى والمحطات الخمس</span></li>
+          <li><span class="tn">02</span><span class="tt">البيانات الخام</span><span class="tl">ماذا استلمنا، ولِمَ ثلاث طبقات</span></li>
+          <li><span class="tn">03</span><span class="tt">التنظيف</span><span class="tl">خمس قواعد بلا واحدة منها لا يوجد رقم</span></li>
+          <li><span class="tn">04</span><span class="tt">الاكتشاف</span><span class="tl">ستة أسئلة، وستة استعلامات</span></li>
+          <li><span class="tn">05</span><span class="tt">النموذج</span><span class="tl">كيف نجيب أي سؤال بعد ذلك</span></li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="toc-block">
+        <div class="tb-title">النتيجة</div>
+        <ul class="toc-list">
+          <li><span class="tn">06</span><span class="tt">معاني المؤشرات</span><span class="tl">اثنا عشر مؤشرًا: سؤال ومعادلة وجملة</span></li>
+          <li><span class="tn">07</span><span class="tt">القرارات السبعة</span><span class="tl">من الرقم إلى المالك والهدف</span></li>
+          <li><span class="tn">08</span><span class="tt">اللوحة كقصة</span><span class="tl">سبع صفحات، وسؤال لكل صفحة</span></li>
+          <li><span class="tn">09</span><span class="tt">الاعترافات والخاتمة</span><span class="tl">ست فجوات، وثلاثة طلبات</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout"><b>قاعدة الحكاية:</b> كل ما تقوله بعد هذه الصفحة يجب أن يجيب على سؤال واحد: «ماذا يعني هذا الرقم للشركة؟» الرقم بلا معنى يُنسى، والمعنى بلا رقم يُشكّ فيه.</div>
+</section>
+
+<section id="s01">
+  <div class="sec-head">
+    <div class="sec-no">01</div>
+    <div class="sec-h">
+      <div class="sec-kicker">THE PITCH · <span class="tname">90 seconds</span></div>
+      <h2>المشروع في تسعين ثانية</h2>
+      <p class="sec-role">ما سنقوله قبل أي رسم: من نحن، وماذا وجدنا، ولماذا يستحق الأمر قرارًا.</p>
+    </div>
+    <div class="sec-stat"><span class="big">90</span><span class="lbl">ثانية</span></div>
+  </div>
+
+  <p>مساء الخير. أمامكم شركة تعمل منذ يناير 2013، عندها 663 عميلًا و227 صنفًا، وتشتري من سبعة موردين. جئنا بسؤال واحد: أين يتوقف رأس المال؟ بعد ستة استعلامات، صار السؤال أوضح: الشركة لا تعاني من قلة الطلب — تعاني من أنها تشتري أكثر مما تبيع بأضعاف، وتخزّن أكثر مما تحتاج بسنوات.</p>
+  <p>هذا التقرير ليس عرضًا للوحة. إنه الطريق الذي سبق اللوحة: ماذا استلمنا من بيانات، وما نظّفناه حتى صارت قابلة للمقارنة، وكيف اكتشفنا المشكلة رقمًا بعد رقم، وكيف بنينا نموذجًا يجيب على السؤال التالي باستعلام واحد. ثم — وهذا الأهم — ماذا نفعل الاثنين والأربعين شهرًا القادمة.</p>
+
+  <div class="callout good"><b>الجملة الأولى:</b> شركة تشتري خمسة عشر ضعف ما تبيعه، ومخزونها يكفي أحد عشر عامًا، وأكبر موردَين عندها يمثّلان 99.98% من قيمة الشراء. هذه ليست مشكلة مبيعات؛ هذه مشكلة شراء ومخزون.</div>
+
+  <div class="kv">
+    <div><span class="v">41</span><span class="l">شهرًا · يناير 2013 → مايو 2016</span></div>
+    <div><span class="v">663</span><span class="l">عميلًا · أعلى عميل 0.22%</span></div>
+    <div><span class="v">227</span><span class="l">صنفًا · كلها تحرّكت في آخر 12 شهرًا</span></div>
+    <div><span class="v">7</span><span class="l">موردين · الأول 71.80%</span></div>
+    <div><span class="v">73,595</span><span class="l">طلب بيع · 70,510 فواتير</span></div>
+  </div>
+
+  <h3>المحطات الخمس — وما يخرج به الحكم من كل محطة</h3>
+  <div class="stations">
+    <div><span class="sn">STATION 01</span><b>البيانات</b><p>ماذا استلمنا: 31 جدولًا حيًّا في ثلاث طبقات.</p></div>
+    <div><span class="sn">STATION 02</span><b>التنظيف</b><p>ماذا غيّرنا: خمس قواعد جعلت الأرقام قابلة للمقارنة.</p></div>
+    <div><span class="sn">STATION 03</span><b>الاكتشاف</b><p>ماذا وجدنا: ستة أسئلة، وأرقامها.</p></div>
+    <div><span class="sn">STATION 04</span><b>النموذج</b><p>كيف نجيب أي سؤال بعد ذلك: 16 جدولًا و29 علاقة.</p></div>
+    <div><span class="sn">STATION 05</span><b>القرار</b><p>ماذا نفعل: سبعة قرارات بمالك وهدف.</p></div>
+  </div>
+
+  <p>لاحظ الترتيب: لم نبدأ باللوحة، ولم نبدأ بالمبيعات. بدأنا بالسؤال الذي يوجع: <b>كم اشترينا مقابل كم بعنا؟</b> لأن أي بداية أخرى — «نمو المبيعات» أو «نسبة التحصيل» — كانت ستخفي الفجوة الحقيقية.</p>
+  <p class="small">الرسالة الواحدة التي نريد أن يخرج بها الحكم: <b>الطلب موجود، والتحصيل سليم؛ الخلل في كمية الشراء وتوزيع الموردين وفي سرعة الخدمة.</b></p>
+</section>
+
+<section id="s02">
+  <div class="sec-head">
+    <div class="sec-no">02</div>
+    <div class="sec-h">
+      <div class="sec-kicker">STATION 01 · <span class="tname">raw layer</span></div>
+      <h2>البيانات الخام: ماذا استلمنا</h2>
+      <p class="sec-role">قبل أي تنظيف: صورة كاملة عن المصدر، وثلاث طبقات لكل رقم.</p>
+    </div>
+    <div class="sec-stat"><span class="big">48</span><span class="lbl">جدول برونز</span></div>
+  </div>
+
+  <p>وصلتنا قاعدة تشغيلية كاملة: 48 جدولًا في طبقة البرونز، منها 31 كيانًا حيًّا و17 جدول أرشيف. لم نلمس البرونز: هو سجل لما حدث، وليس ساحة تنظيف. من البرونز بنينا طبقة الفضة (31 جدولًا نظيفًا بقواعد مكتوبة)، ومنها 18 عرضًا في الذهب.</p>
+
+  <div class="kv">
+    <div><span class="v">48</span><span class="l">برونز · 31 حيًّا + 17 أرشيفًا</span></div>
+    <div><span class="v">31</span><span class="l">سيلفر · جدول لكل كيان</span></div>
+    <div><span class="v">18</span><span class="l">جولد · 6 حقائق + أبعاد + مرور</span></div>
+    <div><span class="v">16</span><span class="l">في نموذج باور بي آي</span></div>
+  </div>
+
+  <h3>الستة الكبار — كل سؤال في هذا العرض يبدأ من واحد منها</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>الكيان</th><th>السطور</th><th>ماذا يجيب</th><th>العرض في الذهب</th></tr></thead>
+    <tbody>
+      <tr><td>أسطر الطلب</td><td class="num">231,412</td><td>ماذا طلب العميل، وماذا وصل منه</td><td class="ref">gold.vw_OrderLine</td></tr>
+      <tr><td>أسطر الفواتير</td><td class="num">228,265</td><td>ماذا فُوتر فعلًا، وبأي سعر وربح</td><td class="ref">gold.vw_InvoiceLine</td></tr>
+      <tr><td>أسطر الشراء</td><td class="num">8,367</td><td>ماذا اشترينا، وماذا استلمنا، ومتى</td><td class="ref">gold.vw_PurchaseLine</td></tr>
+      <tr><td>حركات المخزون</td><td class="num">236,667</td><td>ماذا دخل المخزن وماذا خرج</td><td class="ref">gold.vw_StockMovement</td></tr>
+      <tr><td>دفتر العملاء</td><td class="num">97,147</td><td>ماذا دُفع، وما بقي مفتوحًا</td><td class="ref">gold.vw_CustomerLedger</td></tr>
+      <tr><td>دفتر الموردين</td><td class="num">2,438</td><td>ماذا دفعناه للموردين</td><td class="ref">gold.vw_SupplierLedger</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>قبل أن نبني أي شيء، اختبرنا الهوية: الكيان نفسه له العدد نفسه في الطبقات الثلاث. الستة أرقام أعلاه متطابقة في برونز وسيلفر وجولد، والفرق صفر — ولهذا، حين يظهر رقم في هذه الصفحات، نعرف من أين جاء.</p>
+
+  <div class="callout"><b>لِمَ ثلاث طبقات؟</b> لأن السؤال يتغيّر والبيانات لا. البرونز يحفظ الحقيقة كما وردت، والفضة تحمل القواعد مرة واحدة، والذهب يعطي كل سؤال جدولًا جاهزًا. لو غيّرنا قاعدة، تغيّرت في مكان واحد، لا في سبع لوحات.</div>
+</section>
+
+<section id="s03">
+  <div class="sec-head">
+    <div class="sec-no">03</div>
+    <div class="sec-h">
+      <div class="sec-kicker">STATION 02 · <span class="tname">cleaning</span></div>
+      <h2>التنظيف: خمس قواعد صنعت الفرق</h2>
+      <p class="sec-role">التنظيف هنا ليس حذف صفوف؛ إنه جعل الأرقام قابلة للمقارنة. بلا قاعدة من الخمس، لا يوجد رقم واحد من أرقام العرض.</p>
+    </div>
+    <div class="sec-stat"><span class="big">5</span><span class="lbl">قواعد</span></div>
+  </div>
+
+  <div class="tblwrap"><table>
+    <thead><tr><th>القاعدة</th><th>المشكلة التي حَلّتها</th><th>الرقم الذي ظهر بعدها</th></tr></thead>
+    <tbody>
+      <tr><td>من الكرتونة إلى الوحدة</td><td>الشراء يُسجّل بالكراتين والبيع بالحبات؛ المقارنة المباشرة مستحيلة</td><td>10,310,535 كرتونة = 139,778,604 وحدة</td></tr>
+      <tr><td>قياس النقص والتعبئة</td><td>ما وُجد عمود يقول كم طُلب ولم يُنتقَ</td><td>3,147 سطرًا · 360,276 وحدة</td></tr>
+      <tr><td>حساب التأخير والوعد</td><td>تاريخ الوعد على رأس الطلب، وتاريخ الوصول على الفاتورة؛ لا تأخير بلا دمجهما</td><td>4,470 فاتورة متأخرة · 84 غير مرصودة</td></tr>
+      <tr><td>تقييم المخزون بالتكلفة</td><td>الكمية وحدها ليست رأس مال؛ لا بد من ضربها في آخر تكلفة شراء</td><td class="num">475,279,296.35</td></tr>
+      <tr><td>المطابقة الثلاثية</td><td>كيف نعرف أن الطلب = المفوتر + الناقص، لا أكثر ولا أقل</td><td>الفرق <bdi>0.00</bdi></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout"><b>كيف تُقرأ بطاقة الاستعلام؟</b> كل سؤال في هذا العرض يُعرض في بطاقة من خمسة أجزاء بالترتيب: السؤال بجملة واحدة، ثم مثال عدده صغير جدًا يُظهر الحساب على الأصابع (أرقامه افتراضية للتوضيح فقط، ليست من قاعدة البيانات)، ثم الكود كما هو، ثم الناتج الحقيقي من القاعدة، ثم سطر يشرح دور كل جزء من الكود. القاعدة التي مشينا عليها: إن لم يفهم أحدٌ المثال، لا نعرض الكود.</div>
+
+  <h3>1 · من الكرتونة إلى الوحدة، ومن الكمية إلى النقص</h3>
+  <p>أول مشكلة قابلتنا: الشراء مكتوب بالكراتين، والبيع مكتوب بالحبات. مقارنة كرتونة بحبة ليست مقارنة. لذلك ضربنا كل عدد كراتين في عدد الحبات داخل الكرتونة، فصار الجانبان يتكلمان اللغة نفسها. وبعدها بنينا على هذا التحويل مقياسين: كم طُلب ولم يُنتقَ، وما نسبة ما انتقيناه.</p>
+  <div class="ex">
+    <div class="ex-bar"><span class="ex-tag">مثال</span>عشرة كراتين · أرقام افتراضية للتوضيح</div>
+    <div class="ex-in">
+      <p>طلبنا 10 كراتين، في كل كرتونة 12 قارورة، أي 120 وحدة. وصلت 8 كراتين فقط، أي 96 وحدة.</p>
+      <table>
+        <thead><tr><th>كراتين مطلوبة</th><th>حبات في الكرتونة</th><th>وحدات مطلوبة</th><th>وحدات مستلمة</th><th>النقص</th><th>نسبة التعبئة</th></tr></thead>
+        <tbody><tr><td class="xm">10</td><td class="xm">12</td><td class="xm">120</td><td class="xm">96</td><td class="xm">24</td><td class="xm">80%</td></tr></tbody>
+      </table>
+      <p class="ex-res">120 − 96 = 24 وحدة نقص، و96 ÷ 120 = 80% تعبئة. الكود يفعل هذه الحسبة نفسها على ملايين الأسطر، ويضع علامة «ناقص» مرة واحدة على كل سطر، بدل أن يعيدها كل رسم.</p>
+    </div>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="cb-no">C1</span><span class="cb-name">units_and_fill</span><span class="cb-lang">PYTHON</span></div>
+    <pre>pl = tables.purchase_order_lines
+pl[<span class="s">"OrderedUnits"</span>]  = pl[<span class="s">"OrderedOuters"</span>] * pl[<span class="s">"QuantityPerOuter"</span>]
+pl[<span class="s">"ReceivedUnits"</span>] = pl[<span class="s">"ReceivedOuters"</span>] * pl[<span class="s">"QuantityPerOuter"</span>]
+
+ol = tables.order_lines
+ol[<span class="s">"UnmetUnits"</span>] = ol[<span class="s">"Quantity"</span>] - ol[<span class="s">"PickedQuantity"</span>]
+ol[<span class="s">"FillRate"</span>]   = ol[<span class="s">"PickedQuantity"</span>] / ol[<span class="s">"Quantity"</span>]
+ol[<span class="s">"IsUnmet"</span>]    = ol[<span class="s">"UnmetUnits"</span>] &gt; 0</pre>
+  </div>
+  <div class="out">
+    <div class="out-bar">Result · cleaning ledger</div>
+    <pre>ordered_units    139,778,604
+received_units   139,418,326
+unmet_lines            3,147
+unmet_units          360,276
+fill_rate             96.13%</pre>
+  </div>
+  <ul class="why">
+    <li>السطران الأولان: يحوّلان كراتين الشراء إلى حبات — الوحدة نفسها التي تُباع — فيصير رقم الشراء ورقم البيع من نفس النوع، وقابلَين للقسمة.</li>
+    <li>السطر <code>UnmetUnits</code>: النقص = المطلوب − المنتقى. من هذا العمود يبدأ كل سؤال خدمة في التقرير.</li>
+    <li>السطر <code>FillRate</code>: نسبة ما انتقيناه من المطلوب في السطر؛ رقم بين صفر و1.</li>
+    <li>السطر <code>IsUnmet</code>: يضع علامة نعم/لا مرة واحدة على السطر الناقص، فلا يتكرر شرط «النقص أكبر من صفر» في كل صفحة.</li>
+  </ul>
+
+  <h3>2 · التأخير: الفرق بين وعدٍ وتاريخ وصول</h3>
+  <p>وعد التسليم مكتوب على رأس الطلب، وتاريخ الوصول الحقيقي مكتوب على الفاتورة. التأخير ليس رأيًا ولا تقديرًا: هو طرح تاريخين. لذلك لا يوجد «تأخير» في الشركة قبل أن نجمع الوعد بالوصول في صف واحد.</p>
+  <div class="ex">
+    <div class="ex-bar"><span class="ex-tag">مثال</span>وعدٌ واحد وأربع حالات وصول · افتراضي</div>
+    <div class="ex-in">
+      <p>وُعد العميل بالتسليم يوم 10. ماذا يعني كل تاريخ وصول؟</p>
+      <table>
+        <thead><tr><th>تاريخ الوعد</th><th>تاريخ الوصول</th><th>الفرق</th><th>الحكم</th></tr></thead>
+        <tbody>
+          <tr><td class="xm">10</td><td class="xm">13</td><td class="xm">+3</td><td class="no">متأخرة 3 أيام</td></tr>
+          <tr><td class="xm">10</td><td class="xm">10</td><td class="xm">0</td><td class="ok">في الموعد</td></tr>
+          <tr><td class="xm">10</td><td class="xm">8</td><td class="xm">−2</td><td class="ok">قبل الموعد</td></tr>
+          <tr><td class="xm">10</td><td class="xm">—</td><td class="xm">—</td><td>غير مرصودة</td></tr>
+        </tbody>
+      </table>
+      <p class="ex-res">الفرق الموجب = تأخير، والصفر والسالب = في الموعد. الفاتورة التي لا تحمل تاريخ وصول تُعزل في خانة «غير مرصودة» وتُذكر أسفل النسبة، بدل أن تختفي بصمت أو تُحسب في الموعد خطأً.</p>
+    </div>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="cb-no">C2</span><span class="cb-name">late_days</span><span class="cb-lang">PYTHON</span></div>
+    <pre>inv[<span class="s">"ConfirmedDeliveryDate"</span>] = pd.to_datetime(inv[<span class="s">"ConfirmedDeliveryTime"</span>].dt.date)
+inv[<span class="s">"LateDays"</span>] = (inv[<span class="s">"ConfirmedDeliveryDate"</span>]
+                    - inv[<span class="s">"ExpectedDeliveryDate"</span>]).dt.days
+inv[<span class="s">"IsLate"</span>] = inv[<span class="s">"LateDays"</span>] &gt; 0
+inv[<span class="s">"DeliveryNotObservable"</span>] = inv[<span class="s">"ConfirmedDeliveryTime"</span>].isna()</pre>
+  </div>
+  <div class="out">
+    <div class="out-bar">Result · invoice header</div>
+    <pre>on_time_invoices    65,956
+late_invoices        4,470
+not_observable          84
+late_share           6.35%  (of 70,426 observable)</pre>
+  </div>
+  <ul class="why">
+    <li>السطر الأول: يحذف الساعة والدقيقة من وقت الوصول، لأننا نقارن أيامًا لا لحظات.</li>
+    <li>السطر <code>LateDays</code>: تاريخ الوصول − تاريخ الوعد. الناتج الموجب أيام تأخير، والصفر أو السالب وصول في الموعد.</li>
+    <li>السطر <code>IsLate</code>: يحوّل الفرق إلى إجابة واحدة: متأخرة نعم/لا، بدل رقم يُعاد تفسيره في كل صفحة.</li>
+    <li>السطر الأخير: يضع علامة على الفاتورة التي لا وقت وصول لها، فتخرج من النسبة وتُعرض على حدة — 84 فاتورة.</li>
+  </ul>
+
+  <h3>3 · القيمة والخسارة: الكمية تصبح مالًا</h3>
+  <p>«مليون وحدة في المخزن» جملة لا تقول شيئًا للإدارة. المعلومة المفيدة هي كم رأس مال جالس في الرفوف: الكمية في اليد × آخر سعر اشترينا به. وعلى الجانب الآخر، سطر في فاتورة يبيع بأقل من تكلفته يظل خاسرًا حتى لو كان بيعه كثيرًا — المشكلة في السعر لا في الكمية.</p>
+  <div class="ex">
+    <div class="ex-bar"><span class="ex-tag">مثال</span>صنفان في المخزن · افتراضي</div>
+    <div class="ex-in">
+      <table>
+        <thead><tr><th>الكمية</th><th>آخر تكلفة</th><th>القيمة بالتكلفة</th><th>سعر البيع</th><th>الحكم</th></tr></thead>
+        <tbody>
+          <tr><td class="xm">100</td><td class="xm">50</td><td class="xm">5,000</td><td class="xm">60</td><td class="ok">رابح: +10 للحبة</td></tr>
+          <tr><td class="xm">100</td><td class="xm">50</td><td class="xm">5,000</td><td class="xm">45</td><td class="no">خاسر: −5 للحبة</td></tr>
+        </tbody>
+      </table>
+      <p class="ex-res">الصنفان يحملان في المخزن نفس المال (5,000 لكل منهما)، لكن الثاني يخسر مع كل حبة تُباع. لهذا نفصل «قيمة المخزون» عن «ربح السطر» — رقمان لسؤالين مختلفين.</p>
+    </div>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="cb-no">C3</span><span class="cb-name">value_and_loss</span><span class="cb-lang">PYTHON</span></div>
+    <pre>h[<span class="s">"StockValueAtCost"</span>] = h[<span class="s">"QuantityOnHand"</span>] * h[<span class="s">"LastCostPrice"</span>]
+h[<span class="s">"IsNegativeMarginItem"</span>] = (h[<span class="s">"UnitPrice"</span>] - h[<span class="s">"LastCostPrice"</span>]) &lt; 0
+
+il[<span class="s">"BilledNet"</span>] = il[<span class="s">"ExtendedPrice"</span>] - il[<span class="s">"TaxAmount"</span>]
+il[<span class="s">"IsLossLine"</span>] = il[<span class="s">"LineProfit"</span>] &lt; 0</pre>
+  </div>
+  <div class="out">
+    <div class="out-bar">Result · money view</div>
+    <pre>stock_value_at_cost     475,279,296.35
+negative_margin_items                 4
+loss_lines                        4,626
+loss_lines_net_profit        -320,493.55</pre>
+  </div>
+  <ul class="why">
+    <li>السطر <code>StockValueAtCost</code>: الكمية في اليد × آخر تكلفة = رأس المال المحتجز في هذا الصنف. مجموع العمود كله هو 475,279,296.35.</li>
+    <li>السطر <code>IsNegativeMarginItem</code>: إذا كان سعر البيع أقل من التكلفة، فالصنف يُوسم خاسرًا — 4 أصناف فقط، وهذا سبب التركيز عليها بالاسم.</li>
+    <li>السطر <code>BilledNet</code>: ما دُفع فعلًا = السعر الممتد − الضريبة، حتى نقارن «صافيًا بصافي».</li>
+    <li>السطر <code>IsLossLine</code>: كل سطر فاتورة ربحه سالب يُوسم؛ 4,626 سطرًا صافيها −320,493.55.</li>
+  </ul>
+
+  <h3>4 · المطابقة: الرقم الذي جعل كل شيء قابلًا للدفاع</h3>
+  <p>هذه ليست قاعدة تنظيف، بل اختبار قبول نجريه على المشروع كله: كل جنيه طُلب من السوق لا بد أن يكون إما فُوتر أو سُجل نقصًا صريحًا. لا ثالث. إن ظهر جنيه واحد بلا جواب، كان معناه أن سطرًا ضاع أو تكرر — ونوقف العرض حتى نعرف من أين.</p>
+  <div class="ex">
+    <div class="ex-bar"><span class="ex-tag">مثال</span>فاتورة واحدة صغيرة · افتراضي</div>
+    <div class="ex-in">
+      <p>طلب السوق بـ 1,000 جنيه، فُوتر 900، والناقص 100.</p>
+      <table>
+        <thead><tr><th>المطلوب</th><th>المفوتر</th><th>الناقص</th><th>المفوتر + الناقص</th><th>الفرق</th></tr></thead>
+        <tbody><tr><td class="xm">1,000</td><td class="xm">900</td><td class="xm">100</td><td class="xm">1,000</td><td class="xm">0</td></tr></tbody>
+      </table>
+      <p class="ex-res">1,000 − 900 − 100 = 0. الفرق صفر يعني أن السطر لم يضَع: إما بيع أو سُجل نقصه صراحة. الاختبار نفسه على الأربعة أعوام كلها يعطي 0.00.</p>
+    </div>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="cb-no">C4</span><span class="cb-name">reconciliation_gate</span><span class="cb-lang">T-SQL</span></div>
+    <pre><span class="k">SELECT</span> o.ordered_net, i.billed_net, o.unmet_net,
+       <span class="f">CAST</span>(o.ordered_net - i.billed_net - o.unmet_net <span class="k">AS</span> decimal(12,2)) <span class="k">AS</span> residual
+<span class="k">FROM</span> (<span class="k">SELECT</span> SUM(LineValueNet) <span class="k">AS</span> ordered_net,
+             SUM(UnmetRevenueNet) <span class="k">AS</span> unmet_net
+      <span class="k">FROM</span> gold.vw_OrderLine) o
+<span class="k">CROSS JOIN</span> (<span class="k">SELECT</span> SUM(BilledNet) <span class="k">AS</span> billed_net
+            <span class="k">FROM</span> gold.vw_InvoiceLine) i;</pre>
+  </div>
+  <div class="out good">
+    <div class="out-bar">Result · residual must be zero</div>
+    <pre>ordered_net   177,634,276.40
+billed_net    172,261,341.20
+unmet_net       5,372,935.20
+residual                  0.00</pre>
+  </div>
+  <ul class="why">
+    <li>الاستعلامان الفرعيان يجمعان من مصدرين مستقلين: الطلب والنقص من أسطر الطلب، والمفوتر من أسطر الفواتير. لا جدول وسيط يمكن أن يخفي الفرق.</li>
+    <li><code>CROSS JOIN</code>: لا يربط الجدولين ببعضهما، بل يضع النتيجتين في سطر واحد لنطرح إحداهما من الأخرى.</li>
+    <li>سطر <code>residual</code>: المعادلة نفسها — المطلوب − المفوتر − الناقص — مقرّبة لمنزلتين حتى لا يظهر خلاف من كسور عائمة.</li>
+    <li>القاعدة: الرقم يجب أن يكون صفرًا. لو ظهر غيره، نتوقف عن عرض أي مؤشر آخر حتى نجد السطر المفقود أو المكرر.</li>
+  </ul>
+
+  <div class="callout good"><b>لحظة الثقة:</b> 177,634,276.40 = 172,261,341.20 + 5,372,935.20. لا فرق، ولا سطر مجهول. من هنا، أي رقم في العرض قابل للتفسير لدرجته الأخيرة.</div>
+</section>
+
+<section id="s04">
+  <div class="sec-head">
+    <div class="sec-no">04</div>
+    <div class="sec-h">
+      <div class="sec-kicker">STATION 03 · <span class="tname">discovery</span></div>
+      <h2>الاكتشاف: ستة أسئلة، وستة أرقام</h2>
+      <p class="sec-role">بنفس الترتيب الذي نحكي به: كل سؤال، استعلامه، ثم معناه للشركة.</p>
+    </div>
+    <div class="sec-stat"><span class="big">6</span><span class="lbl">أسئلة</span></div>
+  </div>
+
+  <p>بعد التنظيف، لم نعد نحتاج إلى «تحليل بيانات» بالمعنى الغامض. احتجنا ستة أسئلة فقط، كل واحد منها يفتح الذي بعده: كم نشتري مقابل ما نبيع؟ ماذا بقي في المخزن؟ من نشتري منه؟ هل نسلّم في الميعاد؟ هل نكسب؟ هل نحصّل؟</p>
+
+  <h3>السؤال 1 · كم نشتري مقابل ما نبيع؟</h3>
+  <p>السؤال الأول بسيط كما لو كنا نسأله لأول مرة: هل نشتري بقدر ما يطلبه السوق، أم نضاعفه؟ لذلك نقسم وحدات الشراء على وحدات الطلب — قسمة واحدة، وبسط ومقام من الطبقة الذهبية.</p>
+  <div class="ex">
+    <div class="ex-bar"><span class="ex-tag">مثال</span>شهر واحد صغير · افتراضي</div>
+    <div class="ex-in">
+      <p>اشترت الشركة 1,500 وحدة، والسوق طلب 100 وحدة فقط.</p>
+      <table>
+        <thead><tr><th>وحدات مشتراة</th><th>وحدات مطلوبة</th><th>القسمة</th><th>المعنى</th></tr></thead>
+        <tbody><tr><td class="xm">1,500</td><td class="xm">100</td><td class="xm">15</td><td>لكل حبة يطلبها السوق، اشترينا 15</td></tr></tbody>
+      </table>
+      <p class="ex-res">لو كانت القسمة 1 لكنا نشتري بقدر ما نبيع. النتيجة 15 تعني أن 14 من كل 15 حبة مشتراة تذهب للمخزن لا للعميل. القاعدة الحقيقية تعطي 15.01 على أربعة أعوام كاملة.</p>
+    </div>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="cb-no">C5</span><span class="cb-name">purchase_to_demand</span><span class="cb-lang">T-SQL</span></div>
+    <pre><span class="k">SELECT</span>
+    (<span class="k">SELECT</span> SUM(OrderedUnits) <span class="k">FROM</span> gold.vw_PurchaseLine) <span class="k">AS</span> purchased_units,
+    (<span class="k">SELECT</span> SUM(Quantity)     <span class="k">FROM</span> gold.vw_OrderLine)    <span class="k">AS</span> ordered_units,
+    <span class="f">CAST</span>((<span class="k">SELECT</span> SUM(OrderedUnits) <span class="k">FROM</span> gold.vw_PurchaseLine) * 1.0
+         / (<span class="k">SELECT</span> SUM(Quantity) <span class="k">FROM</span> gold.vw_OrderLine) <span class="k">AS</span> decimal(9,2)) <span class="k">AS</span> multiple;</pre>
+  </div>
+  <div class="out">
+    <div class="out-bar">Result · four years, one number</div>
+    <pre>purchased_units   139,778,604
+ordered_units       9,310,904
+multiple                15.01</pre>
+  </div>
+  <ul class="why">
+    <li>البسط: وحدات الشراء كلها بعد تحويل الكراتين إلى حبات — لا عدد أوامر ولا قيمة مالية.</li>
+    <li>المقام: الوحدات التي طلبها السوق فعلًا، بما فيها ما لم نستطع توريده.</li>
+    <li>سطر <code>multiple</code>: القسمة نفسها. الناتج 15.01 يعني: لكل وحدة طلبها السوق، اشترت الشركة خمسة عشر — وهذا يتكرر في الأربعة أعوام، فالمشكلة ليست سنة شاذة.</li>
+  </ul>
+
+  <h3>السؤال 2 · ماذا بقي في المخزن؟</h3>
+  <div class="kv">
+    <div><span class="v">30,343,296</span><span class="l">وحدة في اليد (لقطة 2016-05-31)</span></div>
+    <div><span class="v">475,279,296.35</span><span class="l">قيمة بالتكلفة</span></div>
+    <div><span class="v">11.15</span><span class="l">سنة تغطية</span></div>
+    <div><span class="v">2.7M</span><span class="l">وحدة الطلب السنوي</span></div>
+  </div>
+  <p>التغطية = الوحدات في اليد ÷ الطلب السنوي، والطلب السنوي = 9,310,904 ÷ 3.42 سنة. النتيجة أن المخزن يحمل بضاعة تكفي حتى منتصف 2027، مع أن كل صنف من الـ227 تحرّك خلال آخر اثني عشر شهرًا — إذن المشكلة ليست صنفًا راكدًا، بل كمية راكدة.</p>
+  <div class="ex">
+    <div class="ex-bar"><span class="ex-tag">مثال</span>مخزن صغير · افتراضي</div>
+    <div class="ex-in">
+      <p>مخزن فيه 300 وحدة، والسوق يطلب منه 100 وحدة في السنة.</p>
+      <table>
+        <thead><tr><th>وحدات في اليد</th><th>طلب سنوي</th><th>سنوات التغطية</th><th>المعنى</th></tr></thead>
+        <tbody><tr><td class="xm">300</td><td class="xm">100</td><td class="xm">3</td><td>البضاعة تكفي ثلاث سنوات بلا شراء جديد</td></tr></tbody>
+      </table>
+      <p class="ex-res">التغطية 1 تعني سنة كاملة بلا شراء جديد. على القاعدة الحقيقية: اليد 30.3 مليون وحدة، والطلب السنوي نحو 2.7 مليون — فتغطي البضاعة أحد عشر عامًا، وليس سنة.</p>
+    </div>
+  </div>
+
+  <h3>السؤال 3 · من نشتري منه؟</h3>
+  <p>هنا نقلب السؤال من الكمية إلى الجهة: من يورد لنا؟ الحساب هو «كم يبيع لنا كل مورد ÷ إجمالي ما اشتريناه من الجميع». فإذا كانت الإجابة «مورّد واحد يأكل كل شيء»، صار كل انقطاع عنده حدثًا على مستوى الشركة.</p>
+  <div class="ex">
+    <div class="ex-bar"><span class="ex-tag">مثال</span>ثلاثة موردين فقط · افتراضي</div>
+    <div class="ex-in">
+      <table>
+        <thead><tr><th>المورد</th><th>قيمة الشراء</th><th>نصيبه من الإجمالي</th></tr></thead>
+        <tbody>
+          <tr><td>الأول</td><td class="xm">700,000</td><td class="xm">70%</td></tr>
+          <tr><td>الثاني</td><td class="xm">250,000</td><td class="xm">25%</td></tr>
+          <tr><td>الثالث</td><td class="xm">50,000</td><td class="xm">5%</td></tr>
+        </tbody>
+      </table>
+      <p class="ex-res">الإجمالي مليون. الأول والثاني معًا 95%: لو توقف أحدهما، توقف 95% من الشراء. هذا بالضبط ما وجدناه في السبعة الحقيقيين، لكن بنسبة 99.98%.</p>
+    </div>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="cb-no">C6</span><span class="cb-name">supplier_share</span><span class="cb-lang">T-SQL</span></div>
+    <pre><span class="k">SELECT</span> TOP 3 SupplierName,
+       SUM(OrderedValueNet) <span class="k">AS</span> ordered_value,
+       <span class="f">CAST</span>(100.0 * SUM(OrderedValueNet)
+            / SUM(SUM(OrderedValueNet)) <span class="k">OVER</span> () <span class="k">AS</span> decimal(6,2)) <span class="k">AS</span> pct
+<span class="k">FROM</span> gold.vw_PurchaseLine
+<span class="k">GROUP BY</span> SupplierName
+<span class="k">ORDER BY</span> SUM(OrderedValueNet) <span class="k">DESC</span>;</pre>
+  </div>
+  <div class="out">
+    <div class="out-bar">Result · value share</div>
+    <pre>Fabrikam, Inc.            679,696,728.00   71.80%
+Litware, Inc.             266,856,976.50   28.19%
+Northwind Electric Cars        78,816.50    0.01%</pre>
+  </div>
+  <ul class="why">
+    <li><code>GROUP BY SupplierName</code>: يجمع مشتريات كل مورد في سطر واحد — مورد واحد، رقم واحد.</li>
+    <li><code>SUM(OrderedValueNet)</code>: قيمة ما اشتريناه من هذا المورد بالجنيه، بعد الخصم.</li>
+    <li><code>SUM(SUM(...)) OVER ()</code>: المقام. الـ <code>SUM</code> الداخلية تجمع مشتريات المورد الواحد، والـ <code>OVER ()</code> تجمع فوق الجميع لتعطي الإجمالي الكلي — فنقسم نصيب كل مورد على الكل.</li>
+    <li><code>TOP 3</code>: نعرض الثلاثة الكبار فقط؛ هم الذين يصنعون القرار. النتيجة الحقيقية: 71.80% + 28.19% لمورّدَين، أي 99.98% من قيمة الشراء.</li>
+  </ul>
+  <p>سبعة موردين فقط، وأعلى اثنين يمثّلان 99.98% من قيمة الشراء. في المقابل، 663 عميلًا وأعلى عميل لا يتجاوز 0.22% وأعلى عشرة 2.09%: الطلب موزّع، والتوريد مركّز. هذا عدم تماثل يجعل أي انقطاع عند المورد الأول حدثًا على مستوى الشركة.</p>
+  <p class="small">الشرائح مقرّبة لمنزلتين؛ مجموع أعلى موردَين بالحساب الدقيق 99.98%.</p>
+
+  <h3>السؤال 4 · هل نسلّم في الميعاد؟</h3>
+  <p>لكن قبل النسبة، سؤال أعمق: هل نعدّ الفواتير أم الأسطر؟ الفاتورة الواحدة قد تحمل عشرين سطرًا؛ لو عدّينا الأسطر لحُسبت الفاتورة المتأخرة عشرين مرة، وانخفض الرقم بلا سبب إلا لأن فاتورتها كبيرة. لذلك القرار: العدّ على مستوى الفاتورة، مرة واحدة.</p>
+  <div class="ex">
+    <div class="ex-bar"><span class="ex-tag">مثال</span>فاتورتان فقط · افتراضي</div>
+    <div class="ex-in">
+      <p>فاتورة 1001 فيها 3 أسطر كلها متأخرة، وفاتورة 1002 فيها 5 أسطر كلها في الموعد.</p>
+      <table>
+        <thead><tr><th>الفاتورة</th><th>أسطرها</th><th>أسطر متأخرة</th><th>تُعد متأخرة؟</th></tr></thead>
+        <tbody>
+          <tr><td class="xm">1001</td><td class="xm">3</td><td class="xm">3</td><td class="no">نعم — مرة واحدة</td></tr>
+          <tr><td class="xm">1002</td><td class="xm">5</td><td class="xm">0</td><td class="ok">لا</td></tr>
+        </tbody>
+      </table>
+      <p class="ex-res">بعدّ الفواتير: فاتورة من فاتورتين = 50%. بعدّ الأسطر: 3 من 8 = 37.5%. نفس البيانات، رقمان مختلفان — والفرق كله في الحبيبة: نحن نقيس «هل وصلت الفاتورة في الموعد؟» لا «كم سطرًا تأخر؟». <code>DISTINCT</code> هو الذي يمنع تكرار الفاتورة.</p>
+    </div>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="cb-no">C7</span><span class="cb-name">on_time_delivery</span><span class="cb-lang">T-SQL</span></div>
+    <pre><span class="k">SELECT</span>
+    COUNT(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> DeliveryNotObservable = 0 <span class="k">THEN</span> InvoiceID <span class="k">END</span>) <span class="k">AS</span> observable,
+    COUNT(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> IsLate = 1 <span class="k">THEN</span> InvoiceID <span class="k">END</span>) <span class="k">AS</span> late,
+    <span class="f">CAST</span>(100.0 *
+        (COUNT(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> DeliveryNotObservable = 0 <span class="k">THEN</span> InvoiceID <span class="k">END</span>)
+       - COUNT(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> IsLate = 1 <span class="k">THEN</span> InvoiceID <span class="k">END</span>))
+        / COUNT(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> DeliveryNotObservable = 0 <span class="k">THEN</span> InvoiceID <span class="k">END</span>)
+        <span class="k">AS</span> decimal(6,2)) <span class="k">AS</span> ontime_pct
+<span class="k">FROM</span> gold.vw_InvoiceLine;</pre>
+  </div>
+  <div class="out">
+    <div class="out-bar">Result · per invoice, not per line</div>
+    <pre>observable   70,426
+late          4,470
+ontime_pct    93.65%</pre>
+  </div>
+  <ul class="why">
+    <li><code>DISTINCT InvoiceID</code>: يعد الفاتورة مرة واحدة مهما كان عدد أسطرها. العرض في الذهب سطرًا سطرًا، فبدونها تتكرر الفاتورة بعدد أسطرها.</li>
+    <li><code>CASE WHEN DeliveryNotObservable = 0</code>: يقبل فقط الفواتير التي لها وقت وصول؛ الـ84 التي بلا وقت تخرج من المقام وتُذكر على حدة.</li>
+    <li><code>CASE WHEN IsLate = 1</code>: يعد المتأخرة وحدها. <code>COUNT</code> يتجاهل الخانات الفارغة تلقائيًا، فلا حاجة إلى <code>ELSE</code>.</li>
+    <li>المعادلة النهائية: (70,426 − 4,470) ÷ 70,426 = 93.65%.</li>
+  </ul>
+  <div class="kv">
+    <div><span class="v">4,470</span><span class="l">فاتورة متأخرة</span></div>
+    <div><span class="v">1,475</span><span class="l">تأخير &gt; 30 يومًا</span></div>
+    <div><span class="v">167</span><span class="l">تأخير &gt; سنة</span></div>
+    <div><span class="v">1,114</span><span class="l">أقصى تأخير · يوم</span></div>
+  </div>
+  <p class="small">المتوسط 66.56 يومًا محسوبًا على مستوى سطور الفواتير (ومتوسط الفواتير نفسها 67.51). لا نعرض المتوسط وحده؛ نعرضه بجوار عدد التأخيرات الطويلة.</p>
+
+  <h3>السؤال 5 · هل نكسب؟</h3>
+  <div class="kv">
+    <div><span class="v">49.77%</span><span class="l">هامش إجمالي</span></div>
+    <div><span class="v">85,729,180.90</span><span class="l">ربح إجمالي</span></div>
+    <div><span class="v">4,626</span><span class="l">سطر فاتورة خاسر</span></div>
+    <div><span class="v">−320,493.55</span><span class="l">صافي الأسطر الخاسرة</span></div>
+  </div>
+  <p>الهامش الإجمالي صحّي، لكن داخله شرائح تخسر: 4,626 سطرًا بيعت بأقل من تكلفتها، صافيها سالب 320,493.55. المشكلة ليست في السعر عمومًا، بل في أصناف وصفقات محددة — وهذا ما يجعل القرار ممكنًا: ليس «ارفع السعر»، بل «أصلح هذه الأصناف».</p>
+  <div class="ex">
+    <div class="ex-bar"><span class="ex-tag">مثال</span>بيعتان لحبة واحدة · افتراضي</div>
+    <div class="ex-in">
+      <table>
+        <thead><tr><th>سعر البيع</th><th>التكلفة</th><th>ربح الحبة</th><th>الحكم</th></tr></thead>
+        <tbody>
+          <tr><td class="xm">150</td><td class="xm">100</td><td class="xm">+50</td><td class="ok">رابح: هامش 33%</td></tr>
+          <tr><td class="xm">90</td><td class="xm">100</td><td class="xm">−10</td><td class="no">خاسر: −10 للحبة</td></tr>
+        </tbody>
+      </table>
+      <p class="ex-res">الهامش الكلي يجمع البيعتين فيبدو سليمًا، والويل للتفصيل: صافي الأسطر الخاسرة وحده −320,493.55 موزعة على 4,626 سطرًا. لذلك نقيس الخسارة سطرًا سطرًا لا متوسطًا واحدًا.</p>
+    </div>
+  </div>
+
+  <h3 id="q6">السؤال 6 · هل نحصّل؟ — وهنا صحّحنا رقمًا</h3>
+  <p>الدفتر يقول إن التحصيل شبه مكتمل: 97,063 حركة من 97,147 مسدّدة، أي 99.91%. لكن حساب «الرصيد المفتوح» مرة واحدة كان كافيًا لاكتشاف خطأ يستحق الحكاية: نفس الجدول، نفس العمود، واستعلامان يعطيان رقمين.</p>
+  <div class="ex">
+    <div class="ex-bar"><span class="ex-tag">مثال</span>عميل واحد بثلاث حركات مفتوحة · افتراضي</div>
+    <div class="ex-in">
+      <p>عميل عليه ثلاث حركات غير مسددة. الرصيد في كل حركة مسجّل «رصيده حتى الآن»، لا قيمة الحركة وحدها.</p>
+      <table>
+        <thead><tr><th>الحركة</th><th>التاريخ</th><th>الرصيد المسجل</th><th>رقمها من الأحدث</th><th>نأخذها؟</th></tr></thead>
+        <tbody>
+          <tr><td>الأولى</td><td class="xm">2016-05-30</td><td class="xm">100</td><td class="xm">3</td><td class="no">لا</td></tr>
+          <tr><td>الثانية</td><td class="xm">2016-05-31</td><td class="xm">70</td><td class="xm">2</td><td class="no">لا</td></tr>
+          <tr><td>الثالثة</td><td class="xm">2016-06-01</td><td class="xm">40</td><td class="xm">1</td><td class="ok">نعم — آخر موقف</td></tr>
+        </tbody>
+      </table>
+      <p class="ex-res">الجمع الساذج: 100 + 70 + 40 = 210 — خطأ، لأن كل رقم يشمل الذي قبله. الجمع الصحيح: آخر حركة فقط = 40. على القاعدة الحقيقية كان الفرق 267,011.44 مقابل 113,371.57.</p>
+    </div>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="cb-no">C8</span><span class="cb-name">open_balance_one_row_per_customer</span><span class="cb-lang">T-SQL</span></div>
+    <pre><span class="k">WITH</span> last_open <span class="k">AS</span> (
+    <span class="k">SELECT</span> CustomerID, OutstandingBalance,
+           ROW_NUMBER() <span class="k">OVER</span> (<span class="k">PARTITION BY</span> CustomerID
+                              <span class="k">ORDER BY</span> TransactionDate <span class="k">DESC</span>,
+                                       CustomerTransactionID <span class="k">DESC</span>) <span class="k">AS</span> rn
+    <span class="k">FROM</span> gold.vw_CustomerLedger
+    <span class="k">WHERE</span> IsFinalized = 0
+)
+<span class="k">SELECT</span> SUM(OutstandingBalance) <span class="k">AS</span> open_balance, COUNT(*) <span class="k">AS</span> customers
+<span class="k">FROM</span> last_open
+<span class="k">WHERE</span> rn = 1;</pre>
+  </div>
+  <div class="out bad">
+    <div class="out-bar">Before · sum every open row</div>
+    <pre>open_balance = 267,011.44   (84 rows)</pre>
+  </div>
+  <div class="out good">
+    <div class="out-bar">After · latest row per customer</div>
+    <pre>open_balance = 113,371.57   (39 customers)</pre>
+  </div>
+  <ul class="why">
+    <li><code>WHERE IsFinalized = 0</code>: يأخذ الحركات غير المسددة وحدها — 84 حركة موزعة على 39 عميلًا.</li>
+    <li><code>ROW_NUMBER() OVER (PARTITION BY CustomerID ...)</code>: يعطي كل عميل عداده الخاص من الأحدث للأقدم. الـ <code>PARTITION BY</code> تعني «ابدأ الترقيم من جديد عند كل عميل»؛ لو حذفناها لرقّم الجدول كله كسلسلة واحدة.</li>
+    <li><code>WHERE rn = 1</code>: يأخذ سطرًا واحدًا لكل عميل — آخر موقفه — ثم يجمع عليه. هذا هو الفرق بين 113,371.57 و267,011.44.</li>
+  </ul>
+  <div class="callout danger"><b>الرقم الذي كان سيوقعنا:</b> 267,011.44 ليس رصيدًا؛ هو مجموع أرصدة مكررة. الفرق بين الرقمين ليس خطأً في البيانات، بل في الحبيبة (grain) التي نجمع عليها. هذا هو الدرس الذي نحمله لكل مؤشر بعده: <b>اعرف حبيبة الجدول قبل أن تجمع.</b></div>
+</section>
+
+<section id="s05">
+  <div class="sec-head">
+    <div class="sec-no">05</div>
+    <div class="sec-h">
+      <div class="sec-kicker">STATION 04 · <span class="tname">the model</span></div>
+      <h2>النموذج: كيف نجيب السؤال السابع</h2>
+      <p class="sec-role">بعد ستة أسئلة، السؤال السابع لا يحتاج كودًا جديدًا — يحتاج نموذجًا صحيحًا.</p>
+    </div>
+    <div class="sec-stat"><span class="big">29</span><span class="lbl">علاقة</span></div>
+  </div>
+
+  <p>بنينا النموذج على شكل مجرّة: ست حقائق تشترك في تسعة أبعاد، وبينها جسر واحد يربط الصنف بمجموعة المخزون باتجاهين. لا حقيقة تتصل بحقيقة مباشرة؛ كل ربط يمر عبر بُعد. لذلك لا يمكن أن يظهر «إجمالي طلبات» داخل صفحة مشتريات، ولا أن تصير فلترة مورد ميتة.</p>
+
+  <div class="kv">
+    <div><span class="v">16</span><span class="l">جدولًا في النموذج</span></div>
+    <div><span class="v">6</span><span class="l">حقائق · أسطر</span></div>
+    <div><span class="v">9</span><span class="l">أبعاد مشتركة</span></div>
+    <div><span class="v">29</span><span class="l">علاقة · 25 نشطة + 4 غير نشطة</span></div>
+  </div>
+
+  <div class="tblwrap"><table>
+    <thead><tr><th>الطبقة في النموذج</th><th>المحتوى</th><th>المصدر</th></tr></thead>
+    <tbody>
+      <tr><td>ست حقائق</td><td>أسطر الطلب، أسطر الفواتير، أسطر الشراء، حركات المخزون، دفتر العملاء، دفتر الموردين</td><td class="ref">gold.vw_OrderLine … gold.vw_SupplierLedger</td></tr>
+      <tr><td>تسعة أبعاد</td><td>التاريخ، العميل، المورد، الصنف، الجغرافيا، مجموعة المخزون، الموظف، طريقة الدفع، نوع الحركة</td><td class="ref">gold.vw_ItemMaster · gold.vw_Geography · silver.Customers …</td></tr>
+      <tr><td>جسر واحد</td><td>الصنف ↔ مجموعة المخزون، باتجاهين، لأن كل صنف قد ينتمي لأكثر من مجموعة</td><td class="ref">silver.StockItemStockGroups</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>الأربع علاقات غير النشطة ليست علاقات ناقصة: هي أدوار ثانية. ثلاثة تواريخ وعد (في الطلب والفاتورة والشراء) تجلس على بُعد تاريخ واحد بدل علاقة نشطة واحدة، ودور ثانٍ للموظف: من اختار السطر. تُستدعى عند الحاجة بـ <code>USERELATIONSHIP</code>. الفصل بين «متى طُلب» و«متى وُعد» هو ما يجعل قياس التأخير ممكنًا أصلًا.</p>
+
+  <h3>العرض الذي يقرأه كل سؤال</h3>
+  <p>كل سؤال في القسم السابق كان يعيد نفس الخطوة الأولى: اربط سطر الطلب برأسه، وبرأسه بالعميل. بدل تكرار الربط في كل استعلام، نبنيه مرة واحدة في «عرض» — جدول افتراضي محفوظ كتعريف، لا يُنسخ منه شيء.</p>
+  <div class="ex">
+    <div class="ex-bar"><span class="ex-tag">مثال</span>سطر طلب واحد قبل العرض وبعده · افتراضي</div>
+    <div class="ex-in">
+      <table>
+        <thead><tr><th>ما يوجد في جدول الأسطر</th><th>ما يضيفه العرض</th></tr></thead>
+        <tbody>
+          <tr><td>رقم الطلب فقط</td><td class="ok">تاريخ الطلب + تاريخ الوعد</td></tr>
+          <tr><td>رقم العميل فقط</td><td class="ok">اسم العميل</td></tr>
+          <tr><td>الكمية والمنتقى</td><td class="ok">النقص ونسبة التعبئة جاهزين للحساب</td></tr>
+        </tbody>
+      </table>
+      <p class="ex-res">كل صفحة في باور بي آي تقرأ هذا العرض بدل أن تعيد الربط بنفسها. تغيير تعريف واحد — مثل «النقص» — يتم هنا مرة واحدة فيتغير في السبع صفحات.</p>
+    </div>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="cb-no">C9</span><span class="cb-name">gold.vw_OrderLine</span><span class="cb-lang">T-SQL</span></div>
+    <pre><span class="k">CREATE VIEW</span> gold.vw_OrderLine
+<span class="k">AS</span>
+<span class="k">SELECT</span> l.OrderLineID, l.OrderID, o.OrderDate, o.ExpectedDeliveryDate,
+       o.CustomerID, c.CustomerName, l.StockItemID, l.ItemName,
+       l.Quantity, l.PickedQuantity, l.UnmetUnits, l.FillRate,
+       l.UnitPrice, l.LineValueNet, l.UnmetRevenueNet, l.IsUnmet
+<span class="k">FROM</span> silver.OrderLines <span class="k">AS</span> l
+<span class="k">JOIN</span> silver.Orders    <span class="k">AS</span> o <span class="k">ON</span> o.OrderID    = l.OrderID
+<span class="k">JOIN</span> silver.Customers <span class="k">AS</span> c <span class="k">ON</span> c.CustomerID = o.CustomerID;</pre>
+  </div>
+  <ul class="why">
+    <li>سطر <code>SELECT</code>: يسرد الأعمدة التي تحتاجها التقارير مرة واحدة، فلا نعيد اختيارها في كل استعلام.</li>
+    <li><code>JOIN silver.Orders</code>: يربط السطر برأس طلبه، فيأتي تاريخ الطلب وتاريخ الوعد — وهما ليسا في السطر أصلًا.</li>
+    <li><code>JOIN silver.Customers</code>: يعطي الاسم بدل الرقم، فيصير التقرير مقروءًا بلا جدول إضافي.</li>
+    <li>بلا <code>GROUP BY</code>: العرض يبقى سطرًا سطرًا. التجميع يأتي بعد ذلك على قدر السؤال — فاتورة أو شهر أو مورد — فلا يتضاعف رقم ولا يضيع.</li>
+  </ul>
+
+  <div class="callout good"><b>قاعدة النموذج:</b> تعريف واحد لكل مؤشر. لو تغيّر تعريف «النقص» مثلًا، يتغيّر في العرض مرة واحدة، فتتغير سبع صفحات في اللحظة نفسها — بلا سبع نسخ من المعادلة.</div>
+</section>
+
+<section id="s06">
+  <div class="sec-head">
+    <div class="sec-no">06</div>
+    <div class="sec-h">
+      <div class="sec-kicker">STATION 05 · <span class="tname">kpi dictionary</span></div>
+      <h2>معاني المؤشرات: اثنا عشر مؤشرًا</h2>
+      <p class="sec-role">لكل مؤشر: السؤال الذي يجيبه، معادلته، قيمته، ولماذا يهم. هذا هو الجزء الذي يُسأل عنه الحكم أولًا.</p>
+    </div>
+    <div class="sec-stat"><span class="big">12</span><span class="lbl">مؤشرًا</span></div>
+  </div>
+
+  <div class="tblwrap"><table>
+    <thead><tr><th>المؤشر</th><th>السؤال</th><th>المعادلة</th><th>القيمة</th><th>لماذا يهم</th></tr></thead>
+    <tbody>
+      <tr><td>شراء إلى طلب</td><td>كم نشتري مقابل ما نبيع؟</td><td class="ref">purchased units / ordered units</td><td class="num">15.01×</td><td>رأس المال يتحول إلى بضاعة أسرع من تحولها إلى بيع</td></tr>
+      <tr><td>تغطية المخزون</td><td>كم سنة تكفي البضاعة؟</td><td class="ref">on hand / annual demand</td><td class="num">11.15</td><td>مقياس العمر الاقتصادي للمخزون</td></tr>
+      <tr><td>قيمة المخزون</td><td>كم رأس مال محتجز؟</td><td class="ref">SUM(QuantityOnHand × LastCostPrice)</td><td class="num">475,279,296.35</td><td>الرقم الذي يمكن الإفراج عنه، لا الوحدات</td></tr>
+      <tr><td>نسبة التوريد المستلم</td><td>هل يصل ما نطلبه؟</td><td class="ref">ReceivedUnits / OrderedUnits</td><td class="num">99.74%</td><td>يبرّئ الاستلام ويوجّه الاتهام للكمية المشتراة</td></tr>
+      <tr><td>تركيز الموردين</td><td>على من نعتمد؟</td><td class="ref">top-2 value / total purchase value</td><td class="num">99.98%</td><td>خطر انقطاع في نقطة واحدة</td></tr>
+      <tr><td>التعبئة</td><td>كم من الطلب وصل؟</td><td class="ref">PickedQuantity / Quantity</td><td class="num">96.13%</td><td>خدمة العميل بالوحدات، لا بالفواتير</td></tr>
+      <tr><td>أسطر النقص</td><td>أين ينكسر الوعد؟</td><td class="ref">COUNT(*) WHERE UnmetUnits &gt; 0</td><td class="num">3,147</td><td>1.36% من الأسطر تحمل 5.37 مليون قيمة</td></tr>
+      <tr><td>الالتزام بالموعد</td><td>هل نسلم في الوقت؟</td><td class="ref">(observable − late) / observable</td><td class="num">93.65%</td><td>مقياس الثقة اليومية عند العميل</td></tr>
+      <tr><td>التأخير الطويل</td><td>هل التأخير استثناء أم نمط؟</td><td class="ref">COUNT WHERE LateDays &gt; 30</td><td class="num">1,475</td><td>يفصل بين تعثر عابر وتأخير مزمن</td></tr>
+      <tr><td>هامش الربح</td><td>هل نكسب على البيع؟</td><td class="ref">LineProfit / BilledNet</td><td class="num">49.77%</td><td>يُظهر أن المشكلة ليست السعر عمومًا</td></tr>
+      <tr><td>الأسطر الخاسرة</td><td>أين نخسر؟</td><td class="ref">COUNT WHERE LineProfit &lt; 0</td><td class="num">4,626</td><td>تحدد الأصناف والصفقات التي تحتاج قرارًا</td></tr>
+      <tr><td>التحصيل</td><td>هل يعود المال؟</td><td class="ref">settled rows / all ledger rows</td><td class="num">99.91%</td><td>يبرّئ التحصيل من مشكلة الشراء</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>ثلاث جمل تشرح ثلاثة مؤشرات — تُقال كما هي</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>المؤشر</th><th>الجملة</th><th>لماذا تعمل</th></tr></thead>
+    <tbody>
+      <tr><td>التعبئة 96.13%</td><td>«من كل مائة وحدة طلبها العميل، وصل 96.»</td><td>تحوّل النسبة إلى وحدات يعرفها المستمع</td></tr>
+      <tr><td>الالتزام 93.65%</td><td>«من كل مائة فاتورة، 94 وصلت في الميعاد.»</td><td>تُظهر حجم الاستثناء بلا كسور</td></tr>
+      <tr><td>الشراء 15.01×</td><td>«لكل وحدة طلبناها، اشترينا خمسة عشر.»</td><td>تجعل النسبة ملموسة في جملة واحدة</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout danger"><b>فخ المؤشرات:</b> لا تجمع التعبئة 96.13% والالتزام 93.65% في «مؤشر خدمة» واحد؛ الأول بالوحدات والثاني بالفواتير. ولا تعرض متوسط التأخير 66.56 وحده؛ سطر واحد قديم بتأخير 1,114 يومًا يرفعه ويخفي أن 1,475 سطرًا فقط تجاوزت الثلاثين.</div>
+</section>
+
+<section id="s07">
+  <div class="sec-head">
+    <div class="sec-no">07</div>
+    <div class="sec-h">
+      <div class="sec-kicker">THE OUTCOME · <span class="tname">7 decisions</span></div>
+      <h2>القرارات السبعة</h2>
+      <p class="sec-role">كل قرار يخرج من رقم، وله مالك وهدف وصفحة تثبته.</p>
+    </div>
+    <div class="sec-stat"><span class="big">7</span><span class="lbl">قرارات</span></div>
+  </div>
+
+  <div class="tblwrap"><table>
+    <thead><tr><th>القرار</th><th>الوضع الحالي</th><th>الهدف</th><th>المالك</th><th>الصفحة</th></tr></thead>
+    <tbody>
+      <tr><td>ربط أوامر الشراء بالطلب الفعلي</td><td class="num">15.01×</td><td>3 – 4× من الطلب السنوي</td><td>التخطيط والمشتريات</td><td class="num">04 · 05</td></tr>
+      <tr><td>وقف نزيف التعبئة</td><td class="num">94.50% (2016)</td><td>97%+ مع إبقاء النقص تحت 1% من الأسطر</td><td>العمليات والمخزون</td><td class="num">02</td></tr>
+      <tr><td>تقصير التأخير الطويل</td><td>1,475 سطرًا أكثر من 30 يومًا</td><td>خفض النصف خلال دورة واحدة</td><td>التوزيع</td><td class="num">03</td></tr>
+      <tr><td>تنويع مصدر التوريد</td><td>99.98% لموردين</td><td>مورد ثالث ≥ 10% من القيمة</td><td>المشتريات</td><td class="num">04</td></tr>
+      <tr><td>الإفراج عن رأس المال المحتجز</td><td>475.3M · 11.15 سنة</td><td>تغطية 3 سنوات أو أقل</td><td>المالية والمخزون</td><td class="num">05</td></tr>
+      <tr><td>إصلاح تسعير الأصناف الخاسرة</td><td class="num">−320,493.55</td><td>هامش غير سالب للأصناف الثمانية عشر</td><td>التسعير</td><td class="num">06</td></tr>
+      <tr><td>إغلاق فجوات البيانات الست</td><td>6 فجوات</td><td>صفر فجوة قبل النشر الآلي</td><td>حوكمة البيانات</td><td class="num">—</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout"><b>أول ثلاثة قرارات فقط:</b> اربط الشراء بالطلب، أوقف نزيف التعبئة، وأضف موردًا ثالثًا. الثلاثة تُغلَق في دورة واحدة، وكلها تُقاس على صفحات موجودة اليوم — لا تحتاج انتظار.</div>
+
+  <div class="callout good"><b>الإفراج عن رأس المال (تقدير حسابي بثبات الطلب):</b> لو نزلت التغطية من 11.15 سنة إلى ثلاث، يُفرَج عن نحو <b>347 مليونًا</b> من قيمة المخزون: 475.3 × (1 − 3 ÷ 11.15) ≈ 347.4. هذا تقدير للترتيب، ليس وعدًا؛ التفصيل في صفحة 05.</div>
+
+  <p>لاحظ أن القرارات السبعة لا تشمل «زيادة المبيعات» ولا «تحسين التحصيل». ليس لأنهما غير مهمين، بل لأن الأرقام تقول إنهما ليسا المشكلة. البيع ينمو ببطء لكنه موجود، والتحصيل 99.91%. القرار الذي يغيّر الصورة هو وقف الشراء الزائد أولًا.</p>
+</section>
+
+<section id="s08">
+  <div class="sec-head">
+    <div class="sec-no">08</div>
+    <div class="sec-h">
+      <div class="sec-kicker">THE STAGE · <span class="tname">7 pages</span></div>
+      <h2>اللوحة كقصة: سبع صفحات، سبعة أسئلة</h2>
+      <p class="sec-role">الصفحة ليست رسمًا؛ هي سؤال له إجابة رقمية. هذه خريطة ما يُقال في كل صفحة.</p>
+    </div>
+    <div class="sec-stat"><span class="big">7</span><span class="lbl">صفحات</span></div>
+  </div>
+
+  <div class="tblwrap"><table>
+    <thead><tr><th>الصفحة</th><th>السؤال الذي تجيبه</th><th>الرقم الذي يثبتها</th><th>الجملة التي تقال</th></tr></thead>
+    <tbody>
+      <tr><td>01 · النظرة العامة</td><td>ما الفجوة في رقم واحد؟</td><td class="num">15.01× · 475.3M</td><td>«بنشتري خمسة عشر ضعف اللي بنبيعه.»</td></tr>
+      <tr><td>02 · الخدمة والنفاد</td><td>كم من الطلب لا يصل؟</td><td class="num">96.13% · 3,147</td><td>«من كل مائة وحدة، أربعة ما بتوصلش.»</td></tr>
+      <tr><td>03 · التسليم في الموعد</td><td>هل نصل في الوقت؟</td><td class="num">93.65% · 1,475</td><td>«من كل مائة فاتورة، ستة متأخرة.»</td></tr>
+      <tr><td>04 · التوريد والموردون</td><td>على من نعتمد؟</td><td class="num">99.98% · 99.74%</td><td>«التوريد بيوصل، لكن من موردين اتنين.»</td></tr>
+      <tr><td>05 · المخزون ورأس المال</td><td>كم رأس مال محتجز؟</td><td class="num">475.3M · 11.15</td><td>«المخزن فيه بضاعة تكفي 2027.»</td></tr>
+      <tr><td>06 · الهامش والتسعير</td><td>هل كل بيع يربح؟</td><td class="num">49.77% · −320,493.55</td><td>«الهامش كويس، لكن فيه أصناف بتخسر.»</td></tr>
+      <tr><td>07 · المال والتحصيل</td><td>هل يعود المال؟</td><td class="num">99.91% · 113,371.57</td><td>«التحصيل مش المشكلة؛ الفلوس محتجزة في المخزون.»</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout"><b>الترتيب والوقت:</b> في عرض خمس دقائق، كل صفحة تأخذ نحو أربعين ثانية. ابدأ بالصفحة 01، ثم 05 (المخزون) لتثبت حجم المشكلة، ثم عد للخدمة 02 والالتزام 03 والموردين 04، وأنهِ بالهامش والتحصيل. وإذا ضاق الوقت، لا تحذف 01 و05 أبدًا.</div>
+
+  <p class="small">الصفحات مبنية في باور بي آي من نفس النموذج (16 جدولًا و29 علاقة). أرقام اللوحة هي أرقام هذا التقرير — لم يتغيّر رقم واحد بعد البناء، وهذا مُوثّق في تقرير الخطة، القسم 16.</p>
+</section>
+
+<section id="s09">
+  <div class="sec-head">
+    <div class="sec-no">09</div>
+    <div class="sec-h">
+      <div class="sec-kicker">CONFESSIONS · <span class="tname">and the ask</span></div>
+      <h2>الاعترافات والخاتمة</h2>
+      <p class="sec-role">ما لا تقوله البيانات، وما نطلبه صراحةً. الاعتراف قبل السؤال أقوى من الدفاع بعده.</p>
+    </div>
+    <div class="sec-stat"><span class="big">6</span><span class="lbl">فجوات</span></div>
+  </div>
+
+  <p>أقوى لحظة في العرض ليست رقمًا كبيرًا؛ هي أن تقول «هذا لا نعرفه». ست فجوات مقيسة، كل واحدة لها أثر على القرار ومعالجة مقترحة:</p>
+
+  <div class="tblwrap"><table>
+    <thead><tr><th>الفجوة</th><th>الحجم</th><th>الأثر</th><th>المعالجة</th></tr></thead>
+    <tbody>
+      <tr><td>فواتير بلا وقت تسليم</td><td>84 فاتورة · 284 سطرًا</td><td>النسبة تُحسب على 70,426 لا 70,510</td><td>وسم «غير مرصود» أسفل الرسم</td></tr>
+      <tr><td>سلسلة التبريد</td><td>مركبة واحدة · 4 قراءات</td><td>لا حكم على السلامة ولا ربط بطلب</td><td>خارج النموذج · حد تغطية فقط</td></tr>
+      <tr><td>عروض خاصة بلا ربط</td><td>2 عرض</td><td>لا قياس لأثر الخصم</td><td>ربط بالصنف أو الاستبعاد</td></tr>
+      <tr><td>تأخير قديم متطرف</td><td>167 سطرًا أكثر من سنة</td><td>سطر واحد يرفع المتوسط ويشوّه الشهر</td><td>وسيط بجوار المتوسط وتفصيل الشريحة</td></tr>
+      <tr><td>المهلة الفعلية</td><td>1–3 أيام مقابل 12</td><td>«أداء المورد» يبدو مثاليًا زورًا</td><td>توثيق طريقة الحساب قبل النشر</td></tr>
+      <tr><td>سنة 2016 جزئية</td><td>5 أشهر</td><td>مقارنة سنوية مضللة</td><td>مقارنة شهرية أو نافذة متحركة</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>ما لا ندّعيه</h3>
+  <ul>
+    <li><b>لا سلسلة زمنية للمخزون.</b> صافي حركة الدفتر 130,467,680 وحدة مقابل 30,343,296 في اليد؛ الفرق يعني أن الحركات لا تُعيد بناء الرصيد، فلا نرسم تاريخ مخزون لم يُرصد.</li>
+    <li><b>لا بيانات لحظية.</b> النافذة تنتهي في 31 مايو 2016؛ كل ما بعدها خارج المشروع.</li>
+    <li><b>لا تاريخ تكلفة.</b> التقييم على آخر تكلفة شراء فقط؛ لا نستطيع قياس أثر تغير التكلفة عبر الزمن.</li>
+  </ul>
+
+  <h3>الخاتمة — ما نطلبه</h3>
+  <div class="pocket">
+    <div class="pk">THE ASK · NEXT 90 DAYS</div>
+    <p class="pp">سبعة قرارات، نبدأ بثلاثة: قرار شراء مربوط بالطلب الفعلي، ومورد ثالث لا يقل عن عشرة في المائة، وخطة إفراج عن المخزون تنزل بالتغطية إلى ثلاث سنوات. <span class="gd">مش بنطلب فلوس — بنطلب قرارًا، ومالكًا، وتسعين يومًا.</span></p>
+    <div class="pnums">
+      <div><span class="pv">15.01× → 3–4×</span><span class="pl">شراء مربوط بالطلب</span></div>
+      <div><span class="pv">≥ 10%</span><span class="pl">حصة مورد ثالث من القيمة</span></div>
+      <div><span class="pv">11.15 → 3 سنوات</span><span class="pl">تغطية المخزون</span></div>
+    </div>
+    <p class="pp">الجملة الأخيرة: <b>الشركة لا تحتاج أن تبيع أكثر؛ تحتاج أن تشتري أقل — وأن تعرف، لكل رقم، من أين جاء.</b></p>
+  </div>
+
+  <div class="end-note">مصادر الأرقام: عروض <bdi>gold</bdi> الستة الأساسية، ودفاتر التنظيف في <bdi>silver</bdi>، وتقرير «<bdi>Business Problems and Dashboard Plan (AR)</bdi>» (28 نوفمبر 2026).<br>أُعيد تشغيل كل استعلام في هذا العرض على <bdi>SupplyChainWarehouse</bdi> بتاريخ 4 ديسمبر 2026 · النافذة <bdi>2013-01-01 → 2016-05-31</bdi>.</div>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));})
+                .filter(Boolean);
+  var pb=document.getElementById('pbar');
+  function onScroll(){
+    var y=window.scrollY+130, cur=secs[0];
+    for(var i=0;i<secs.length;i++){ if(secs[i].offsetTop<=y) cur=secs[i]; }
+    links.forEach(function(a){
+      a.classList.toggle('on', a.getAttribute('href')==='#'+cur.id);
+    });
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(pb) pb.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

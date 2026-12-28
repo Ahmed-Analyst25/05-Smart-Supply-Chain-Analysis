@@ -1,0 +1,61 @@
+OrderDate|73595|0|.000000000000
+ExpectedDeliveryDate|73595|0|.000000000000
+CustomerPurchaseOrderNumber|73595|0|.000000000000
+PickingCompletedWhen|73595|3085|4.190000000000
+Comments|73595|73595|100.000000000000
+DeliveryInstructions|73595|73595|100.000000000000
+
+(6 rows affected)
+Quantity|231412|0|.000000000000
+PickedQuantity|231412|0|.000000000000
+PickingCompletedWhen|231412|3147|1.360000000000
+UnitPrice|231412|0|.000000000000
+StockItemID|231412|0|.000000000000
+
+(5 rows affected)
+OrderedOuters|8367|0|.000000000000
+ReceivedOuters|8367|0|.000000000000
+LastReceiptDate|8367|9|.110000000000
+ExpectedUnitPricePerOuter|8367|0|.000000000000
+
+(4 rows affected)
+StockItems.LeadTimeDays|227|0|.000000000000
+StockItems.Barcode|227|219|96.480000000000
+StockItems.Brand|227|209|92.070000000000
+StockItemHoldings.QuantityOnHand|227|0|.000000000000
+StockItemHoldings.ReorderLevel|227|0|.000000000000
+StockItemHoldings.TargetStockLevel|227|0|.000000000000
+StockItemHoldings.LastCostPrice|227|0|.000000000000
+
+(7 rows affected)
+Stock Receipt|8358|8358|0|8358|0
+Stock Adjustment at Stocktake|44|44|44|44|44
+Stock Issue|228265|0|228265|0|228265
+
+(3 rows affected)
+Customers.DeliveryRun|663|61|602
+Customers.RunPosition|663|61|602
+Suppliers.DeliveryAddressLine1|13|0|4
+Invoices.ConfirmedReceivedBy|70510|84|0
+
+(4 rows affected)
+Orders.Comments|73595|0
+Orders.InternalComments|73595|0
+Orders.DeliveryInstructions|73595|0
+Invoices.Comments|70510|0
+Invoices.InternalComments|70510|0
+Invoices.CreditNoteReason|70510|0
+PurchaseOrders.Comments|2074|0
+StockItems.MarketingComments|227|28
+StockItems.InternalComments|227|0
+
+(9 rows affected)
+Sales.SpecialDeals|2
+Warehouse.ColdRoomTemperatures|4
+Warehouse.StockItemStockGroups|442
+Purchasing.PurchaseOrderLines|8367
+Sales.InvoiceLines|228265
+Sales.OrderLines|231412
+Warehouse.StockItemTransactions|236667
+
+(7 rows affected)

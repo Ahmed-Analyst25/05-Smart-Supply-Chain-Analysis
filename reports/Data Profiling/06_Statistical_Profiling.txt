@@ -1,0 +1,70 @@
+Changed database context to 'WideWorldImporters'.
+Quantity|231412|1.00|360.00|40.240000000000002|55.140000000000001|137.03999999999999
+UnitPrice|231412|.66|1899.00|45.210000000000001|138.94999999999999|307.36000000000001
+PickedQuantity|231412|.00|360.00|38.68|54.380000000000003|140.59
+LineValue (Quantity x UnitPrice)|231412|2.50|18990.00|767.61000000000001|1446.6400000000001|188.46000000000001
+
+(4 rows affected)
+OrderedOuters|8367|1.00|3768.00|1232.29|1006.33
+ReceivedOuters|8367|.00|3768.00|1229.1800000000001|1005.3099999999999
+ExpectedUnitPricePerOuter|8367|4.50|1140.00|89.400000000000006|40.729999999999997
+LinePurchaseValue|8367|30.00|554200.00|113148.7|110105.86
+
+(4 rows affected)
+QuantityOnHand|227|3.00|1034169.00|133670.91|145565.84
+ReorderLevel|227|1.00|240.00|22.460000000000001|40.990000000000002
+TargetStockLevel|227|2.00|500.00|68.329999999999998|87.900000000000006
+LastCostPrice|227|.36|1140.00|22.5|81.280000000000001
+LeadTimeDays|227|2.00|20.00|11.960000000000001|3.1499999999999999
+QuantityPerOuter|227|1.00|36.00|7.79|8.5399999999999991
+
+(6 rows affected)
+1|1|5|57853
+2|5|10|57853
+3|10|60|57853
+4|60|360|57853
+
+(4 rows affected)
+1|.66|13.00|57853
+2|13.00|18.00|57853
+3|18.00|32.00|57853
+4|32.00|1899.00|57853
+
+(4 rows affected)
+Quantity|10.0
+UnitPrice|18.0
+LineValue|240.0
+
+(3 rows affected)
+95887|30269|Air cushion machine (Blue)|10|1899.00|18990.00
+91779|28949|Air cushion machine (Blue)|10|1899.00|18990.00
+87285|27512|Air cushion machine (Blue)|10|1899.00|18990.00
+84864|26737|Air cushion machine (Blue)|10|1899.00|18990.00
+84205|26531|Air cushion machine (Blue)|10|1899.00|18990.00
+83494|26304|Air cushion machine (Blue)|10|1899.00|18990.00
+80818|25463|Air cushion machine (Blue)|10|1899.00|18990.00
+78826|24840|Air cushion machine (Blue)|10|1899.00|18990.00
+72292|22806|Air cushion machine (Blue)|10|1899.00|18990.00
+71784|22644|Air cushion machine (Blue)|10|1899.00|18990.00
+
+(10 rows affected)
+220832|70189|Air cushion machine (Blue)|5|1899.00
+221481|70410|Air cushion machine (Blue)|5|1899.00
+222283|70670|Air cushion machine (Blue)|5|1899.00
+223121|70958|Air cushion machine (Blue)|5|1899.00
+223340|71018|Air cushion machine (Blue)|5|1899.00
+225189|71615|Air cushion machine (Blue)|5|1899.00
+226234|71939|Air cushion machine (Blue)|5|1899.00
+228125|72538|Air cushion machine (Blue)|5|1899.00
+1355|512|Air cushion machine (Blue)|9|1899.00
+2255|757|Air cushion machine (Blue)|9|1899.00
+
+(10 rows affected)
+OrderLines with Quantity <= 0|0
+OrderLines with UnitPrice <= 0|0
+InvoiceLines with negative LineProfit|4626
+StockItemTransactions with negative Quantity|228286
+StockItemHoldings with negative QuantityOnHand|0
+PurchaseOrderLines with zero OrderedOuters|0
+
+(6 rows affected)

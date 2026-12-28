@@ -1,0 +1,228 @@
+Rank,StockItemID,StockItemName,QuantityOnHand,StockValueAtCost,CumValuePct,Class
+1,8,USB food flash drive - dim sum 10 drive variety pack,412277,36486514.5,7.67685754044102,A
+2,15,USB food flash drive - dessert 10 drive variety pack,398290,35248665.0,15.09326832683525,A
+3,72,Ride on toy sedan car (Pink) 1/12 scale,116147,16841315.0,18.636724801656722,A
+4,75,Ride on big wheel monster truck (Black) 1/12 scale,80823,16568715.0,22.122825527533628,A
+5,73,Ride on vintage American toy coupe (Red) 1/12 scale,106477,16503935.0,25.595296372938673,A
+6,71,Ride on toy sedan car (Yellow) 1/12 scale,112020,16242900.0,29.012844775475983,A
+7,170,20 mm Anti static bubble wrap (Blue) 50m,274265,15084575.0,32.18667858558405,A
+8,215,Air cushion machine (Blue),12530,14284200.0,35.192111414175216,A
+9,69,Ride on toy sedan car (Blue) 1/12 scale,96791,14034695.0,38.145047741884454,A
+10,167,10 mm Anti static bubble wrap (Blue) 50m,308519,13883355.0,41.066141740007225,A
+11,67,Ride on toy sedan car (Black) 1/12 scale,93588,13570260.0,43.921359735871015,A
+12,68,Ride on toy sedan car (Red) 1/12 scale,90953,13188185.0,46.69618815808112,A
+13,74,Ride on vintage American toy coupe (Black) 1/12 scale,80341,12452855.0,49.31630123593537,A
+14,70,Ride on toy sedan car (Green) 1/12 scale,83287,12076615.0,51.857252439310884,A
+15,144,Halloween zombie mask (Light Brown) L,379166,7204154.0,53.37302517658888,A
+16,143,Halloween zombie mask (Light Brown) M,378187,7185553.0,54.88488421509169,A
+17,172,32 mm Anti static bubble wrap (Blue) 20m,291347,6700981.0,56.29478804457921,A
+18,142,Halloween zombie mask (Light Brown) S,323812,6152428.0,57.58927489625753,A
+19,155,Large sized bubblewrap roll 50m,440171,5722223.0,58.793245497111585,A
+20,147,Halloween skull mask (Gray) M,354456,5316840.0,59.91192246049537,A
+21,146,Halloween skull mask (Gray) S,327221,4908315.0,60.94464470143756,A
+22,173,32 mm Anti static bubble wrap (Blue) 50m,103958,4886026.0,61.97267727881326,A
+23,145,Halloween zombie mask (Light Brown) XL,248519,4721861.0,62.96616911324881,A
+24,176,Bubblewrap dispenser (Red) 1.5m,41251,4537610.0,63.92089405810702,A
+25,97,"""The Gu"" red shirt XML tag t-shirt (Black) 3XL",525771,4206168.0,64.80588274419162,A
+26,148,Halloween skull mask (Gray) L,274041,4110615.0,65.67076683057373,A
+27,164,32 mm Double sided bubble wrap 50m,68906,4065454.0,66.52614892510665,A
+28,160,20 mm Double sided bubble wrap 20m,250461,3756915.0,67.31661361162928,A
+29,149,Halloween skull mask (Gray) XL,229551,3443265.0,68.04108552244956,A
+30,166,10 mm Anti static bubble wrap (Blue) 20m,149668,3442364.0,68.76536786052662,A
+31,64,RC vintage American toy coupe with remote control (Red) 1/50 scale,213248,3198720.0,69.43838686736433,A
+32,165,10 mm Anti static bubble wrap (Blue) 10m,187313,3184321.0,70.10837628715488,A
+33,161,20 mm Double sided bubble wrap 50m,188962,3023392.0,70.74450582682108,A
+34,96,"""The Gu"" red shirt XML tag t-shirt (Black) XXL",402445,3018337.5,71.37957188654215,A
+35,205,Tape dispenser (Blue),169152,2875584.0,71.98460223860748,A
+36,3,Office cube periscope (Black),253190,2848387.5,72.5839103763435,A
+37,219,Void fill 400 L bag (White) 400L,108124,2811224.0,73.17539921702924,A
+38,66,RC big wheel monster truck with remote control (Black) 1/50 scale,172525,2674137.5,73.73804470159727,A
+39,162,32 mm Double sided bubble wrap 10m,269785,2670871.5,74.3000030112715,A
+40,10,USB food flash drive - chocolate bar,222572,2670864.0,74.86195974292622,A
+41,4,USB food flash drive - sushi roll,208109,2497308.0,75.38739984081782,A
+42,7,USB food flash drive - pizza slice,205295,2463540.0,75.90573506368978,A
+43,65,RC vintage American toy coupe with remote control (Black) 1/50 scale,164183,2462745.0,76.42390301649418,A
+44,11,USB food flash drive - cookie,203148,2437776.0,76.93681742676229,A
+45,12,USB food flash drive - donut,200406,2404872.0,77.44280874985772,A
+46,5,USB food flash drive - hamburger,199064,2388768.0,77.94541174947184,A
+47,59,RC toy sedan car with remote control (Red) 1/50 scale,190946,2386825.0,78.44760593683284,A
+48,63,RC toy sedan car with remote control (Pink) 1/50 scale,190886,2386075.0,78.94964232224335,A
+49,13,USB food flash drive - shrimp cocktail,197453,2369436.0,79.44817781878118,A
+50,6,USB food flash drive - hot dog,196995,2363940.0,79.9455569426257,A
+51,9,USB food flash drive - banana,192749,2312988.0,80.43221563316051,B
+52,14,USB food flash drive - fortune cookie,192358,2308296.0,80.91788711469295,B
+53,62,RC toy sedan car with remote control (Yellow) 1/50 scale,180856,2260700.0,81.39354427404356,B
+54,99,"""The Gu"" red shirt XML tag t-shirt (Black) 5XL",282132,2257056.0,81.86843472631732,B
+55,100,"""The Gu"" red shirt XML tag t-shirt (Black) 6XL",277863,2222904.0,82.33613950897274,B
+56,58,RC toy sedan car with remote control (Black) 1/50 scale,174043,2175537.5,82.7938782568432,B
+57,60,RC toy sedan car with remote control (Blue) 1/50 scale,165484,2068550.0,83.22910655647371,B
+58,217,Void fill 200 L bag (White) 200L,128916,2062656.0,83.66309474317585,B
+59,171,32 mm Anti static bubble wrap (Blue) 10m,128136,2050176.0,84.09445710542153,B
+60,61,RC toy sedan car with remote control (Green) 1/50 scale,163823,2047787.5,84.52531692105548,B
+61,93,"""The Gu"" red shirt XML tag t-shirt (Black) M",277914,1945398.0,84.93463371960742,B
+62,218,Void fill 300 L bag (White) 300L,107072,1927296.0,85.3401418102819,B
+63,83,"""The Gu"" red shirt XML tag t-shirt (White) XXL",224185,1681387.5,85.6939101130278,B
+64,1,USB missile launcher (Green),175609,1668285.5,86.04492172089961,B
+65,175,Bubblewrap dispenser (Blue) 1.5m,15106,1661660.0,86.39453930634065,B
+66,2,USB rocket launcher (Gray),165538,1572611.0,86.72542075059398,B
+67,163,32 mm Double sided bubble wrap 20m,108019,1512266.0,87.04360544990946,B
+68,158,10 mm Double sided bubble wrap 50m,26193,1466808.0,87.35222566780338,B
+69,169,20 mm Anti static bubble wrap (Blue) 20m,68707,1442847.0,87.65580442898246,B
+70,192,Black and orange fragile despatch tape 48mmx100m,618169,1421788.7,87.9549524690757,B
+71,168,20 mm Anti static bubble wrap (Blue) 10m,112946,1355352.0,88.24012205470855,B
+72,196,Black and orange handle with care despatch tape  48mmx100m,654741,1309482.0,88.51564047304835,B
+73,156,10 mm Double sided bubble wrap 10m,172675,1295062.5,88.78812499108767,B
+74,88,"""The Gu"" red shirt XML tag t-shirt (White) 7XL",148350,1260975.0,89.05343741047642,B
+75,191,Black and orange fragile despatch tape 48mmx75m,686530,1235754.0,89.31344326587349,B
+76,227,White chocolate moon rocks 250g,245352,1165422.0,89.55865108555975,B
+77,94,"""The Gu"" red shirt XML tag t-shirt (Black) L",157255,1100785.0,89.79025911234604,B
+78,154,Medium sized bubblewrap roll 20m,105320,1053200.0,90.01185513137911,B
+79,174,Bubblewrap dispenser (Black) 1.5m,8879,976690.0,90.21735324743437,B
+80,76,"""The Gu"" red shirt XML tag t-shirt (White) 3XS",129929,909503.0,90.40871504395795,B
+81,214,Air cushion film 200mmx200mm 325m,16642,898668.0,90.5977971283032,B
+82,140,Furry animal socks (Pink) L,570360,855540.0,90.77780496928645,B
+83,185,Shipping carton (Brown) 356x356x279mm,723037,759188.85,90.93754027773147,B
+84,138,Furry animal socks (Pink) S,501745,752617.5,91.09589295704653,B
+85,81,"""The Gu"" red shirt XML tag t-shirt (White) L",106773,747411.0,91.25315017522117,B
+86,226,White chocolate snow balls 250g,155856,740316.0,91.40891458694401,B
+87,213,Air cushion film 200mmx100mm 325m,20946,733110.0,91.56316283752636,B
+88,211,Small 9mm replacement blades 9mm,273217,710364.2000000001,91.71262531263423,B
+89,157,10 mm Double sided bubble wrap 20m,46925,656950.0,91.85084930114903,B
+90,92,"""The Gu"" red shirt XML tag t-shirt (Black) S",82253,575771.0,91.97199301694346,B
+91,89,"""The Gu"" red shirt XML tag t-shirt (Black) 3XS",81703,571921.0,92.09232668272527,B
+92,225,Chocolate sharks 250g,119560,567910.0,92.21181642367578,B
+93,189,Clear packaging tape 48mmx75m,324375,551437.5,92.32784030778663,B
+94,120,Dinosaur battery-powered slippers (Green) L,68104,544832.0,92.4424743775187,B
+95,91,"""The Gu"" red shirt XML tag t-shirt (Black) XS",76373,534611.0,92.55495792226927,B
+96,90,"""The Gu"" red shirt XML tag t-shirt (Black) XXS",75663,529641.0,92.66639576609447,B
+97,206,Permanent marker black 5mm nib (Black) 5mm,306414,520903.8,92.77599528031703,B
+98,109,Superhero action jacket (Blue) XS,27052,513988.0,92.88413969223383,B
+99,128,Plush shark slippers (Gray) L,64026,512208.0,92.99190958752142,B
+100,212,Large  replacement blades 18mm,248979,510406.94999999995,93.09930053720505,B
+101,141,Furry animal socks (Pink) XL,328315,492472.5,93.20291803196699,B
+102,130,Furry gorilla with big eyes slippers (Black) S,60311,482488.0,93.30443476196245,B
+103,133,Furry gorilla with big eyes slippers (Black) XL,56220,477870.0,93.404979852748,B
+104,118,Dinosaur battery-powered slippers (Green) S,58218,465744.0,93.50297360159773,B
+105,187,Express post box 5kg (White) 350x280x130mm,1034169,465376.05,93.60088993281055,B
+106,186,Shipping carton (Brown) 457x457x457mm,422709,464979.9,93.69872291303311,B
+107,85,"""The Gu"" red shirt XML tag t-shirt (White) 4XL",56210,449680.0,93.79333675450556,B
+108,197,Black and orange this way up despatch tape 48mmx75m,263108,447283.6,93.88744638718576,B
+109,101,"""The Gu"" red shirt XML tag t-shirt (Black) 7XL",51036,433806.0,93.97872029777507,B
+110,54,IT joke mug - that behavior is by design (White),95786,431037.0,94.06941160356311,B
+111,220,Novelty chilli chocolates 250g,90360,429210.0,94.15971850379971,B
+112,208,Permanent marker red 5mm nib (Red) 5mm,251435,427439.5,94.2496528862318,B
+113,87,"""The Gu"" red shirt XML tag t-shirt (White) 6XL",53392,427136.0,94.3395234114746,B
+114,207,Permanent marker blue 5mm nib (Blue) 5mm,250156,425265.2,94.42900031553205,B
+115,129,Plush shark slippers (Gray) XL,49855,423767.5,94.51816209961446,B
+116,221,Novelty chilli chocolates 500g,48228,421995.0,94.60695094508716,B
+117,194,Black and orange glass with care despatch tape  48mmx100m,204993,409986.0,94.69321306572836,B
+118,115,Superhero action jacket (Blue) 3XL,16909,405816.0,94.77859780752472,B
+119,18,DBA joke mug - daaaaaa-ta (White),89207,401431.5,94.86306003911841,B
+120,119,Dinosaur battery-powered slippers (Green) M,49638,397104.0,94.94661175345766,B
+121,105,Alien officer hoodie (Black) 4XL,23213,394621.0,95.02964103813945,C
+122,159,20 mm Double sided bubble wrap 10m,48746,389968.0,95.11169131952028,C
+123,137,Animal with big feet slippers (Brown) XL,45624,387804.0,95.19328628967324,C
+124,46,Developer joke mug - a foo walks into a bar (White),85243,383593.5,95.27399535967605,C
+125,55,IT joke mug - that behavior is by design (Black),83130,374085.0,95.35270381655033,C
+126,40,"Developer joke mug - (hip, hip, array) (White)",82969,373360.5,95.43125983674041,C
+127,153,Small sized bubblewrap roll 10m,168635,370997.00000000006,95.5093185703838,C
+128,110,Superhero action jacket (Blue) S,19426,369094.0,95.5869769078781,C
+129,123,Ogre battery-powered slippers (Green) M,45839,366712.0,95.66413406637757,C
+130,50,Developer joke mug - old C developers never die (White),81085,364882.5,95.74090629331911,C
+131,29,DBA joke mug - two types of DBAs (Black),80978,364401.0,95.81757721140843,C
+132,31,Developer joke mug - Oct 31 = Dec 25 (Black),79604,358218.0,95.89294721021777,C
+133,41,"Developer joke mug - (hip, hip, array) (Black)",79138,356121.0,95.96787599477348,C
+134,117,Superhero action jacket (Blue) 5XL,14824,355776.0,96.04273219043196,C
+135,223,Chocolate echidnas 250g,74256,352716.0,96.11694455413237,C
+136,126,Plush shark slippers (Gray) S,44071,352568.0,96.19112577824788,C
+137,132,Furry gorilla with big eyes slippers (Black) L,43436,347488.0,96.26423815715195,C
+138,44,Developer joke mug - there are 10 types of people in the world (White),76861,345874.5,96.33701105145983,C
+139,35,Developer joke mug - fun was unexpected at this time (Black),75803,341113.5,96.40878221898588,C
+140,125,Ogre battery-powered slippers (Green) XL,39732,337722.0,96.47983980609173,C
+141,121,Dinosaur battery-powered slippers (Green) XL,39597,336574.5,96.5506559562133,C
+142,134,Animal with big feet slippers (Brown) S,41994,335952.0,96.62134113071596,C
+143,127,Plush shark slippers (Gray) M,41393,331144.0,96.69101468951457,C
+144,222,Chocolate beetles 250g,69336,329346.0,96.76030994443715,C
+145,124,Ogre battery-powered slippers (Green) L,40953,327624.0,96.82924288608137,C
+146,22,DBA joke mug - it depends (White),72747,327361.5,96.89812059704292,C
+147,57,IT joke mug - hardware: part of the computer that can be kicked (Black),72743,327343.5,96.96699452075764,C
+148,224,Chocolate frogs 250g,67488,320568.0,97.03444286165148,C
+149,136,Animal with big feet slippers (Brown) L,39284,314272.0,97.10056650777146,C
+150,122,Ogre battery-powered slippers (Green) S,38905,311240.0,97.16605221320619,C
+151,19,DBA joke mug - daaaaaa-ta (Black),68800,309600.0,97.2311928583758,C
+152,21,DBA joke mug - you might be a DBA if (Black),68683,309073.5,97.29622272657616,C
+153,20,DBA joke mug - you might be a DBA if (White),66722,300249.0,97.35939589702684,C
+154,135,Animal with big feet slippers (Brown) M,37481,299848.0,97.42248469603466,C
+155,131,Furry gorilla with big eyes slippers (Black) M,37392,299136.0,97.4854236883908,C
+156,39,Developer joke mug - inheritance is the OO way to become wealthy (Black),66353,298588.5,97.54824748532306,C
+157,48,Developer joke mug - this code was generated by a tool (White),65779,296005.5,97.61052781233776,C
+158,34,Developer joke mug - fun was unexpected at this time (White),65583,295123.5,97.67262256425867,C
+159,216,Void fill 100 L bag (White) 100L,47902,287412.0,97.73309479652447,C
+160,17,DBA joke mug - mind if I join you? (Black),62428,280926.0,97.79220235752227,C
+161,37,Developer joke mug - when your hammer is C++ (Black),61318,275931.0,97.85025895752969,C
+162,42,Developer joke mug - understanding recursion requires understanding recursion (White),61075,274837.5,97.90808548229327,C
+163,26,DBA joke mug - SELECT caffeine FROM mug (White),61071,274819.5,97.96590821981005,C
+164,33,Developer joke mug - that's a hardware problem (Black),60005,270022.5,98.02272165605136,C
+165,56,IT joke mug - hardware: part of the computer that can be kicked (White),59403,267313.5,98.07896511164745,C
+166,43,Developer joke mug - understanding recursion requires understanding recursion (Black),59174,266283.0,98.13499174736353,C
+167,116,Superhero action jacket (Blue) 4XL,10988,263712.0,98.19047743799328,C
+168,38,Developer joke mug - inheritance is the OO way to become wealthy (White),58431,262939.5,98.245800592614,C
+169,53,IT joke mug - keyboard not found … press F1 to continue (Black),58061,261274.5,98.3007734269046,C
+170,47,Developer joke mug - a foo walks into a bar (Black),57652,259434.0,98.35535901520865,C
+171,24,DBA joke mug - I will get you in order (White),57083,256873.5,98.40940586765367,C
+172,23,DBA joke mug - it depends (Black),56283,253273.5,98.46269527073625,C
+173,104,Alien officer hoodie (Black) 3XL,14596,248132.0,98.51490288884744,C
+174,201,Red and white urgent despatch tape 48mmx75m,153241,245185.6,98.56649057673602,C
+175,45,Developer joke mug - there are 10 types of people in the world (Black),54430,244935.0,98.61802553773285,C
+176,112,Superhero action jacket (Blue) L,11076,243672.0,98.66929476024502,C
+177,28,DBA joke mug - two types of DBAs (White),53851,242329.5,98.72028151726579,C
+178,16,DBA joke mug - mind if I join you? (White),51836,233262.0,98.76936044870493,C
+179,49,Developer joke mug - this code was generated by a tool (Black),51545,231952.5,98.81816385793847,C
+180,52,IT joke mug - keyboard not found … press F1 to continue (White),51289,230800.5,98.86672488337604,C
+181,36,Developer joke mug - when your hammer is C++ (White),49459,222565.5,98.91355324339702,C
+182,30,Developer joke mug - Oct 31 = Dec 25 (White),49248,221616.0,98.96018182614867,C
+183,103,Alien officer hoodie (Black) XXL,13020,221340.0,99.00675233778253,C
+184,27,DBA joke mug - SELECT caffeine FROM mug (Black),47747,214861.5,99.0519597561679,C
+185,51,Developer joke mug - old C developers never die (Black),47656,214452.0,99.0970810146883,C
+186,32,Developer joke mug - that's a hardware problem (White),47512,213804.0,99.14206593232345,C
+187,25,DBA joke mug - I will get you in order (Black),47106,211977.0,99.18666644440718,C
+188,151,Pack of 12 action figures (male),37881,208345.5,99.23050287944653,C
+189,107,Superhero action jacket (Blue) 3XS,10843,206017.0,99.27384939203021,C
+190,182,Shipping carton (Brown) 457x279x279mm,326007,195604.19999999998,99.31500502441358,C
+191,180,Shipping carton (Brown) 279x254x217mm,318572,191143.19999999998,99.3552220507953,C
+192,139,Furry animal socks (Pink) M,126418,189627.0,99.3951200647539,C
+193,111,Superhero action jacket (Blue) M,8498,186956.0,99.43445609336608,C
+194,106,Alien officer hoodie (Black) 5XL,10874,184858.0,99.47335069732203,C
+195,150,Pack of 12 action figures (variety),31743,174586.5,99.51008415096514,C
+196,79,"""The Gu"" red shirt XML tag t-shirt (White) S",24895,174265.0,99.54674996017212,C
+197,152,Pack of 12 action figures (female),31300,172150.0,99.58297076787868,C
+198,113,Superhero action jacket (Blue) XL,7057,155254.0,99.61563661324419,C
+199,210,Packing knife with metal insert blade (Yellow) 18mm,128179,153814.8,99.64799964718682,C
+200,114,Superhero action jacket (Blue) XXL,6971,153362.0,99.68026741083185,C
+201,202,Red and white urgent  heavy despatch tape  48mmx100m,68654,140740.69999999998,99.70987962013295,C
+202,200,Black and yellow heavy despatch tape 48mmx100m,56445,135468.0,99.73838243964148,C
+203,178,Shipping carton (Brown) 500x310x310mm,117043,128747.30000000002,99.76547120639162,C
+204,108,Superhero action jacket (Blue) XXS,6342,120498.0,99.790824298968,C
+205,179,Shipping carton (Brown) 229x229x229mm,214030,117716.50000000001,99.81559215671061,C
+206,102,Alien officer hoodie (Black) XL,6702,113934.0,99.83956416661614,C
+207,198,Black and orange this way up despatch tape  48mmx100m,54862,106980.9,99.86207322619892,C
+208,209,Packing knife with metal insert blade (Yellow) 9mm,104161,93744.90000000001,99.88179739695913,C
+209,190,Clear packaging tape 48mmx100m,50246,90442.8,99.90082679729164,C
+210,195,Black and orange handle with care despatch tape  48mmx75m,59592,77469.6,99.91712660260505,C
+211,188,3 kg Courier post bag (White) 300x190x95mm,208903,75205.08,99.93294994702119,C
+212,183,Shipping carton (Brown) 480x270x320mm,62224,74668.8,99.94866045673062,C
+213,203,Tape dispenser (Black),4253,72301.0,99.96387277516217,C
+214,82,"""The Gu"" red shirt XML tag t-shirt (White) XL",6706,50295.0,99.97445497396322,C
+215,84,"""The Gu"" red shirt XML tag t-shirt (White) 3XL",5439,43512.0,99.98361001192389,C
+216,181,Shipping carton (Brown) 356x229x229mm,64432,36081.920000000006,99.9912017417293,C
+217,177,Shipping carton (Brown) 413x285x187mm,58292,32060.600000000002,99.99794737534857,C
+218,199,Black and yellow heavy despatch tape  48mmx75m,5447,8170.5,99.9996664697974,C
+219,204,Tape dispenser (Red),24,408.0,99.99975231405848,C
+220,95,"""The Gu"" red shirt XML tag t-shirt (Black) XL",48,360.0,99.99982805899472,C
+221,98,"""The Gu"" red shirt XML tag t-shirt (Black) 4XL",25,200.0,99.99987013951485,C
+222,77,"""The Gu"" red shirt XML tag t-shirt (White) XXS",27,189.0,99.99990990560639,C
+223,80,"""The Gu"" red shirt XML tag t-shirt (White) M",20,140.0,99.99993936197048,C
+224,78,"""The Gu"" red shirt XML tag t-shirt (White) XS",16,112.0,99.99996292706176,C
+225,193,Black and orange glass with care despatch tape 48mmx75m,50,80.0,99.9999797592698,C
+226,184,Shipping carton (Brown) 305x305x305mm,38,72.2,99.99999495033758,C
+227,86,"""The Gu"" red shirt XML tag t-shirt (White) 5XL",3,24.0,100.0,C

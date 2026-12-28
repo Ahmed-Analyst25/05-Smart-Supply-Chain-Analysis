@@ -1,0 +1,130 @@
+Changed database context to 'WideWorldImporters'.
+Novelty Items|91
+Computing Novelties|83
+Clothing|74
+Packaging Materials|67
+Mugs|42
+T-Shirts|26
+Furry Footwear|24
+Toys|21
+USB Novelties|14
+Airline Novelties|0
+
+(10 rows affected)
+Brand|1|18|227
+Size|43|163|227
+IsChillerStock|2|227|227
+SupplierID|7|227|227
+
+(4 rows affected)
+Chiller|8|9.2899999999999991
+Dry|219|45.43
+
+(2 rows affected)
+Litware, Inc.|70259|5838043
+Fabrikam, Inc.|77618|2842918
+Graphic Design Institute|44577|244010
+The Phone Company|15856|137217
+A Datum Corporation|1036|127356
+Northwind Electric Cars|18937|104165
+Contoso, Ltd.|3129|17195
+
+(7 rows affected)
+Consolidated Messenger
+Humongous Insurance
+Lucerne Publishing
+Nod Publishers
+Trey Research
+Woodgrove Bank
+
+(6 rows affected)
+Novelty Shop|459
+Supermarket|58
+Computer Store|51
+Gift Store|48
+Corporate|47
+General Retailer|0
+Agent|0
+Wholesaler|0
+
+(8 rows affected)
+Tailspin Toys|201
+Wingtip Toys|201
+
+(2 rows affected)
+United States|663
+
+(1 rows affected)
+Southeast|146
+Mideast|98
+Southwest|93
+Plains|87
+Great Lakes|77
+Far West|76
+Rocky Mountain|43
+New England|33
+External|10
+
+(9 rows affected)
+Delivery Van|70510
+Customer Collect|0
+Chilled Van|0
+Customer Courier to Collect|0
+Road Freight|0
+Air Freight|0
+Refrigerated Road Freight|0
+Refrigerated Air Freight|0
+Post|0
+Courier|0
+
+(10 rows affected)
+Each|220955|8875944
+Packet|5209|28616
+Pair|4212|278988
+Bag|1036|127356
+Block|0|NULL
+Bottle|0|NULL
+Box|0|NULL
+Can|0|NULL
+Carton|0|NULL
+Kg|0|NULL
+Pallet|0|NULL
+Tray|0|NULL
+Tub |0|NULL
+Tube|0|NULL
+
+(14 rows affected)
+Stock Issue|228265|2013-01-01 12:00:00.0000000|2016-05-31 12:00:00.0000000
+Stock Receipt|8358|2013-01-02 07:00:00.0000000|2016-05-31 07:00:00.0000000
+Stock Adjustment at Stocktake|44|2013-01-31 14:00:00.0000000|2016-04-30 14:00:00.0000000
+Customer Contra|0|NULL|NULL
+Customer Credit Note|0|NULL|NULL
+Customer Invoice|0|NULL|NULL
+Customer Payment Received|0|NULL|NULL
+Customer Refund|0|NULL|NULL
+Stock Transfer|0|NULL|NULL
+Supplier Credit Note|0|NULL|NULL
+Supplier Invoice|0|NULL|NULL
+Supplier Payment Issued|0|NULL|NULL
+Supplier Refund|0|NULL|NULL
+
+(13 rows affected)
+Clothing Supplier|74|74
+Novelty Goods Supplier|70|68
+Packaging Supplier|67|67
+Toy Supplier|18|18
+Other Wholesaler|0|0
+Courier Services Supplier|1|0
+Financial Services Supplier|1|0
+Insurance Services Supplier|1|0
+Marketing Services Supplier|1|0
+
+(9 rows affected)
+Orders.Comments|73595|0
+Orders.DeliveryInstructions|73595|0
+Orders.InternalComments|73595|0
+StockItems.MarketingComments|227|28
+StockItems.InternalComments|227|0
+StockItems.Tags|227|227
+
+(6 rows affected)

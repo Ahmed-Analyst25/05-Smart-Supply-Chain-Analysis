@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التسعة أصناف — الشراء مقابل النقص والرصيد</title>
+<style>
+:root{
+  --paper:#f6f4ee; --card:#fffdf7; --ink:#1b2531; --ink2:#4a4438; --muted:#7a7264;
+  --rule:#e2dac9; --rule2:#d3c9b4; --accent:#1f4e8c; --accent-soft:#e8eef7;
+  --red:#b3372f; --red-soft:#f7e9e7; --amber:#a9761c; --green:#2c6b4f;
+  --track:#ece6d6; --mono:"Segoe UI",Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#e9e4d8;font-family:var(--mono);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+bdi{white-space:nowrap}
+.sheet{max-width:1060px;margin:26px auto;background:var(--paper);border:1px solid var(--rule2);box-shadow:0 10px 30px rgba(40,32,16,.10);padding:40px 44px 30px}
+.kick{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:1.4px;color:var(--amber);font-weight:700;direction:ltr;justify-content:flex-start}
+.kick::after{content:"";flex:1;height:1px;background:var(--rule2)}
+h1{font-size:25px;line-height:1.55;margin:10px 0 8px;font-weight:800;letter-spacing:-.2px}
+.sub{margin:0;color:var(--ink2);font-size:13.5px;max-width:860px}
+.sub b{color:var(--accent)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 24px}
+.kpi{background:var(--card);border:1px solid var(--rule);padding:12px 14px 10px;border-top:3px solid var(--accent)}
+.kpi.red{border-top-color:var(--red)}
+.kpi.green{border-top-color:var(--green)}
+.kpi.amber{border-top-color:var(--amber)}
+.kpi .v{display:block;font-size:23px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums;direction:ltr;text-align:center}
+.kpi .l{display:block;font-size:11.3px;color:var(--muted);margin-top:2px}
+
+.chart{border:1px solid var(--rule2);background:var(--card)}
+.chead,.row{display:grid;grid-template-columns:minmax(168px,1.2fr) 1.55fr 1.55fr 78px 54px;gap:14px;align-items:center}
+.chead{padding:9px 16px;background:#f1ecdf;border-bottom:1px solid var(--rule2);font-size:10.6px;color:var(--muted);font-weight:700}
+.chead small{display:block;font-weight:400;font-size:9.6px;color:#9b927f;letter-spacing:0}
+.row{padding:9px 16px;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.row:nth-child(even){background:#fbf8ef}
+.it{min-width:0}
+.it b{display:block;font-size:12.6px;font-weight:700;line-height:1.5}
+.sup{display:inline-block;margin-top:2px;font-size:9.8px;color:var(--muted);border:1px solid var(--rule);padding:0 6px;line-height:1.6}
+.m{display:flex;align-items:center;gap:9px;min-width:0}
+.m .v{flex:0 0 56px;font-size:11.4px;font-weight:700;font-variant-numeric:tabular-nums;text-align:left;direction:ltr;color:var(--accent)}
+.m.red .v{color:var(--red)}
+.bar{position:relative;flex:1 1 auto;height:13px;background:var(--track);min-width:0;overflow:hidden}
+.bar i{position:absolute;top:0;inset-inline-start:0;height:100%;background:var(--accent);min-width:3px}
+.m.red .bar i{background:var(--red)}
+.stk{display:flex;flex-direction:column;gap:3px;align-items:center}
+.stk b{font-size:12.4px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.mini{display:block;width:100%;height:4px;background:var(--track);position:relative;overflow:hidden}
+.mini i{position:absolute;top:0;inset-inline-start:0;height:100%;background:var(--green);min-width:2px}
+.chip{display:inline-block;font-size:10.6px;font-weight:700;color:var(--amber);background:#f6eeda;border:1px solid #e6d8b6;padding:1px 6px;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
+.note{font-size:12px;color:var(--ink2);background:var(--card);border:1px solid var(--rule);padding:11px 13px;line-height:1.85}
+.note b{display:block;margin-bottom:3px;color:var(--ink);font-size:12.4px}
+.note.good{border-inline-start:3px solid var(--green)}
+.note.warn{border-inline-start:3px solid var(--red);background:var(--red-soft)}
+.note code{font-size:11px;background:#fff;border:1px solid var(--rule);padding:0 4px;direction:ltr;unicode-bidi:isolate}
+.foot{margin-top:16px;padding-top:10px;border-top:1px solid var(--rule);font-size:10.6px;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.foot span{direction:rtl}
+
+@media (max-width:680px){
+  .sheet{margin:0;border:0;box-shadow:none;padding:22px 16px 18px}
+  h1{font-size:20px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .chead{display:none}
+  .row{grid-template-columns:1fr;gap:7px;padding:12px 14px}
+  .it b{font-size:13.2px}
+  .m{gap:8px}
+  .m::before{flex:0 0 auto;font-size:9.6px;font-weight:700;color:var(--muted)}
+  .row > .m:not(.red)::before{content:"الشراء"}
+  .m.red::before{content:"النقص";color:var(--red)}
+  .m .v{flex-basis:58px}
+  .stk{flex-direction:row;align-items:center;gap:8px}
+  .stk::before{content:"الرصيد";font-size:10px;color:var(--muted)}
+  .stk b::after{content:" وحدة";font-size:10px;font-weight:400;color:var(--muted)}
+  .mini{width:70px;flex:0 0 70px}
+  .notes{grid-template-columns:1fr}
+}
+@media print{
+  @page{size:A4;margin:8mm}
+  body{background:#fff}
+  .sheet{margin:0;border:0;box-shadow:none;padding:0;max-width:none}
+  .row{break-inside:avoid;padding:5px 10px;gap:10px}
+  .bar{height:11px}
+  .chead{padding:5px 10px;font-size:9.4px}
+  .chead small{font-size:8.6px}
+  .it b{font-size:11.4px}
+  .kpi .v{font-size:16px}
+  .kpi{padding:7px 9px 6px}
+  .kpi .l{font-size:9.6px}
+  .kpis{gap:6px;margin:12px 0 14px}
+  h1{font-size:17.5px;margin:5px 0 4px}
+  .sub{font-size:11px}
+  .kick{font-size:9px}
+  .notes{margin:10px 0 3px;gap:8px}
+  .note{padding:7px 9px;font-size:10px;line-height:1.62}
+  .note b{font-size:10.6px;margin-bottom:1px}
+  .foot{margin-top:8px;padding-top:7px;font-size:9px}
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <header>
+    <div class="kick"><span>SUPPLY CHAIN · NINE ITEMS · 2026-12-08</span></div>
+    <h1>التسعة أصناف: الشراء كله، والنقص كله، والرصيد 251 وحدة</h1>
+    <p class="sub">نفس الأصناف التسعة تحمل <b>99.97%</b> من قيمة الشراء و<b>100%</b> من قيمة النقص، ورصيدها الحالي معًا <b>251 وحدة</b>. أرقام فعلية من المستودع، بلا أمثلة افتراضية.</p>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><span class="v">946.40M</span><span class="l">قيمة الشراء — 99.97% من 946.72M</span></div>
+    <div class="kpi red"><span class="v">5.37M</span><span class="l">قيمة النقص — كل نقص الشركة</span></div>
+    <div class="kpi green"><span class="v">251</span><span class="l">وحدة رصيد للتسعة (3–50 للصنف)</span></div>
+    <div class="kpi amber"><span class="v">189×</span><span class="l">شراء ÷ طلب للتسعة مجتمعة</span></div>
+  </section>
+
+  <section class="chart" aria-label="قيمة الشراء وقيمة النقص والرصيد الحالي لكل صنف من التسعة">
+    <div class="chead">
+      <span>الصنف / المورد</span>
+      <span>قيمة الشراء <small>سلّم مستقل · حتى 204.8M</small></span>
+      <span>قيمة النقص <small>سلّم مستقل · حتى 1.04M</small></span>
+      <span>الرصيد <small>من 50 وحدة</small></span>
+      <span>شراء÷طلب</span>
+    </div>
+
+    <div class="row">
+      <div class="it"><b>موزع شريط أحمر</b><span class="sup"><bdi>Litware</bdi></span></div>
+      <div class="m"><span class="v">204.8M</span><span class="bar"><i style="width:100%"></i></span></div>
+      <div class="m red"><span class="v">1.04M</span><span class="bar"><i style="width:100%"></i></span></div>
+      <div class="stk"><b>24</b><span class="mini"><i style="width:48%"></i></span></div>
+      <div><span class="chip">214×</span></div>
+    </div>
+
+    <div class="row">
+      <div class="it"><b>تيشيرت أسود <bdi>4XL</bdi></b><span class="sup"><bdi>Fabrikam</bdi></span></div>
+      <div class="m"><span class="v">151.2M</span><span class="bar"><i style="width:73.84%"></i></span></div>
+      <div class="m red"><span class="v">0.80M</span><span class="bar"><i style="width:76.98%"></i></span></div>
+      <div class="stk"><b>25</b><span class="mini"><i style="width:50%"></i></span></div>
+      <div><span class="chip">279×</span></div>
+    </div>
+
+    <div class="row">
+      <div class="it"><b>تيشيرت أبيض <bdi>5XL</bdi></b><span class="sup"><bdi>Fabrikam</bdi></span></div>
+      <div class="m"><span class="v">145.2M</span><span class="bar"><i style="width:70.88%"></i></span></div>
+      <div class="m red"><span class="v">0.81M</span><span class="bar"><i style="width:78%"></i></span></div>
+      <div class="stk"><b>3</b><span class="mini"><i style="width:6%"></i></span></div>
+      <div><span class="chip">265×</span></div>
+    </div>
+
+    <div class="row">
+      <div class="it"><b>تيشيرت أبيض <bdi>XS</bdi></b><span class="sup"><bdi>Fabrikam</bdi></span></div>
+      <div class="m"><span class="v">131.3M</span><span class="bar"><i style="width:64.09%"></i></span></div>
+      <div class="m red"><span class="v">0.79M</span><span class="bar"><i style="width:75.93%"></i></span></div>
+      <div class="stk"><b>16</b><span class="mini"><i style="width:32%"></i></span></div>
+      <div><span class="chip">279×</span></div>
+    </div>
+
+    <div class="row">
+      <div class="it"><b>تيشيرت أبيض <bdi>XXS</bdi></b><span class="sup"><bdi>Fabrikam</bdi></span></div>
+      <div class="m"><span class="v">121.8M</span><span class="bar"><i style="width:59.47%"></i></span></div>
+      <div class="m red"><span class="v">0.73M</span><span class="bar"><i style="width:70.44%"></i></span></div>
+      <div class="stk"><b>27</b><span class="mini"><i style="width:54%"></i></span></div>
+      <div><span class="chip">271×</span></div>
+    </div>
+
+    <div class="row">
+      <div class="it"><b>تيشيرت أسود <bdi>XL</bdi></b><span class="sup"><bdi>Fabrikam</bdi></span></div>
+      <div class="m"><span class="v">69.5M</span><span class="bar"><i style="width:33.94%"></i></span></div>
+      <div class="m red"><span class="v">0.40M</span><span class="bar"><i style="width:37.89%"></i></span></div>
+      <div class="stk"><b>48</b><span class="mini"><i style="width:96%"></i></span></div>
+      <div><span class="chip">135×</span></div>
+    </div>
+
+    <div class="row">
+      <div class="it"><b>تيشيرت أبيض <bdi>M</bdi></b><span class="sup"><bdi>Fabrikam</bdi></span></div>
+      <div class="m"><span class="v">60.6M</span><span class="bar"><i style="width:29.6%"></i></span></div>
+      <div class="m red"><span class="v">0.40M</span><span class="bar"><i style="width:37.91%"></i></span></div>
+      <div class="stk"><b>20</b><span class="mini"><i style="width:40%"></i></span></div>
+      <div><span class="chip">125×</span></div>
+    </div>
+
+    <div class="row">
+      <div class="it"><b>شريط لاصق زجاجي <bdi>48×75</bdi>مم</b><span class="sup"><bdi>Litware</bdi></span></div>
+      <div class="m"><span class="v">40.2M</span><span class="bar"><i style="width:19.64%"></i></span></div>
+      <div class="m red"><span class="v">0.25M</span><span class="bar"><i style="width:23.87%"></i></span></div>
+      <div class="stk"><b>50</b><span class="mini"><i style="width:100%"></i></span></div>
+      <div><span class="chip">200×</span></div>
+    </div>
+
+    <div class="row">
+      <div class="it"><b>كرتونة شحن <bdi>305×305×305</bdi>مم</b><span class="sup"><bdi>Litware</bdi></span></div>
+      <div class="m"><span class="v">21.7M</span><span class="bar"><i style="width:10.6%"></i></span></div>
+      <div class="m red"><span class="v">0.15M</span><span class="bar"><i style="width:14.02%"></i></span></div>
+      <div class="stk"><b>38</b><span class="mini"><i style="width:76%"></i></span></div>
+      <div><span class="chip">75×</span></div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div class="note good">
+      <b>كيف تُقرأ</b>
+      الشراء والنقص في سلّمين مستقلين: لو وُضعا على مسطرة واحدة لاختفى النقص (أقل من 1% من الشراء). عمود الرصيد بالوحدات لا بالمال. الشراء لمنتج واحد يصل إلى 204.8 مليون، والنقص كله للشركة 5.37 مليون — وكل النقص في هذه التسعة.
+    </div>
+    <div class="note warn">
+      <b>المفارقة في سطر</b>
+      دفعنا 946.40 مليون في هذه الأصناف، واستُلم 99.74% من وحداتها، وعاد العميل ناقصًا 360,276 وحدة — ورصيدها اليوم 251 وحدة. المشكلة ليست قلة الشراء، بل غياب سقف يربطه بالطلب.
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>المصدر: <code>gold.vw_PurchaseLine</code> للشراء، <code>gold.vw_OrderLine</code> للنقص، <code>gold.vw_ItemMaster</code> للرصيد — استخراج 2026-12-08.</span>
+    <span>قيمة رصيد التسعة الدفترية 1,585.20 فقط من أصل 475.3 مليون: المخزون النائم في أصناف أخرى.</span>
+  </footer>
+
+</main>
+</body>
+</html>

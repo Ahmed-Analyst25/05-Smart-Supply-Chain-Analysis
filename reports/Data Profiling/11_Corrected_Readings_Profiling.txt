@@ -1,0 +1,136 @@
+Changed database context to 'WideWorldImporters'.
+Original test - timestamp against midnight|17754|52672|25.180000000000
+
+(1 rows affected)
+Date to date - every confirmed delivery|70426|65956|93.650000000000
+
+(1 rows affected)
+Date to date - observable promises only|70426|65956|93.650000000000
+
+(1 rows affected)
+a. same calendar day as the promise|48202|25500|60300
+c. a later calendar day than the promise|4470|111900|96275100
+
+(2 rows affected)
+a. on or before the promise|65956
+b. up to a week past|2328
+c. up to a month past|667
+d. beyond a month|1475
+
+(4 rows affected)
+70510|70385|0
+
+(1 rows affected)
+1|1|0|1|10
+2|2|0|2|18
+3|1|0|1|3
+4|3|0|3|103
+5|3|0|3|27
+6|3|0|3|19
+7|4|0|4|91
+8|3|0|3|14
+9|2|0|2|6
+10|2|0|2|8
+
+(10 rows affected)
+70510|0|0
+
+(1 rows affected)
+48|4713833
+
+(1 rows affected)
+ColdRoomTemperatures_Archive|3654736
+People_Archive|961
+StockItems_Archive|444
+StateProvinces_Archive|104
+Customers_Archive|51
+Countries_Archive|37
+Cities_Archive|28
+Suppliers_Archive|13
+Colors_Archive|1
+StockGroups_Archive|1
+CustomerCategories_Archive|1
+DeliveryMethods_Archive|1
+PaymentMethods_Archive|1
+TransactionTypes_Archive|1
+SupplierCategories_Archive|1
+BuyingGroups_Archive|0
+PackageTypes_Archive|0
+
+(17 rows affected)
+Application|Cities|Cities_Archive|37940
+Application|People|People_Archive|1111
+Sales|Customers|Customers_Archive|663
+Warehouse|StockItems|StockItems_Archive|227
+Application|Countries|Countries_Archive|190
+Application|StateProvinces|StateProvinces_Archive|53
+Warehouse|Colors|Colors_Archive|36
+Warehouse|PackageTypes|PackageTypes_Archive|14
+Purchasing|Suppliers|Suppliers_Archive|13
+Application|TransactionTypes|TransactionTypes_Archive|13
+Warehouse|StockGroups|StockGroups_Archive|10
+Application|DeliveryMethods|DeliveryMethods_Archive|10
+Purchasing|SupplierCategories|SupplierCategories_Archive|9
+Sales|CustomerCategories|CustomerCategories_Archive|8
+Warehouse|ColdRoomTemperatures|ColdRoomTemperatures_Archive|4
+Application|PaymentMethods|PaymentMethods_Archive|4
+Sales|BuyingGroups|BuyingGroups_Archive|2
+
+(17 rows affected)
+Application.Cities|37940|37940
+Application.People|1111|1111
+Application.Countries|190|190
+Application.StateProvinces|53|53
+Sales.Customers|663|663
+Purchasing.Suppliers|13|13
+Warehouse.StockItems|227|227
+Warehouse.PackageTypes|14|14
+
+(8 rows affected)
+WideWorldImporters|130
+
+(1 rows affected)
+2
+
+(1 rows affected)
+31|48
+
+(1 rows affected)
+3
+
+(1 rows affected)
+9310904|8950628|360276|96.130000000000
+
+(1 rows affected)
+9
+
+(1 rows affected)
+26098|4262285
+
+(1 rows affected)
+9310904
+
+(1 rows affected)
+4626
+
+(1 rows affected)
+70510|4.3099999999999996|0|1116
+
+(1 rows affected)
+0|66037
+
+(1 rows affected)
+70510|4.3099999999999996|1116
+
+(1 rows affected)
+Tuesday|13737|179
+Wednesday|13442|178
+Thursday|13421|178
+Monday|13223|178
+Friday|13208|178
+Saturday|6564|178
+
+(6 rows affected)
+1069|2013-01-01|2016-05-31
+
+(1 rows affected)

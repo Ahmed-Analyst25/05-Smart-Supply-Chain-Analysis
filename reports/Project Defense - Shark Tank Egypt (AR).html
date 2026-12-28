@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f4ee">
+<title>الدفاع على مسرح شارك تانك — دليل المناقشة</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+@page{size:A4;margin:13mm 12mm}
+:root{
+  color-scheme:light;
+  --paper:#f6f4ee;--paper2:#fffdf8;--ink:#171a1f;--ink2:#3d4650;
+  --muted:#6d7680;--faint:#9aa1a8;--rule:#e3ded2;--rule2:#cec7b7;
+  --accent:#1f4e8c;--tint:#eef2f8;--green:#1f7a5a;--terracotta:#b4562f;
+  --olive:#5c6b33;--amber:#96690f;--red:#a8412f;--violet:#5b4a9e;
+  --ghost:#d5cdbd;--gold:#d6a84a;--stage:#16181c;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Tahoma,system-ui,sans-serif;
+  --mono:Consolas,"Courier New",monospace;
+  --line:#e3ded2;--soft:#f6f4ee;
+}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:14.5px;line-height:1.95;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#fff}
+.shell{display:grid;grid-template-columns:274px minmax(0,1fr);
+  max-width:1420px;margin:0 auto;min-height:100vh}
+.side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;
+  display:flex;flex-direction:column;padding:28px 22px 18px;
+  border-inline-end:1px solid var(--rule);background:var(--paper);z-index:40}
+.brand{display:flex;align-items:center;gap:11px;padding-bottom:18px;
+  border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.brand .mk{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;
+  background:var(--ink);border-radius:2px}
+.brand .mk svg{width:19px;height:19px;stroke:#f6f4ee;fill:none}
+.brand b{display:block;font-size:14.5px;font-weight:600;line-height:1.4}
+.brand small{display:block;font-size:10px;color:var(--muted);line-height:1.6}
+.side .navtag{margin:18px 0 6px;font-size:9.5px;letter-spacing:1.4px;
+  color:var(--faint);font-weight:600}
+.nav{display:flex;flex-direction:column;gap:0}
+.nav a{position:relative;display:flex;align-items:baseline;gap:10px;
+  padding:6px 8px;text-decoration:none;color:var(--ink2);font-size:12.6px;
+  border-bottom:1px solid transparent;transition:background .15s,color .15s}
+.nav a i{font-family:var(--serif);font-style:normal;font-size:10.5px;
+  color:var(--faint);width:18px;flex:0 0 auto}
+.nav a::before{content:"";position:absolute;inset-inline-start:0;top:6px;bottom:6px;
+  width:2px;background:var(--accent);opacity:0;transition:opacity .15s}
+.nav a:hover{background:var(--paper2);color:var(--ink)}
+.nav a.on{color:var(--ink);font-weight:600}
+.nav a.on i{color:var(--accent)}
+.nav a.on::before{opacity:1}
+.side-foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--rule)}
+.side-foot .cap{font-size:9.5px;letter-spacing:.4px;color:var(--faint)}
+.ticks{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0 6px}
+.ticks i{display:block;width:3px;height:15px;background:var(--accent)}
+.ticks i.g2{background:var(--terracotta)}
+.ticks i.g3{background:var(--olive)}
+.side-foot .tcap{font-size:10px;color:var(--muted);line-height:1.7}
+.side-foot .tcap b{color:var(--ink);font-weight:600}
+.pbar{height:2px;background:var(--rule);margin-top:12px;overflow:hidden;position:relative}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);
+  opacity:0;transition:width .1s linear,opacity .25s}
+.doc{min-width:0;padding:0 56px 46px}
+.doc-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:15px 0;border-bottom:1px solid var(--rule);
+  font-size:10.5px;color:var(--muted);letter-spacing:.4px}
+.doc-top b{color:var(--ink);font-weight:600}
+.cover{padding:34px 0 40px;margin:0;border-bottom:0}
+
+/* ---------- stage cover ---------- */
+.stage{position:relative;background:var(--stage);color:#f2efe6;
+  padding:46px 42px 38px;overflow:hidden;page-break-inside:avoid}
+.stage::before{content:"";position:absolute;top:-55%;left:-15%;width:75%;height:190%;
+  background:radial-gradient(closest-side,rgba(214,168,74,.30),transparent 72%);
+  transform:rotate(-14deg);pointer-events:none}
+.stage::after{content:"";position:absolute;inset:auto auto 0 0;width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(214,168,74,.55),transparent)}
+.stage>*{position:relative}
+.stage .cv-kicker{display:inline-block;color:var(--gold);border-inline-start:2px solid var(--gold);
+  padding:2px 10px 2px 0;font-size:12px;font-weight:600;letter-spacing:.6px}
+.stage h1{margin:16px 0 0;font-size:clamp(30px,3.8vw,44px);line-height:1.34;
+  font-weight:700;letter-spacing:-.6px;color:#f7f4ea}
+.goldline{width:52px;height:3px;background:var(--gold);margin:20px 0}
+.stage-sub{font-size:16.5px;color:#cfc9bb;line-height:1.85;max-width:760px}
+.stage-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.stage-meta span{font-size:10.5px;color:#b9b3a4;border:1px solid #3a3d44;
+  padding:2px 10px;line-height:1.8}
+.cv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;margin-top:30px;border-top:1px solid var(--rule2);
+  border-bottom:1px solid var(--rule)}
+.cv-grid>div{border-inline-start:1px solid var(--rule);padding:14px 18px}
+.cv-grid>div:first-child{border-inline-start:0}
+.cv-grid .ck{display:block;font-size:10.5px;color:var(--muted);margin-bottom:4px}
+.cv-grid .cv{display:block;font-size:13.5px;color:var(--ink);font-weight:600;line-height:1.7}
+.cv-note{margin-top:26px;background:#f1ede2;border-inline-start:2px solid var(--amber);
+  padding:13px 16px;font-size:13px;color:var(--ink2);line-height:1.95}
+.cv-status{margin-top:12px;background:#eef4ee;border-inline-start:2px solid var(--green);
+  padding:11px 15px;font-size:12.5px;color:#2c5340;line-height:1.9}
+
+/* ---------- base ---------- */
+section{padding:54px 0 10px;border-top:1px solid var(--rule);margin:0}
+.cover+section{border-top:0;padding-top:44px}
+.sec-head{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:16px;
+  align-items:start;border-bottom:1px solid var(--rule2);
+  padding-bottom:18px;margin:0 0 26px;page-break-after:avoid}
+.sec-no{min-width:0;color:var(--ghost);font-family:var(--serif);font-size:52px;
+  font-weight:400;line-height:1;letter-spacing:-2px;text-align:right;direction:ltr}
+.sec-h{min-width:0}
+.sec-kicker{font-size:9.6px;font-weight:700;letter-spacing:1.2px;
+  color:var(--accent);margin-bottom:3px}
+.sec-kicker .tname{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;
+  color:var(--accent);font-size:9.8px;letter-spacing:0}
+.sec-head h2{margin:0;font-size:clamp(21px,2.3vw,27px);line-height:1.5;
+  font-weight:700;letter-spacing:-.4px}
+.sec-role{font-size:12.5px;color:var(--muted);line-height:1.85;margin-top:4px}
+.sec-stat{text-align:center;border-inline-start:1px solid var(--rule);
+  padding:2px 0 2px 2px;min-width:64px}
+.sec-stat .big{display:block;font-family:var(--serif);font-size:22px;
+  color:var(--accent);direction:ltr;line-height:1.3}
+.sec-stat .lbl{display:block;font-size:9.5px;color:var(--muted);line-height:1.5}
+h1{font-size:30px;color:var(--ink);margin:0 0 6pt}
+h2{color:var(--ink)}
+h3{color:var(--ink);font-size:17px;font-weight:600;letter-spacing:-.2px;
+  margin:28px 0 9px;padding-right:16px;line-height:1.65;position:relative}
+h3::before{content:"";position:absolute;right:0;top:.72em;width:8px;height:2px;background:var(--accent)}
+p{margin:0 0 11px;text-align:justify;color:var(--ink)}
+ul,ol{padding-right:20px;margin:0 0 12px}
+li{margin-bottom:5px;text-align:justify}
+li::marker{color:var(--accent)}
+b,strong{color:var(--ink)}
+.small{font-size:12px;color:var(--muted)}
+main table{width:100%;border-collapse:collapse;border-spacing:0;
+  margin:10px 0 20px;font-size:12.6px;
+  border:0;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2)}
+main th{background:#efece1;color:var(--ink);border:0;border-bottom:1px solid var(--rule2);
+  padding:9px 10px;text-align:right;font-weight:600;font-size:12px}
+main td{border:0;border-bottom:1px solid var(--rule);
+  padding:8px 10px;vertical-align:top;line-height:1.75;color:var(--ink)}
+main tbody tr:nth-child(even){background:#faf8f2}
+main tbody tr:last-child td{border-bottom:0}
+main td.num{font-family:var(--mono);font-size:11.6px;color:var(--ink2);
+  direction:ltr;text-align:right;unicode-bidi:isolate;white-space:nowrap}
+main td.ref{font-family:var(--mono);font-size:10.8px;color:var(--ink2);
+  direction:ltr;text-align:left;unicode-bidi:isolate;overflow-wrap:anywhere}
+.tblwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tblwrap::-webkit-scrollbar{height:6px}
+.tblwrap::-webkit-scrollbar-thumb{background:var(--rule2);border-radius:3px}
+.tag{display:inline-block;color:var(--accent);border:1px solid var(--rule2);
+  border-radius:2px;padding:1px 7px;font-size:11px;font-weight:600}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:0;margin:12px 0 20px;border-top:1px solid var(--rule2);
+  border-bottom:1px solid var(--rule)}
+.kv>div{border-inline-start:1px solid var(--rule);padding:14px 12px;
+  text-align:center;page-break-inside:avoid}
+.kv>div:first-child{border-inline-start:0}
+.kv .v{display:block;margin-bottom:3px;font-family:var(--serif);
+  font-size:24px;color:var(--ink);direction:ltr;unicode-bidi:isolate;line-height:1.4}
+.kv .l{display:block;font-size:10.5px;color:var(--muted);line-height:1.65}
+.callout{background:#fbf6e9;border-inline-start:3px solid var(--amber);
+  padding:13px 16px;margin:16px 0 20px;font-size:13px;color:#5f5140;
+  line-height:1.95;page-break-inside:avoid}
+.callout b{color:#7a5609}
+.callout.danger{background:#f9efec;border-inline-start-color:var(--red);color:#7d3a2b}
+.callout.danger b{color:#7d3a2b}
+.callout.good{background:#eef4ee;border-inline-start-color:var(--green);color:#2c5340}
+.callout.good b{color:#2c5340}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.toc-block{margin-bottom:26px}
+.toc-block .tb-title{font-size:11px;font-weight:600;letter-spacing:.2px;
+  color:var(--muted);border-bottom:1px solid var(--rule2);
+  padding-bottom:6px;margin-bottom:2px}
+.toc-list{list-style:none;margin:0;padding:0}
+.toc-list li{display:flex;align-items:baseline;gap:10px;padding:8px 0;
+  border-bottom:1px solid var(--rule);font-size:12.8px;text-align:right}
+.toc-list li::before{content:"";flex:0 0 5px;width:5px;height:5px;
+  border-radius:50%;background:var(--lc,var(--accent));margin-bottom:2px}
+.toc-list .tn{flex:0 0 26px;font-family:var(--mono);font-size:10.6px;
+  color:var(--lc,var(--accent));font-weight:700;direction:ltr}
+.toc-list .tt{flex:1 1 auto;color:var(--ink)}
+.toc-list .tl{flex:0 1 52%;color:var(--muted);font-size:10.8px;
+  text-align:left;line-height:1.7}
+.toc-cols{display:flex;gap:36px}
+.toc-cols>div{flex:1 1 50%}
+.end-note{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule2);
+  text-align:center;color:var(--muted);font-size:11.5px;line-height:1.9}
+bdi{white-space:nowrap}
+
+/* ---------- teleprompter ---------- */
+.tele{background:#1b1e23;border:1px solid #2b2f36;margin:14px 0 12px;
+  page-break-inside:avoid;overflow:hidden}
+.tele-h{display:flex;align-items:center;gap:8px;padding:7px 14px;
+  border-bottom:1px solid #2b2f36;color:var(--gold);
+  font-size:9.6px;font-weight:700;letter-spacing:1.1px}
+.tele-h .tm{margin-inline-start:auto;font-family:var(--mono);font-size:9.5px;
+  color:#8d928c;direction:ltr;letter-spacing:0}
+.tele-b{padding:12px 18px 14px}
+.tele-b p{color:#efece2;font-size:14.2px;line-height:2.05;margin:0 0 10px;text-align:right}
+.tele-b p:last-child{margin:0}
+.tele-b b{color:#fff;font-weight:600}
+.tele-b .sd{display:block;color:#c9a24f;font-size:11.5px;font-style:italic;line-height:1.8}
+.tele-b .beat{display:inline-block;color:var(--gold);font-family:var(--mono);
+  font-size:9.4px;letter-spacing:.5px;direction:ltr;margin-inline-end:6px}
+figcaption{display:block;margin-top:6px;font-size:10.8px;color:var(--muted);
+  text-align:center;line-height:1.75}
+
+/* ---------- Q&A bank ---------- */
+.qas{border-top:1px solid var(--rule2);margin:14px 0 20px}
+.qa{padding:14px 16px;border-bottom:1px solid var(--rule);page-break-inside:avoid}
+.qa-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:6px}
+.chip2{display:inline-block;font-size:9.4px;font-weight:700;letter-spacing:.3px;
+  padding:1px 8px;border-radius:2px;color:#fff;background:var(--accent);white-space:nowrap}
+.chip2.c-fin{background:var(--amber)}
+.chip2.c-tech{background:var(--accent)}
+.chip2.c-biz{background:var(--green)}
+.chip2.c-gov{background:var(--violet)}
+.qa-h .q{font-size:14px;font-weight:700;color:var(--ink);line-height:1.75}
+.qa-b{font-size:13px;color:var(--ink2);line-height:1.95}
+.qa-b p{margin:0 0 8px}
+.qa-b p:last-child{margin:0}
+.qa-b .first{border-inline-start:2px solid var(--green);padding-inline-start:9px;color:var(--ink)}
+.qa-src{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.8}
+
+/* ---------- traps ---------- */
+main table.tr td.bad{background:#faf0ed;color:#7d3a2b}
+main table.tr td.good{background:#eef4ee;color:#2c5340}
+main table.tr td.st{font-weight:600;color:var(--ink)}
+
+/* ---------- protocol steps ---------- */
+.proto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+  border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule);margin:14px 0 20px}
+.proto>div{padding:14px 14px;border-inline-start:1px solid var(--rule);page-break-inside:avoid}
+.proto>div:first-child{border-inline-start:0}
+.proto .pn{display:block;font-family:var(--serif);font-size:22px;color:var(--accent);
+  direction:ltr;line-height:1.2}
+.proto b{display:block;font-size:13px;margin:2px 0 4px}
+.proto p{font-size:11.8px;color:var(--ink2);line-height:1.8;margin:0}
+
+/* ---------- roles ---------- */
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule);margin:16px 0 22px}
+.role{padding:16px 18px;border-bottom:1px solid var(--rule);
+  border-inline-start:1px solid var(--rule);page-break-inside:avoid}
+.role:nth-child(odd){border-inline-start:0}
+.role .rn{font-family:var(--serif);font-size:12px;color:var(--accent);
+  direction:ltr;display:block;line-height:1.4}
+.role h4{font-size:15.5px;font-weight:700;line-height:1.6;margin:2px 0 6px}
+.role p{font-size:12.4px;line-height:1.85;margin:0 0 6px;color:var(--ink2)}
+.role .say{font-size:12px;color:var(--ink2);background:#f6f3ea;
+  border-inline-start:2px solid var(--rule2);padding:6px 10px;line-height:1.9}
+
+/* ---------- pocket card ---------- */
+.pocket{background:var(--stage);color:#efece2;padding:26px 24px 24px;
+  margin:16px 0 12px;page-break-inside:avoid;position:relative;overflow:hidden}
+.pocket::before{content:"";position:absolute;top:-70%;left:-20%;width:80%;height:200%;
+  background:radial-gradient(closest-side,rgba(214,168,74,.22),transparent 72%);
+  transform:rotate(-12deg);pointer-events:none}
+.pocket>*{position:relative}
+.pocket .pk{font-size:10px;letter-spacing:1.4px;color:var(--gold);font-weight:700}
+.pnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+  margin:12px 0 4px;border-top:1px solid #33363d;border-bottom:1px solid #33363d}
+.pnums>div{padding:12px 12px;border-inline-start:1px solid #33363d}
+.pnums>div:first-child{border-inline-start:0}
+.pnums .pv{display:block;font-family:var(--serif);font-size:19px;color:#fff;
+  direction:ltr;unicode-bidi:isolate;text-align:right;line-height:1.4}
+.pnums .pl{display:block;font-size:10px;color:#a9a397;line-height:1.6}
+.pocket .pp{color:#d8d3c6;font-size:12.8px;line-height:1.95;margin:10px 0 0}
+.pocket .pp b{color:#fff}
+.pocket .pp .gd{color:var(--gold)}
+
+@media (max-width:1180px){
+  .shell{grid-template-columns:244px minmax(0,1fr)}
+  .doc{padding:0 38px 40px}
+  .cv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cv-grid>div:nth-child(3){border-inline-start:0}
+  .cv-grid>div{border-bottom:1px solid var(--rule)}
+  .cv-grid>div:nth-child(n+3){border-bottom:0}
+  .kv{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  .proto{grid-template-columns:1fr 1fr}
+  .proto>div:nth-child(3){border-inline-start:0}
+  .pnums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pnums>div:nth-child(3){border-inline-start:0}
+  .pnums>div:nth-child(n+3){border-top:1px solid #33363d}
+}
+@media (max-width:920px){
+  .shell{display:block}
+  .side{position:sticky;top:0;height:auto;overflow:visible;
+    flex-direction:row;align-items:center;gap:10px;padding:9px 16px;
+    border-inline-end:0;border-bottom:1px solid var(--rule);
+    background:rgba(246,244,238,.96);backdrop-filter:blur(8px)}
+  .brand{padding:0;border:0;flex:0 0 auto}
+  .brand .mk{width:30px;height:30px}
+  .brand small{display:none}
+  .brand b{font-size:12.5px;white-space:nowrap}
+  .side .navtag,.side-foot{display:none}
+  .nav{flex-direction:row;min-width:0;margin-inline-start:auto;gap:1px;overflow-x:auto;
+    scrollbar-width:none;border:0}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{padding:5px 8px;font-size:11.2px;white-space:nowrap;border:0}
+  .nav a i{display:none}
+  .nav a::before{display:none}
+  .nav a.on{background:var(--paper2)}
+  .pbar{position:absolute;left:0;right:0;bottom:-1px;margin:0;height:2px;background:none}
+  .doc{padding:0 22px 34px}
+  .cover{padding:24px 0 28px}
+  .stage{padding:32px 24px 28px}
+  .stage h1{font-size:30px}
+  .stage-sub{font-size:15.5px}
+  .sec-head{grid-template-columns:48px minmax(0,1fr) auto;gap:12px}
+  .sec-no{font-size:38px}
+  .sec-head h2{font-size:21px}
+  .toc-list .tl{display:none}
+  .roles{grid-template-columns:1fr}
+  .role{border-inline-start:0}
+}
+@media (max-width:640px){
+  .doc{padding:0 15px 28px}
+  .brand b{display:none}
+  .nav a{font-size:10.8px;padding:5px 7px}
+  .stage{padding:26px 18px 24px}
+  .stage h1{font-size:26px}
+  .stage-sub{font-size:14.5px;line-height:1.8}
+  .sec-head{grid-template-columns:34px minmax(0,1fr);gap:9px}
+  .sec-stat{display:none}
+  .sec-no{font-size:24px;letter-spacing:-1px}
+  .sec-h h2{overflow-wrap:anywhere}
+  main table{font-size:11.6px}
+  .tblwrap>table{min-width:560px}
+  main th{font-size:11.2px;padding:7px 8px}
+  main td{padding:7px 8px}
+  .kv{grid-template-columns:1fr 1fr}
+  .kv>div{padding:11px 9px}
+  .kv .v{font-size:20px}
+  .proto{grid-template-columns:1fr}
+  .proto>div{border-inline-start:0}
+  .tele-b{padding:10px 14px 12px}
+  .tele-b p{font-size:13.4px}
+  .toc-cols{flex-direction:column;gap:0}
+  .pnums{grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){
+  .brand{display:none}
+  .side{padding:8px 10px}
+  .nav{margin-inline-start:0;width:100%}
+  .nav a{font-size:10.4px;padding:5px 6px}
+  .cv-grid{grid-template-columns:1fr}
+  .cv-grid>div{border-inline-start:0;border-bottom:1px solid var(--rule)}
+  .cv-grid>div:last-child{border-bottom:0}
+}
+@media print{
+  :root{color-scheme:light}
+  html{scroll-padding-top:0}
+  body{background:#fff;font-size:10.4pt;line-height:1.8;color:#1d2126}
+  .shell{display:block;max-width:none;min-height:0}
+  .side{display:none!important}
+  .tblwrap{overflow:visible}
+  .doc{padding:0}
+  .doc-top{padding:0 0 8pt;border-color:#ddd8cc;font-size:8.6pt}
+  .cover{padding:0 0 10pt;page-break-after:always}
+  .stage{background:#fff;color:#171a1f;padding:0 0 8pt;border-bottom:1px solid #ddd8cc}
+  .stage::before,.stage::after{display:none}
+  .stage .cv-kicker{color:#7a5609;border-color:#7a5609;font-size:9pt}
+  .stage h1{color:#171a1f;font-size:24pt;line-height:1.35;margin:8pt 0 0}
+  .goldline{background:#b08a35;width:26pt;height:2px;margin:10pt 0}
+  .stage-sub{color:#3d4650;font-size:11pt}
+  .stage-meta{margin-top:8pt}
+  .stage-meta span{color:#5f5a4e;border-color:#ccc5b5;font-size:8pt}
+  .cv-grid{margin-top:12pt;grid-template-columns:repeat(4,1fr)}
+  .cv-grid>div{padding:7pt 9pt}
+  .cv-grid .ck{font-size:8.2pt}
+  .cv-grid .cv{font-size:9.8pt}
+  .cv-note{margin-top:10pt;padding:7pt 9pt;font-size:9.2pt}
+  .cv-status{margin-top:8pt;padding:6pt 8pt;font-size:8.8pt}
+  section{padding:0;border-top:0;margin:0;page-break-before:always}
+  .cover+section{page-break-before:auto;padding-top:0}
+  .sec-head{grid-template-columns:46pt minmax(0,1fr) auto;gap:8pt;
+    padding-bottom:7pt;margin-bottom:11pt;border-color:#ddd8cc}
+  .sec-no{font-size:30pt;color:#c6bda9}
+  .sec-head h2{font-size:15.5pt}
+  .sec-kicker{font-size:7.6pt;letter-spacing:.6pt}
+  .sec-role{font-size:9pt}
+  .sec-stat .big{font-size:14pt}
+  h3{font-size:11.7pt;margin:11pt 0 4pt}
+  p{margin:0 0 7pt}
+  main table{font-size:9.2pt;margin:5pt 0 10pt}
+  main th{font-size:8.8pt;padding:4.5pt 5pt}
+  main td{padding:4pt 5pt;line-height:1.65}
+  .kv{margin:6pt 0 10pt}
+  .kv>div{padding:7pt 5pt}
+  .kv .v{font-size:16pt}
+  .kv .l{font-size:8.4pt}
+  .callout{padding:7pt 9pt;margin:8pt 0 10pt;font-size:9.6pt}
+  .toc-list li{padding:4.5pt 0;font-size:9.8pt}
+  .toc-list .tn{font-size:8.6pt}
+  .toc-list .tl{font-size:8.6pt}
+  .toc-block{margin-bottom:12pt}
+  .end-note{margin-top:14pt;font-size:9pt}
+  .tele{background:#fff;border-color:#d8d2c4;margin:6pt 0 8pt}
+  .tele-h{color:#7a5609;border-color:#e3dccb;padding:3pt 8pt;font-size:7.4pt}
+  .tele-h .tm{color:#8a8578}
+  .tele-b{padding:5pt 9pt 6pt}
+  .tele-b p{color:#1d2126;font-size:9.8pt;line-height:1.8}
+  .tele-b b{color:#111}
+  .tele-b .sd{color:#96610f;font-size:8.4pt}
+  .tele-b .beat{color:#7a5609}
+  .qa{padding:6pt 8pt}
+  .qa-h .q{font-size:10.2pt}
+  .qa-b{font-size:9.4pt}
+  .qa-src{font-size:8pt}
+  .proto>div{padding:7pt 8pt}
+  .proto b{font-size:9.6pt}
+  .proto p{font-size:8.6pt}
+  .roles{grid-template-columns:1fr 1fr}
+  .role{padding:7pt 9pt}
+  .role h4{font-size:10.6pt}
+  .role p,.role .say{font-size:8.8pt}
+  .pocket{background:#fff;color:#1d2126;border:1px solid #d8d2c4;padding:10pt 10pt}
+  .pocket::before{display:none}
+  .pocket .pk{color:#7a5609}
+  .pnums{border-color:#d8d2c4}
+  .pnums>div{border-color:#d8d2c4}
+  .pnums .pv{color:#171a1f;font-size:12pt}
+  .pnums .pl{color:#5f5a4e;font-size:7.4pt}
+  .pocket .pp{color:#3d4650;font-size:9pt}
+  .pocket .pp b{color:#171a1f}
+  .pocket .pp .gd{color:#7a5609}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside class="side">
+  <a class="brand" href="#top">
+    <span class="mk"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/></svg></span>
+    <span><b>دفاع المشروع</b><small>على مسرح شارك تانك · منهج أداء</small></span>
+  </a>
+  <div class="navtag">التحضير</div>
+  <nav class="nav">
+    <a href="#s01"><i>01</i>قواعد المسرح</a>
+    <a href="#s02"><i>02</i>الأدوار</a>
+  </nav>
+  <div class="navtag">على المسرح</div>
+  <nav class="nav">
+    <a href="#s03"><i>03</i>العرض في خمس دقائق</a>
+    <a href="#s04"><i>04</i>بنك الأسئلة</a>
+    <a href="#s05"><i>05</i>الفخاخ الستة</a>
+    <a href="#s06"><i>06</i>البروتوكول</a>
+  </nav>
+  <div class="navtag">الاحتياط والخاتمة</div>
+  <nav class="nav">
+    <a href="#s07"><i>07</i>حقيبة الطوارئ</a>
+    <a href="#s08"><i>08</i>الخاتمة والطلب</a>
+    <a href="#s09"><i>09</i>بطاقة الجيب</a>
+  </nav>
+  <div class="side-foot">
+    <div class="cap">عدّة المسرح</div>
+    <div class="ticks"><i></i><i></i><i></i><i class="g2"></i><i class="g2"></i><i class="g3"></i></div>
+    <div class="tcap"><b>3</b> قواعد · <b>16</b> سؤالًا · <b>6</b> فخاخ · <b>8</b> أرقام</div>
+    <div class="pbar"><i id="pbar"></i></div>
+  </div>
+</aside>
+
+<main class="doc" id="top">
+<div class="doc-top">
+  <span>Smart Supply Chain Intelligence · <b>دفاع المشروع</b></span>
+  <span>أرقام من تقرير الخطة · حالة التسليم <b>28 نوفمبر 2026</b></span>
+</div>
+
+<header class="cover">
+  <div class="stage">
+    <span class="cv-kicker">PROJECT DEFENSE · SHARK TANK EGYPT</span>
+    <h1>على مسرح المناقشة<br>دفاع المشروع في خمس دقائق</h1>
+    <div class="goldline"></div>
+    <p class="stage-sub">دليل أداء كامل: افتتاحية بتسعين ثانية، وخمس دقائق على سبع صفحات، وبنك ستة عشر سؤالًا بأربعة أنواع من الشاركس، وستة فخاخ بردودها، وبروتوكول للاعتراضات وخاتمة وعرض طلب. الأرقام هنا ليست جديدة — هي أرقام المشروع نفسها، مرتبة بترتيب المسرح.</p>
+    <div class="stage-meta">
+      <span>5 دقائق عرض</span><span>16 سؤالًا</span><span>6 فخاخ</span><span>8 أرقام تُحفظ</span><span>7 قرارات</span>
+    </div>
+  </div>
+  <div class="cv-grid">
+    <div><span class="ck">الافتتاحية</span><span class="cv">90 ثانية</span></div>
+    <div><span class="ck">العرض الحي</span><span class="cv">5 دقائق · 7 صفحات</span></div>
+    <div><span class="ck">أسئلة محتملة</span><span class="cv">16 سؤالًا</span></div>
+    <div><span class="ck">فخاخ معروفة</span><span class="cv">6 فخاخ</span></div>
+  </div>
+  <div class="cv-note"><b>قاعدة المسرح:</b> الشاركس لا يمنحون الثقة لرقم لا يُستدعى مصدره. في هذا الدليل كل جملة قابلة للتحقق: الأرقام من تقرير الخطة المسلَّم، والاستعلامات الستة من القسم 15 فيه، والعلاقات من تقرير النموذج. ومن يطلب رقمًا، يُفتح له مصدره في الثانية نفسها.</div>
+  <div class="cv-status"><b>مصدر الأرقام:</b> تقرير «<bdi>Business Problems and Dashboard Plan (AR)</bdi>» بحالة التسليم 28 نوفمبر 2026. لا رقم جديد في هذا الدليل؛ المطلوب أن يخرج كل رقم في اللحظة الصحيحة وعلى الصفحة الصحيحة.</div>
+</header>
+
+<section id="toc">
+  <div class="sec-head">
+    <div class="sec-no">00</div>
+    <div class="sec-h">
+      <div class="sec-kicker">CONTENTS</div>
+      <h2>كيف يُستخدم هذا الدليل</h2>
+      <p class="sec-role">ثلاثة أجزاء: التحضير قبل المسرح، والعرض والأسئلة عليه، ثم الاحتياط والخاتمة.</p>
+    </div>
+    <div class="sec-stat"><span class="big">3</span><span class="lbl">أجزاء</span></div>
+  </div>
+  <div class="toc-cols">
+    <div>
+      <div class="toc-block">
+        <div class="tb-title">التحضير</div>
+        <ul class="toc-list">
+          <li style="--lc:#1f4e8c"><span class="tn">01</span><span class="tt">قواعد المسرح الثلاث</span><span class="tl">ما الذي يتوقعه الحكام، والجمل الممنوعة</span></li>
+          <li style="--lc:#1f7a5a"><span class="tn">02</span><span class="tt">من يمسك ماذا</span><span class="tl">أربعة أدوار وجمل التسليم بينها</span></li>
+        </ul>
+      </div>
+      <div class="toc-block">
+        <div class="tb-title">على المسرح</div>
+        <ul class="toc-list">
+          <li style="--lc:#96690f"><span class="tn">03</span><span class="tt">العرض في خمس دقائق</span><span class="tl">افتتاحية 90 ثانية · طريق الدقائق على الصفحات</span></li>
+          <li style="--lc:#5b4a9e"><span class="tn">04</span><span class="tt">بنك الأسئلة: 16 سؤالًا</span><span class="tl">مالي · تقني · بزنس · حوكمة — بردّ من ثلاث جمل</span></li>
+          <li style="--lc:#a8412f"><span class="tn">05</span><span class="tt">الفخاخ الستة</span><span class="tl">الرد الذي يوقّعك والرد الذي ينجّيك</span></li>
+          <li style="--lc:#b4562f"><span class="tn">06</span><span class="tt">بروتوكول المقاطعة</span><span class="tl">قالب رباعي · «مش فاهم» · الرقم الغائب</span></li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="toc-block">
+        <div class="tb-title">الاحتياط والخاتمة</div>
+        <ul class="toc-list">
+          <li style="--lc:#5b6472"><span class="tn">07</span><span class="tt">حقيبة الطوارئ</span><span class="tl">خمس نوافذ مفتوحة وخطة فشل العرض</span></li>
+          <li style="--lc:#1f7a5a"><span class="tn">08</span><span class="tt">الخاتمة والطلب</span><span class="tl">عشرون ثانية · ثلاثة قرارات أولى</span></li>
+          <li style="--lc:#96690f"><span class="tn">09</span><span class="tt">بطاقة الجيب</span><span class="tl">ثمانية أرقام وثلاث جمل وقاعدة الرد</span></li>
+        </ul>
+      </div>
+      <div class="callout good"><b>كيف تُقرأ:</b> الأجزاء الثلاثة تُقرأ بالترتيب قبل الاجتماع. بطاقة الجيب وحدها تُطبع وتُدخل القاعة. والنصوص المظللة بلون المسرح كلام يُقال حرفيًا، وما بين الأقواس الذهبية إشارات أداء لا تُقرأ.</div>
+    </div>
+  </div>
+</section>
+
+<section id="s01">
+  <div class="sec-head">
+    <div class="sec-no">01</div>
+    <div class="sec-h">
+      <div class="sec-kicker">STAGE RULES · <span class="tname">3 rules</span></div>
+      <h2>قواعد المسرح الثلاث</h2>
+      <p class="sec-role">شكل الجلسة، وما ينتظره الحكام فعلًا، والجمل الثلاث التي تُسقط أي عرض.</p>
+    </div>
+    <div class="sec-stat"><span class="big">3</span><span class="lbl">قواعد</span></div>
+  </div>
+
+  <p>الجلسة على طريقة شارك تانك لها شكل ثابت: خمس دقائق عرض يقطعها الحكام بأسئلة في أي لحظة، ثم تُضاف دقائق أسئلة متصلة، ثم حكم واحد. معنى ذلك أن العرض ليس محاضرة عن التقنيات، بل <b>عرض منتج أمام مشترٍ محتمل</b>: المشكلة تُطرح بحجمها المالي، والحل يُعرض أمامهم لا يُوصف، وكل ادعاء يُستدعى دليله في اللحظة.</p>
+
+  <h3>ما نعرفه عن الحكام قبل أن يسألوا</h3>
+  <div class="tblwrap"><table class="t3">
+    <thead><tr><th>ما يبحث عنه الحكم</th><th>إشارته في هذا المشروع</th></tr></thead>
+    <tbody>
+      <tr><td>حجم الألم وقابليته للقياس</td><td>خمسة عشر ضعفًا في الشراء، وتغطية مخزون 11.15 سنة، و475.3 مليون محتجزة بالتكلفة.</td></tr>
+      <tr><td>هل الحل يقود إلى قرار</td><td>سبع صفحات، لكل صفحة سؤال واحد ومالك قرار واحد — لا مؤشرات تتفرج.</td></tr>
+      <tr><td>هل يمكن التحقق من الأرقام</td><td>ستة استعلامات في القسم 15، ومصفوفة تتبع في القسم 13، وثلاث طبقات متطابقة الصفوف.</td></tr>
+      <tr><td>هل يعرف محدوديته</td><td>ست فجوات بيانات موثقة، وثلاث نقاط تحقق معلنة قبل الاجتماع.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="proto">
+    <div><span class="pn">1</span><b>الرقم أولًا</b><p>كل جملة تبدأ بمقياس أو تنتهي بسؤال. الرسم يوضح، لكن الرقم هو الذي يحكم. لا تبدأ بـ«بنينا مستودعًا» — ابدأ بـ«خمسة عشر ضعفًا».</p></div>
+    <div><span class="pn">2</span><b>الصفحة هي الدليل</b><p>لا شرائح إضافية ولا ملف جانبي. اللوحة نفسها تُفتح أمامهم، والانتقال من صفحة إلى صفحة هو الانتقال من سؤال إلى قرار.</p></div>
+    <div><span class="pn">3</span><b>اعترف قبل أن تُكتشف</b><p>في الدقيقة الرابعة، تُعلن نقاط التحقق الثلاث بنفسك. الشفافية هنا ليست ضعفًا — هي ما يجعل باقي الأرقام تُصدَّق.</p></div>
+  </div>
+
+  <div class="callout danger"><p><b>ثلاث جمل ممنوعة على المسرح:</b></p>
+    <p><b>أولًا:</b> «المشروع بيستخدم أحدث التقنيات» — وصف الأدوات ليس قيمة؛ القيمة في القرار الذي تغيّره.</p>
+    <p><b>ثانيًا:</b> «كل حاجة تمام» — غير صحيح، وعندك ثلاث نقاط تحقق معروفة يقولها بدلك.</p>
+    <p><b>ثالثًا:</b> «السؤال ده بره النطاق» — البديل: «دي مش في اللوحة، ومُسجلة كفجوة بيانات في القسم 02 — والسبب كذا».</p>
+  </div>
+
+  <h3>آلة الوقت</h3>
+  <p>خمس دقائق عرض + عشر دقائق أسئلة + دقيقة حكم. الساعة الداخلية في رأسك تعمل هكذا: <b>90 ثانية افتتاحية</b>، ثم <b>40 ثانية لكل صفحة</b> في الصفحات السبع، ثم <b>20 ثانية خاتمة</b>. أي مقاطعة تُجمّد الساعة وتُعاد بعد الرد. ومن يتكلم أكثر من ثلاث دقائق بلا سؤال يكون قد تحدث سريعًا: الشاركس لا يقاطعون عرضًا جيدًا إلا ليتأكدوا منه، لكنهم يملّون من عرض لا يسأل عما يرونه.</p>
+</section>
+
+<section id="s02">
+  <div class="sec-head">
+    <div class="sec-no">02</div>
+    <div class="sec-h">
+      <div class="sec-kicker">TEAM · <span class="tname">4 roles</span></div>
+      <h2>من يمسك ماذا: أربعة أدوار</h2>
+      <p class="sec-role">إذا كانت المناقشة جماعية، فالتوزيع يمنع الفوضى ويصنع جملة تسليم واحدة لكل سؤال.</p>
+    </div>
+    <div class="sec-stat"><span class="big">4</span><span class="lbl">أدوار</span></div>
+  </div>
+
+  <p>الخطأ الأكثر تكرارًا في العروض الجماعية أن يجيب الجميع كل الأسئلة، فتتكرر الأجوبة وتتضارب. القاعدة هنا واحدة: <b>السؤال يُوجَّه إلى صاحبه بالاسم</b>، والآخرون لا يقطعون. وإذا كنت وحدك، فأنت الأربعة — لكن الانتقال بين القبعات يُعلَن بجملة صريحة، لأن إعلان الدور يمنح إجابتك سلطة صاحبها.</p>
+
+  <div class="roles">
+    <article class="role">
+      <span class="rn">ROLE 01</span>
+      <h4>المقدّم · صاحب الساعة</h4>
+      <p>يفتح بالافتتاحية، ويمسك الوقت، ويوزع الأسئلة بالاسم، ويغلق بالطلب. لا يدخل في تفاصيل رقم إلا إذا كان صاحبه غائبًا.</p>
+      <div class="say">«ده سؤال بيانات — [الاسم] يجاوبه، وأنا أكمل من صفحة 03.»</div>
+    </article>
+    <article class="role">
+      <span class="rn">ROLE 02</span>
+      <h4>مالك البيانات · المصدر والاستعلام</h4>
+      <p>أي سؤال عن رقم أو مصدر أو طريقة حساب ينتقل إليه. يفتح القسم 02 أو الاستعلام مباشرة، ولا يجيب من ذاكرته.</p>
+      <div class="say">«الرقم من القسم 02، واستعلامه الثاني في القسم 15 — أفتحه لكم الآن.»</div>
+    </article>
+    <article class="role">
+      <span class="rn">ROLE 03</span>
+      <h4>مالك اللوحة · التصميم والسلوك</h4>
+      <p>يدافع عن كل صفحة: لماذا هذه الرسومات، وماذا يقيس كل رسم، وما الذي لا يقيسه. وأي اعتراض على التفاعل أو الفلاتر يُجاب منه.</p>
+      <div class="say">«الرسم ده محسوب كده، ودي حدود اللي بيقيسه — واللي مش بيقيسه مذكور.»</div>
+    </article>
+    <article class="role">
+      <span class="rn">ROLE 04</span>
+      <h4>الكاتب · السجل والخاتمة</h4>
+      <p>يسجل الأسئلة والإجراءات، ويجهّز الخاتمة من ملاحظات الحكام، ويقرؤها إذا ضاق الوقت على المقدّم.</p>
+      <div class="say">«مسجلين عندنا ثلاثة طلبات: قرار الشراء، مورد ثالث، وسؤال التبريد — ملخصها في العشرين ثانية الأخيرة.»</div>
+    </article>
+  </div>
+
+  <h3>قواعد التسليم بين الأدوار</h3>
+  <ul>
+    <li><b>التسليم بالاسم والسبب:</b> «ده سؤال مصدر — فلان» وليس «ده سؤال لفلان» مجردة، فالشارك يريد أن يعرف أن أحدًا يملك الإجابة.</li>
+    <li><b>لا إجابة مزدوجة:</b> من سُلّم له السؤال يجيب وحده؛ إن أضاف آخر جملة فلتكن تصحيحًا لا إعادة.</li>
+    <li><b>العودة إلزامية:</b> بعد كل إجابة تحويل، يعود المقدّم بجملة: «نكمل من صفحة كذا» — لا يُترك المسرح معلقًا.</li>
+    <li><b>الكاتب لا يتكلم إلا للتصحيح أو الخاتمة:</b> وظيفته أن يضمن أن كل طلب سُمع لم يُفقد.</li>
+  </ul>
+
+  <div class="callout"><b>لو كنت وحدك:</b> أعلن القبعة قبل الانتقال. «هجاوب ده كمصدر… وبعدها نرجع للوحة.» الجملة القصيرة هذه تجعل إجابتك تبدو من مالكها، وتقطع الطريق على سؤال «مين اللي حسب الرقم ده؟».</div>
+</section>
+
+<section id="s03">
+  <div class="sec-head">
+    <div class="sec-no">03</div>
+    <div class="sec-h">
+      <div class="sec-kicker">ON STAGE · <span class="tname">90 sec + 5 min</span></div>
+      <h2>العرض: تسعون ثانية ثم خمس دقائق</h2>
+      <p class="sec-role">افتتاحية تُقال حرفيًا، وجدول دقائق يمرّ على الصفحات السبع بجملة واحدة لكل صفحة.</p>
+    </div>
+    <div class="sec-stat"><span class="big">5</span><span class="lbl">دقائق</span></div>
+  </div>
+
+  <h3>الافتتاحية: تسعون ثانية</h3>
+  <p>خمس ضربات، كل واحدة تُقال ولا تُشرح. الرقم في كل ضربة أكبر من أي وصف للتقنية، والانتقال بينها بإشارة يد لا بكلمة «كذلك».</p>
+
+  <div class="tele">
+    <div class="tele-h">OPENING · 90 SECONDS<span class="tm">0:00 — 1:30</span></div>
+    <div class="tele-b">
+      <p><span class="beat">01</span><span class="sd">[قف وسط المسرح، الشاشة على صفحة الغلاف، نظرة واحدة يمينًا ويسارًا]</span>
+      مساء الخير. فيه شركة بتشتري <b>خمسة عشر ضعف</b> اللي بتبيعه — والطلب مسجّل، مش مجهول. وفي مخزنها <b>475 مليون جنيه</b> بضاعة بالتكلفة، تكفيها <b>11 سنة وربع</b>.</p>
+      <p><span class="beat">02</span><span class="sd">[إشارة لصفحة 02 · التعبئة]</span>
+      والخدمة نازلة سنة ورا سنة: التعبئة من <b>98.04%</b> سنة 2013 لـ<b>94.50%</b> سنة 2016. يعني كل سنة بنوعد العميل بأقل، ومبنفيش.</p>
+      <p><span class="beat">03</span><span class="sd">[كف مفتوح نحو الشاشة · اللوحة]</span>
+      إحنا بنينا مستودع بيانات ثلاث طبقات، وفوقه لوحة سبع صفحات. كل صفحة بتجاوب سؤال واحد، لصاحب قرار واحد. وكل رقم في اللوحة ليه استعلام مكتوب في التقرير — تقدر تسألني عليه في أي لحظة.</p>
+      <p><span class="beat">04</span><span class="sd">[إيقاع أبطأ · الأرقام الثلاثة]</span>
+      <b>93.65%</b> التزام بالتسليم، يعني <b>4,470</b> فاتورة اتأخرت. موردين اتنين واخدين <b>99.98%</b> من الشراء. والهامش العام حلو، <b>49.77%</b> — لكن أربع أصناف واخدين <b>85.65%</b> من الخسارة.</p>
+      <p><span class="beat">05</span><span class="sd">[التوقف الكامل · الطلب]</span>
+      الطلب مش استثمار — الطلب خمس دقايق من وقتكم. <b>سبع قرارات</b>، لكل واحد مالك وهدف. وأول قرارين ممكن يبدأوا الأسبوع الجاي.</p>
+    </div>
+  </div>
+
+  <h3>الدقائق من الثانية إلى الخمس</h3>
+  <p>بعد الافتتاحية تفتح الصفحة الأولى وتترك الشاركس يقرؤونها ثلاث ثوانٍ. ثم الدقائق ماشية:</p>
+
+  <div class="tblwrap"><table>
+    <thead><tr><th>الدقيقة</th><th>الصفحة</th><th>الجملة التي تُقال</th><th>الإشارة</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0:00</td><td>الغلاف</td><td>الافتتاحية الخمس كما هي أعلاه.</td><td>وقوف · لا ملف</td></tr>
+      <tr><td class="num">1:30</td><td class="num">01</td><td>«خمسة مؤشرات في نظرة: شراء 15.01 ضعف، تغطية 11.15 سنة، تركيز 99.98%، هامش 49.77%، تحصيل 99.91%. عينكم على الأول — الباقي كله نتيجة له.»</td><td>إصبع على البطاقة الأولى</td></tr>
+      <tr><td class="num">2:10</td><td class="num">02</td><td>«التعبئة 96.13% بالوحدات، ونازلة كل سنة؛ 3,147 سطر ناقص بقيمة 5.37 مليون — الرقم ده سطر بسطر، مش تقدير.»</td><td>خط الاتجاه</td></tr>
+      <tr><td class="num">2:50</td><td class="num">03</td><td>«93.65% التزام: 4,470 فاتورة متأخرة، و1,475 سطر عدّوا الثلاثين يوم. التأخير مش يومين — متوسطه 66 يومًا لما يقع.»</td><td>شريط الفئات</td></tr>
+      <tr><td class="num">3:30</td><td class="num">04</td><td>«سبعة موردين، اتنين واخدين 99.98%. القرار هنا تنويع، مش تفاوض سعر.»</td><td>مخطط التركيز</td></tr>
+      <tr><td class="num">4:10</td><td class="num">05</td><td>«475.3 مليون بالتكلفة، والـ227 صنف كلهم اتحركوا خلال سنة. يعني المشكلة كمية شراء، مش ركود أصناف.»</td><td>الشلال</td></tr>
+      <tr><td class="num">4:40</td><td class="num">06</td><td>«4,626 سطر خاسر، والخسارة مركزة في أربع أصناف. ده مش هامش عام — ده تسعير صنف.»</td><td>الشلال المقلوب</td></tr>
+      <tr><td class="num">5:00</td><td class="num">07</td><td>«وآخر صفحة صفحة الطمأنينة: 99.91% مسدد، والرصيد المفتوح 113,371.57 كله في أول 30 يوم. أسئلتكم.»</td><td>توقف · خطوة للخلف</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>جمل التمرير بين الصفحات</h3>
+  <p>لا تنتقل بصمت من صفحة إلى صفحة. كل انتقال جملة واحدة تربط سبب الصفحة التالية بسببها السابقة:</p>
+  <ul>
+    <li>من 01 إلى 02: «قلنا الطلب مسجّل — طيب هو بينفّذ منه كام؟»</li>
+    <li>من 02 إلى 03: «واللي بينفّذ — بيوصل في وقته ولا لأ؟»</li>
+    <li>من 03 إلى 04: «واللي يوصل متأخر — مين اللي مأخره؟ المورد.»</li>
+    <li>من 04 إلى 05: «واللي بيتشترى — بيروح فين؟ يتكدس.»</li>
+    <li>من 05 إلى 06: «واللي بيتكدس — بيتباع بكام؟»</li>
+    <li>من 06 إلى 07: «واللي بيتباع — فلوسه بتتحصّل ولا لأ؟»</li>
+  </ul>
+
+  <div class="callout good"><b>قاعدة الأربعين ثانية:</b> للصفحة أربعون ثانية: عشر للبطاقات، وعشرون للرسم، وعشر لسؤال الشارك. لا تشرح الحقول ولا الفلاتر — هذه أسئلة تُجاب عند السؤال لا في العرض. ومن يطلب التفاصيل: «عندي الحقول كاملة في تقرير الخطة، القسم الخاص بالصفحة.»</div>
+</section>
+
+<section id="s04">
+  <div class="sec-head">
+    <div class="sec-no">04</div>
+    <div class="sec-h">
+      <div class="sec-kicker">Q&amp;A BANK · <span class="tname">16 questions</span></div>
+      <h2>بنك الأسئلة: ستة عشر سؤالًا محتملًا</h2>
+      <p class="sec-role">أربعة أنواع من الشاركس وأربعة أسئلة لكل نوع، وكل رد ثلاث جمل: الرقم، ثم مصدره، ثم القرار.</p>
+    </div>
+    <div class="sec-stat"><span class="big">16</span><span class="lbl">سؤالًا</span></div>
+  </div>
+
+  <p>ترتيب الرد واحد في كل سؤال: <b>الجملة الأولى رقم أو حكم صريح</b>، والثانية مصدره، والثالثة ما يترتب عليه. إذا لم يكفِ الوقت، تُقال الجملة الأولى وحدها — وهي الأولى في كل بطاقة.</p>
+
+  <h3>الشارك المالي</h3>
+  <div class="qas">
+    <div class="qa">
+      <div class="qa-h"><span class="chip2 c-fin">مالي</span><span class="q">العائد إيه؟ الفلوس اللي هتورّيني دي هتوفر كام؟</span></div>
+      <div class="qa-b">
+        <p class="first"><b>475.3 مليون جنيه قيمة المخزون بالتكلفة عند تغطية 11.15 سنة؛ النزول لتغطية ثلاث سنوات يحرّر نحو 347 مليون — تقدير حسابي بثبات الطلب، مش وعد.</b></p>
+        <p>يبقى في المخزن نحو 128 مليونًا تغطي ثلاث سنوات. الحساب: 475.3 × 3 ÷ 11.15.</p>
+        <p>القرار المعلن: الإفراج عن رأس المال المحتجز، مالكه المالية والمخزون، من صفحة 05.</p>
+      </div>
+      <div class="qa-src">المصدر: جدول المخزون، القسم 02 من تقرير الخطة.</div>
+    </div>
+    <div class="qa">
+      <div class="qa-h"><span class="chip2 c-fin">مالي</span><span class="q">الأرقام من 2013 لـ2016 — تنفع قرار النهارده إزاي؟</span></div>
+      <div class="qa-b">
+        <p class="first"><b>النافذة 41 شهرًا وهي كامل تاريخ الشركة المسجّل؛ القيمة إننا نثبت نمطًا، واللوحة مربوطة بالمصدر فتتحدث مع البيانات.</b></p>
+        <p>ومقارنة 2016 مضبوطة على خمسة أشهر فقط، وكل مقارنة زمنية شهرًا بشهر — لأن السنة جزئية.</p>
+        <p>والأسئلة والقرارات هي التي لا تتغير؛ الأرقام وحدها تتحدث.</p>
+      </div>
+      <div class="qa-src">المصدر: حدود النافذة والفجوة السادسة، القسمان 02 و03.</div>
+    </div>
+    <div class="qa">
+      <div class="qa-h"><span class="chip2 c-fin">مالي</span><span class="q">إيه أغلى حاجة في المشروع؟</span></div>
+      <div class="qa-b">
+        <p class="first"><b>البنية بأدوات موجودة أصلًا — قاعدة البيانات ولوحة التقارير؛ التكلفة الحقيقية هي وقت القرار، لا الترخيص.</b></p>
+        <p>المستودع ثلاث طبقات على خادم واحد، والاستعلامات الستة كلها قراءة بسيطة قابلة للتدقيق — لا جداول مؤقتة ولا عمليات معقدة.</p>
+        <p>أي توسعه لاحقًا تبدأ من الطبقة الذهبية دون مساس بالخام.</p>
+      </div>
+      <div class="qa-src">المصدر: قسم الاستعلامات، القسم 15.</div>
+    </div>
+    <div class="qa">
+      <div class="qa-h"><span class="chip2 c-fin">مالي</span><span class="q">رقم واحد بس أصدقه — تختار إيه؟</span></div>
+      <div class="qa-b">
+        <p class="first"><b>3,147 سطرًا ناقصًا: محسوب بالوحدة والقيمة وبالعميل، وممكن يتراجع سطرًا بسطر.</b></p>
+        <p>الوحدات الناقصة 360,276 بقيمة 5,372,935.20، موزعة على 3,085 أمرًا من 73,595.</p>
+        <p>هذا ليس إحصاءً عامًا؛ هو مسار نقص كامل يمكن فتحه وتتبعه.</p>
+      </div>
+      <div class="qa-src">المصدر: جدول الخدمة والنفاد، القسم 02.</div>
+    </div>
+  </div>
+
+  <h3>الشارك التقني</h3>
+  <div class="qas">
+    <div class="qa">
+      <div class="qa-h"><span class="chip2 c-tech">تقني</span><span class="q">ليه مستودع ثلاث طبقات لمشروع حجمه 16 جدولًا؟</span></div>
+      <div class="qa-b">
+        <p class="first"><b>لأن كل طبقة تجيب سؤالًا مختلفًا: الخام يحفظ الأصل، والفضي ينظف مع حفظ المعنى، والذهبي يعرض قرارًا.</b></p>
+        <p>والاختبار: أعداد الصفوف متطابقة في الطبقات الثلاث للكيانات الستة — لا صف ضاع ولا صف تكرر.</p>
+        <p>فإن سأل البناء عن مصدر رقم في التقرير، يفتح عرضًا ذهبيًا واحدًا ويجد نفس العدد.</p>
+      </div>
+      <div class="qa-src">المصدر: خريطة الفضة، وتقرير التصميم.</div>
+    </div>
+    <div class="qa">
+      <div class="qa-h"><span class="chip2 c-tech">تقني</span><span class="q">29 علاقة على 16 جدولًا — مش كتير؟ وليه فيه علاقات غير نشطة؟</span></div>
+      <div class="qa-b">
+        <p class="first"><b>29 علاقة: 25 نشطة و4 غير نشطة، وكل واحدة لها سبب موثق.</b></p>
+        <p>غير النشطة ليست زينة: علاقتا وعد التسليم تنشطان بـ<bdi>USERELATIONSHIP</bdi> حين نقيس الوعد بدل الفاتورة، وعلاقتا المنتقي جاهزتان لحين ربط السطور. والجسر الوحيد نشط في الاتجاهين عمدًا.</p>
+        <p>التفصيل كامل في تقرير العلاقات، والعدد تحققنا منه على النموذج نفسه.</p>
+      </div>
+      <div class="qa-src">المصدر: تقرير «Relationships - Active vs Inactive».</div>
+    </div>
+    <div class="qa">
+      <div class="qa-h"><span class="chip2 c-tech">تقني</span><span class="q">إيه أكبر عيب في اللوحة؟</span></div>
+      <div class="qa-b">
+        <p class="first"><b>ثلاث نقاط بناء نعرفها قبل الاجتماع: خط الحركة الشهرية في 05، وشريط الخسائر في 06، وبطاقة أعلى الأرصدة في 07.</b></p>
+        <p>الأولى تعتمد على تطابق قيم الاتجاه مع فلتر المقياس؛ والثانية يجب أن تتغير مع الفئة والفلتر؛ والثالثة يجب أن تعرض 113,371.57 من المقياس لا 267,011.44 من العمود الخام.</p>
+        <p>ذكرها قبل السؤال يجعلها فحوصًا لا عيوبًا — وهي مسجلة في القسم 16 من تقرير الخطة.</p>
+      </div>
+      <div class="qa-src">المصدر: حالة التسليم، القسم 16.</div>
+    </div>
+    <div class="qa">
+      <div class="qa-h"><span class="chip2 c-tech">تقني</span><span class="q">ليه مش بيانات لحظية؟</span></div>
+      <div class="qa-b">
+        <p class="first"><b>القرارات هنا شهرية لا ثانية؛ اللوحة تقرأ من مستودع يُحدَّث بدفعة، وإن لزم اللحظي فالذهبية تُقرأ مباشرة دون تغيير النموذج.</b></p>
+        <p>التحديث اللحظي سؤال تقني بحت لا يغير أي رقم في هذا التقرير. والبنية مفتوحة للتحول عندما يطلبه النشر الآلي.</p>
+        <p>المهم أن كل رقم في التقرير له مصدر ثابت قابل لإعادة الحساب.</p>
+      </div>
+      <div class="qa-src">المصدر: تصميم المستودع، وتقرير النموذج.</div>
+    </div>
+  </div>
+
+  <h3>شارك البزنس</h3>
+  <div class="qas">
+    <div class="qa">
+      <div class="qa-h"><span class="chip2 c-biz">بزنس</span><span class="q">مين اللي هيستخدم اللوحة فعلًا؟</span></div>
+      <div class="qa-b">
+        <p class="first"><b>سبعة مالكي قرار، لا جمهور: التخطيط والمشتريات، العمليات والمخزون، التوزيع، المشتريات، المالية والمخزون، التسعير، وحوكمة البيانات.</b></p>
+        <p>كل صفحة تنتهي بقرار مكتوب في زاوية واحدة، ومعه هدف مقترح معلن كهدف لا كقياس.</p>
+        <p>اللوحة ليست تقريرًا يُقرأ — هي سبع محطات تُتخذ عندها قرارات.</p>
+      </div>
+      <div class="qa-src">المصدر: جدول القرارات السبعة، القسم 04.</div>
+    </div>
+    <div class="qa">
+      <div class="qa-h"><span class="chip2 c-biz">بزنس</span><span class="q">أول حاجة هتعملها بكرة الصبح إيه؟</span></div>
+      <div class="qa-b">
+        <p class="first"><b>ربط أوامر الشراء بالطلب الفعلي: النسبة اليوم 15.01 ضعف، والهدف 3–4 أضعاف الطلب السنوي.</b></p>
+        <p>المالك: التخطيط والمشتريات. والصفحتان اللتان تحملان المتابعة: 04 و05.</p>
+        <p>هذا أول قرار لأنه السبب الجذري لكل ما بعده — المخزون والتغطية والتمويل.</p>
+      </div>
+      <div class="qa-src">المصدر: القرار الأول، القسم 04.</div>
+    </div>
+    <div class="qa">
+      <div class="qa-h"><span class="chip2 c-biz">بزنس</span><span class="q">نجاح اللوحة بيتقاس بإيه؟</span></div>
+      <div class="qa-b">
+        <p class="first"><b>بعدد القرارات التي تغيّرت لا بعدد الزيارات: التعبئة من 94.50% إلى 97%+، والتغطية من 11.15 إلى 3 سنوات، ومورد ثالث بحصة 10%+.</b></p>
+        <p>تسعير الأصناف الخاسرة هدفه هامش غير سالب للأصناف الثمانية عشر، والتسليم خفض الأسطر المتأخرة فوق 30 يومًا إلى النصف خلال دورة.</p>
+        <p>كل هدف له مالك وصفحة — هذا ما يجعل المتابعة ممكنة.</p>
+      </div>
+      <div class="qa-src">المصدر: جدول الأهداف، القسم 04.</div>
+    </div>
+    <div class="qa">
+      <div class="qa-h"><span class="chip2 c-biz">بزنس</span><span class="q">إيه اللي مش موجود في اللوحة؟</span></div>
+      <div class="qa-b">
+        <p class="first"><b>ست فجوات موثقة عن قصد — أولها أن 84 فاتورة بلا رصد تسليم، أي 284 سطرًا بنسبة 0.12%.</b></p>
+        <p>ومعها تغطية سلسلة التبريد، وعرضان خاصان بلا ربط، والتأخير الشاذ فوق السنة، والمهلة الفعلية 1–3 أيام مقابل 12 في بطاقة الصنف، وسنة 2016 الجزئية.</p>
+        <p>غير المقيس لا نرسمه؛ نوثّقه كحدود في القسمين 02 و03.</p>
+      </div>
+      <div class="qa-src">المصدر: فجوات البيانات الست، القسم 03.</div>
+    </div>
+  </div>
+
+  <h3>شارك الحوكمة</h3>
+  <div class="qas">
+    <div class="qa">
+      <div class="qa-h"><span class="chip2 c-gov">حوكمة</span><span class="q">الرقم ده متجمّع إزاي؟ وريني الحساب.</span></div>
+      <div class="qa-b">
+        <p class="first"><b>القسم 15 فيه ستة استعلامات قراءة بسيطة، وكل مقياس جنبه عموده؛ الالتزام مثلًا: 4,470 ÷ 70,426 = 6.35%، و1 − النسبة = 93.65%.</b></p>
+        <p>وكل استعلام مكتوب بصيغة قابلة للنسخ والتشغيل عندكم.</p>
+        <p>لو السؤال عن تعريف لا حساب، فالتعريفات في القسم 14: أين يُحسب كل مقياس.</p>
+      </div>
+      <div class="qa-src">المصدر: الاستعلامات ومصادر المقاييس، القسمان 15 و14.</div>
+    </div>
+    <div class="qa">
+      <div class="qa-h"><span class="chip2 c-gov">حوكمة</span><span class="q">إزاي نضمن إن الأرقام مش هتكدب مع التحديث؟</span></div>
+      <div class="qa-b">
+        <p class="first"><b>كل صفحة تحمل تذييلًا: نافذة البيانات، وعدد السطور المستبعدة، وآخر تحديث — وغياب التذييل يجعل الرقم غير قابل للدفاع.</b></p>
+        <p>المستبعد لا يُخفى: 84 فاتورة غير مرصودة تظهر أسفل الرقم لا تُطرح بصمت.</p>
+        <p>ومصفوفة التتبع تربط كل مشكلة بصفحتها ورسمها حتى لا ينفصل الرقم عن القرار.</p>
+      </div>
+      <div class="qa-src">المصدر: قاعدة الحوكمة، القسمان 03 و13.</div>
+    </div>
+    <div class="qa">
+      <div class="qa-h"><span class="chip2 c-gov">حوكمة</span><span class="q">مين راجع الأرقام دي قبل ما تجيبها هنا؟</span></div>
+      <div class="qa-b">
+        <p class="first"><b>كل رقم خرج من استعلام مباشر على المستودع، وأعيد حسابه عند الخلاف بدل اعتماد تقرير سابق.</b></p>
+        <p>والدليل الأقوى: أعداد الصفوف متطابقة بين الطبقات الثلاث — أي 231,412 سطر أمر، و228,265 سطر فاتورة في الثلاث سواء.</p>
+        <p>وأرقام الصورة المرفوعة في تقرير الخطة هي نفسها التي يعرضها المستودع اليوم.</p>
+      </div>
+      <div class="qa-src">المصدر: جدول الأرقام المؤكدة، القسم 02.</div>
+    </div>
+    <div class="qa">
+      <div class="qa-h"><span class="chip2 c-gov">حوكمة</span><span class="q">إيه اللي خلاك تغيّر رأيك أثناء المشروع؟</span></div>
+      <div class="qa-b">
+        <p class="first"><b>ثلاثة قرارات موثقة بتواريخها: إلغاء صفحة الثقة في 25 نوفمبر، ونقل القمع إلى صفحة 05، واستبدال الشلال رسمًا واحدًا في 05 و06 يوم 26.</b></p>
+        <p>والتغييرات مسجلة في القسم 16 بيتاريخها وسببها — لا تغيير خلفي.</p>
+        <p>وهذا ما يفرّق بين مشروع يُدار بالدليل ومشروع يُجمّل آخر لحظة.</p>
+      </div>
+      <div class="qa-src">المصدر: حالة التسليم، القسم 16.</div>
+    </div>
+  </div>
+</section>
+
+<section id="s05">
+  <div class="sec-head">
+    <div class="sec-no">05</div>
+    <div class="sec-h">
+      <div class="sec-kicker">TRAPS · <span class="tname">6 traps</span></div>
+      <h2>الفخاخ الستة: الرد الذي يوقّعك والرد الذي ينجّيك</h2>
+      <p class="sec-role">ستة أسئلة تبدو بريئة، والفرق بين جوابها الأول وجوابها الثاني هو الفرق بين شك وثقة.</p>
+    </div>
+    <div class="sec-stat"><span class="big">6</span><span class="lbl">فخاخ</span></div>
+  </div>
+
+  <p>الفخ هنا ليس سؤالًا صعبًا؛ هو سؤال جوابه الظاهر يبدو منطقيًا لكنه يفتح باب شك أوسع. القاعدة: <b>لا تدافع عمّا لا يهم، وأجب عما يهم برقم من صفحة.</b></p>
+
+  <div class="tblwrap"><table class="tr">
+    <thead><tr><th style="width:27%">الموقف</th><th style="width:36%">الرد الذي يوقّعك</th><th style="width:37%">الرد الذي ينجّيك</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="st">«الشغل ده أكاديمي — مفيهوش قرار.»</td>
+        <td class="bad">«لأ، عملي جدًا، بنينا مستودعًا ولوحة…» — دفاع عن الأدوات يقرأ اعترافًا بلا قيمة.</td>
+        <td class="good">«كل صفحة لها مالك قرار. صفحة 06 تقول إن أربع أصناف تحمل 85.65% من الخسارة — قرار تسعير يُتخذ بكرة.»</td>
+      </tr>
+      <tr>
+        <td class="st">«اختار رقمًا واحدًا بس.»</td>
+        <td class="bad">يبدأ التعداد: «15 والا 475 والا 99.98…» — يضيع في القائمة.</td>
+        <td class="good">«15.01 ضعفًا: الـ475 مليون نتيجة له، وتدهور الخدمة نتيجة له، والأولوية كلها تبدأ منه.»</td>
+      </tr>
+      <tr>
+        <td class="st">«الخط الشهري في صفحة 05 فاضي — اللوحة ناقصة.»</td>
+        <td class="bad">إنكار أو صمت، أو «مشكلة في باور بي آي» — تحويل العيب إلى سبب خارجي.</td>
+        <td class="good">«صح، وهي نقطة تحقق معلنة: المقياس يفلتر اتجاهات بصيغة إنجليزية والقيم مسجلة بصيغة أخرى. الحل توحيد القيم، والجدول الشهري يعمل.»</td>
+      </tr>
+      <tr>
+        <td class="st">«اللوحة تقول 267,011.44 وتقريرك يقول 113,371.57 — مين الصح؟»</td>
+        <td class="bad">«الاتنين صح» — جملة تدمّر مصداقية التقرير كله.</td>
+        <td class="good">«الصحيح 113,371.57 من المقياس المحسوب؛ 267,011.44 عمود خام غير مفلتر، ولازم يُشال من البطاقة. الفرق موثق في القسم 16.»</td>
+      </tr>
+      <tr>
+        <td class="st">«لو رجع بك الزمن، هتعمل إيه غير؟»</td>
+        <td class="bad">«مفيش حاجة، كله كان مظبوط» — نفي للتعلم، وهو أول ما يفقد الثقة.</td>
+        <td class="good">«أبدأ بفجوات البيانات قبل الرسومات. صفحة الثقة أُلغيت لهذا السبب يوم 25 نوفمبر — والدرس أن الحوكمة تقرير قبل أن تكون صفحة.»</td>
+      </tr>
+      <tr>
+        <td class="st">«إنت متأكد من كل رقم؟»</td>
+        <td class="bad">«أيوه، كله متأكد» — جواب مطلق ينتظر أول استثناء.</td>
+        <td class="good">«كل رقم في اللوحة له استعلام. والأرقام التي لم تُقس هي المذكورة كست فجوات. سؤالك عن رقم بعينه أفتح استعلامه الآن.»</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout"><b>فخ الصمت:</b> إذا سُئلت عن رقم لا تحفظه، فالجملة المنجية: «الرقم الدقيق عندي في القسم 02، والاتجاه الذي أضمنه هو كذا — وأبعته لكم بعد الاجتماع.» الأمانة في اللحظة أغلى من رقم مُجتهد فيه. والقاعدة الصريحة: <b>ممنوع إنتاج رقم من الذاكرة على المسرح.</b></div>
+
+  <blockquote style="margin:18px 0 6px;padding:18px 20px;background:#1b1e23;color:#efece2;border-inline-start:3px solid var(--gold);font-size:14.5px;line-height:2;page-break-inside:avoid">
+    «في شارك تانك، آخر سؤال دايمًا هو: <b style="color:#fff">لو مشروعك ده ما اتبناش، إيه اللي هيحصلك؟</b> وجوابه عندنا جاهز: الشركة هتفضل تشتري خمسة عشر ضعف اللي بتبيعه، وتدفن 475 مليون في المخزن، وتشوف الخدمة بتنزل سنة ورا سنة — وكل ده موثّق، ومش محتاج حد يصدقني، محتاج بس يفتح صفحة.»
+    <span style="display:block;margin-top:8px;font-size:11px;color:#c9a24f">— الجملة الختامية قبل الحكم</span>
+  </blockquote>
+</section>
+
+<section id="s06">
+  <div class="sec-head">
+    <div class="sec-no">06</div>
+    <div class="sec-h">
+      <div class="sec-kicker">PROTOCOL · <span class="tname">interruptions</span></div>
+      <h2>بروتوكول المقاطعة: أربع خطوات وثلاث جمل</h2>
+      <p class="sec-role">ماذا تفعل في الثانية الأولى من المقاطعة، وكيف ترد على «مش فاهم» و«الرقم ده غلط»، ومتى تعود إلى الشاشة.</p>
+    </div>
+    <div class="sec-stat"><span class="big">4</span><span class="lbl">خطوات</span></div>
+  </div>
+
+  <p>المقاطعة في شارك تانك ليست سوء أدب؛ هي اختبار ثبات. من يرتبك عند أول قطع يخسر الساعة كلها. البروتوكول الثابت يجعل كل مقاطعة تمر بنفس المسار رباعي الخطوات، فيبقى الصوت هادئًا والإيقاع محفوظًا.</p>
+
+  <div class="proto">
+    <div><span class="pn">1</span><b>اسمع كاملًا</b><p>لا تقاطع السؤال ولا تكمل جملتك. انظر إلى السائل حتى ينهي، وعدّ ثلاث ثوانٍ قبل الرد.</p></div>
+    <div><span class="pn">2</span><b>اعترف بالصيغة</b><p>«سؤال مهم» أو «سؤال في محله» — جملة واحدة تعيد السؤال إلى ملعبه، فلا تبدو الإجابة دفاعية.</p></div>
+    <div><span class="pn">3</span><b>رقم واحد</b><p>أجب بالجملة الأولى من بطاقة السؤال: رقم أو حكم صريح. لا تشرح بعدها إلا إن طُلب.</p></div>
+    <div><span class="pn">4</span><b>دليل ثم عودة</b><p>«مصدره القسم 02 — وأرجع لصفحة كذا.» العودة إلزامية حتى لا يتحول العرض إلى حوار مفتوح.</p></div>
+  </div>
+
+  <div class="tele">
+    <div class="tele-h">SCENARIO A · قطعك وسط صفحة 03<span class="tm">10 SECONDS</span></div>
+    <div class="tele-b">
+      <p><span class="sd">[يقطعك شارك: «التأخير ده كلام النظم مش كلام الشارع»]</span>
+      سؤال في محله. <b>4,470 فاتورة</b> اتأخرت عن موعدها المسجّل في الأمر نفسه — يعني التأخير محسوب على الوعد اللي الشركة وعدت بيه. مصدره القسم 02، وأرجع لصفحة 03.</p>
+    </div>
+  </div>
+
+  <div class="tele">
+    <div class="tele-h">SCENARIO B · «مش فاهم»<span class="tm">15 SECONDS</span></div>
+    <div class="tele-b">
+      <p><span class="sd">[قالها شارك بعد جملة فيها تعبئة 96.13%]</span>
+      تحت أمرك — أقوله بطريقة تانية: من كل <b>مائة وحدة</b> طلبها العميل، وصل <b>96</b>، واتنقص <b>4</b>. والحساب ده بالوحدات، مش بعدد الفواتير — عشان كده بيختلف عن نسبة التسليم.</p>
+    </div>
+  </div>
+
+  <div class="tele">
+    <div class="tele-h">SCENARIO C · رقم لا تحفظه<span class="tm">10 SECONDS</span></div>
+    <div class="tele-b">
+      <p><span class="sd">[سُئلت عن متوسط أيام التأخير ولم تتذكره]</span>
+      الرقم الدقيق عندي في القسم 02 — اللي بضمنه إن التأخير لما بيقع بيعدّي الشهرين. أفتح الجدول دلوقتي، والقرار مش بيتغير: تقصير الأسطر اللي عدّت الثلاثين يومًا.</p>
+    </div>
+  </div>
+
+  <h3>اللغة ولغة الجسد</h3>
+  <ul>
+    <li><b>المصطلح الأجنبي يُقال مرة ومعه معناه:</b> «التغطية — يعني المخزون يكفي كام شهر بيع». مرة واحدة تكفي؛ الترجمة المتكررة تُقرأ استعلاءً.</li>
+    <li><b>الإشارة إلى الشاشة لا إلى الورق:</b> كل رقم يُشار إليه على اللوحة. الورق للأسئلة، والشاشة للأرقام.</li>
+    <li><b>عشر ثوانٍ لكل شارك:</b> وزّع النظر بينهم أثناء الجملة الواحدة، وابدأ الإجابة بمن سأل.</li>
+    <li><b>جملة كل ثمانية إلى عشرة ثوانٍ:</b> الجملة الطويلة تُقرأ تبريرًا. الإيقاع القصير يُقرأ ثقة.</li>
+    <li><b>لا تجزم في رقم لم تتأكد منه:</b> «متأكد» و«تقريبًا» ليسا مترادفين، واستعمالهما في غير موضعهما هو ما يُفقد الثقة لا الرقم الغائب.</li>
+    <li><b>سؤال لغة الواجهة:</b> «القرار لسه مفتوح ولا بيغيّر رقمًا واحدًا. اللي يهم إن كل شاشة عندها قراءة عربية كاملة في دليل الصفحات.»</li>
+  </ul>
+
+  <div class="callout good"><b>قاعدة الإيقاع:</b> في كل دقيقتين على المسرح، توقف مرة واحدة لجملة قصيرة: «عايزين ندخل على اللي بعدها؟» السؤال يعيد إليك الساعة، ويحوّل المقاطعة القادمة إلى إذن عبور بدل قطع.</div>
+</section>
+
+<section id="s07">
+  <div class="sec-head">
+    <div class="sec-no">07</div>
+    <div class="sec-h">
+      <div class="sec-kicker">BACKUP · <span class="tname">safety kit</span></div>
+      <h2>حقيبة الطوارئ: إن فشل العرض أو ضاق الوقت</h2>
+      <p class="sec-role">خمس نوافذ تُفتح قبل الدخول، وخطة فشل العرض، وخطة الدقيقة الأخيرة.</p>
+    </div>
+    <div class="sec-stat"><span class="big">5</span><span class="lbl">نوافذ</span></div>
+  </div>
+
+  <p>الشاركس لا يعرفون أن العارض نسخة واحدة؛ إن فشل العرض فهم يقولون ذلك. الحقيبة تجعل الفشل حدثًا تقنيًا لا حدثًا محرجًا. وقاعدة النجاة واحدة: <b>كل ما في اللوحة موجود في التقرير، وكل ما في التقرير له استعلام.</b></p>
+
+  <div class="tblwrap"><table>
+    <thead><tr><th>النافذة</th><th>متى تُفتح</th><th>ماذا تُظهر</th></tr></thead>
+    <tbody>
+      <tr><td class="st">هذا التقرير — بطاقة الجيب</td><td>للأرقام الثمانية وقاعدة الرد</td><td>ثمانية أرقام وثلاث جمل تُقال بلا شاشة.</td></tr>
+      <tr><td class="st">تقرير الخطة · القسم 02</td><td>أول سؤال «مصدر الرقم إيه؟»</td><td>جدول الأرقام المؤكدة بسبع مجموعات ومصدر كل قيمة.</td></tr>
+      <tr><td class="st">تقرير الخطة · القسم 15</td><td>أول طلب «وريني الحساب»</td><td>ستة استعلامات قراءة قابلة للنسخ والتشغيل.</td></tr>
+      <tr><td class="st">تقرير العلاقات</td><td>سؤال النموذج: 29 علاقة والنشط وغير النشط</td><td>خريطة العلاقات وأسباب النشاط و<bdi>USERELATIONSHIP</bdi>.</td></tr>
+      <tr><td class="st">اللوحة — نسخة محلية</td><td>من الدقيقة الأولى</td><td>سبع صفحات تعمل بلا إنترنت، بنفس الأرقام.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="tele">
+    <div class="tele-h">SCENARIO D · العرض لم يفتح<span class="tm">20 SECONDS</span></div>
+    <div class="tele-b">
+      <p><span class="sd">[الشاشة سوداء أو اللوحة لا تستجيب — لا تعتذر مرتين]</span>
+      مش مشكلة — عندي التقرير كامل قدامكم بالأرقام والرسومات، وكل رقم فيه هو نفس رقم اللوحة. نبدأ بالأهم: <b>خمسة عشر ضعفًا</b> في الشراء، وتغطية <b>11.15 سنة</b>، و<b>475 مليون</b> محتجزة في المخزن.</p>
+    </div>
+  </div>
+
+  <div class="callout danger"><p><b>ممنوعات اللحظة الحرجة:</b></p>
+    <p><b>أولًا:</b> لا تعِد حساب رقم في رأسك على المسرح — إن لم تجده، قل «أفتحه الآن».</p>
+    <p><b>ثانيًا:</b> لا تلُم الأداة («باور بي آي بيهنج») — اجعلها مسألة جهاز لا مسألة مشروع.</p>
+    <p><b>ثالثًا:</b> لا تعتذر أكثر من مرة واحدة، ولا تُطل في الشرح التقني للفشل.</p>
+  </div>
+
+  <h3>خطة الدقيقة الأخيرة</h3>
+  <p>إن قُطع الوقت ولم يبقَ سوى تسعين ثانية، فعندك ثلاث جمل فقط: <b>«خمسة عشر ضعفًا في الشراء. سبع صفحات، كل واحدة تنتهي بقرار ومالك. اطلب موافقتكم على تقرير الخطة وبدء القرارين الأولين.»</b> ثم توقف. الجملة الثالثة هي الطلب؛ من لا يطلب صراحة لا يُمنح.</p>
+</section>
+
+<section id="s08">
+  <div class="sec-head">
+    <div class="sec-no">08</div>
+    <div class="sec-h">
+      <div class="sec-kicker">CLOSING · <span class="tname">20 seconds + ask</span></div>
+      <h2>الخاتمة والطلب: عشرون ثانية وثلاثة قرارات</h2>
+      <p class="sec-role">آخر ما يسمعه الحكام هو ما يتذكرونه؛ فليكن رقمًا واحدًا وطلبًا واحدًا.</p>
+    </div>
+    <div class="sec-stat"><span class="big">20</span><span class="lbl">ثانية</span></div>
+  </div>
+
+  <p>الخاتمة ليست تكرارًا للعرض؛ إنها تقليصه إلى قرار. تُقال واقفًا، بلا إشارة إلى الشاشة، وبعدها صمت لا يُملأ.</p>
+
+  <div class="tele">
+    <div class="tele-h">CLOSING · 20 SECONDS<span class="tm">LAST 0:20</span></div>
+    <div class="tele-b">
+      <p><span class="sd">[خطوة للأمام · اليدان مفتوحتان · بلا شاشة]</span>
+      في خمس دقايق شفتوا سبع صفحات، وكل واحدة تجاوب سؤال صاحب قرار واحد. الرقم اللي بيتحكم في السبعة كلهم <b>15.01</b> — شراء خمسة عشر ضعف البيع. <b>سبع قرارات</b>، سبعة مالكين، لكل واحد هدف. طلبي: موافقتكم على تقرير الخطة، وبداية <b>القرارين الأولين</b> — ربط الشراء بالطلب، وتنويع المورد — خلال أسبوعين. والتقرير والاستعلامات معاكم. شكرًا — وليّا أسئلتكم.</p>
+    </div>
+  </div>
+
+  <h3>الطلب بالأرقام</h3>
+  <div class="tblwrap"><table class="t3">
+    <thead><tr><th>القرار الأول</th><th>الوضع الحالي</th><th>الهدف</th><th>المالك</th><th>الصفحة</th></tr></thead>
+    <tbody>
+      <tr><td>ربط أوامر الشراء بالطلب الفعلي</td><td class="num">15.01×</td><td class="num">3 – 4×</td><td>التخطيط والمشتريات</td><td class="num">04 · 05</td></tr>
+      <tr><td>تنويع مصدر التوريد</td><td class="num">99.98%</td><td class="num">مورد ثالث ≥ 10%</td><td>المشتريات</td><td class="num">04</td></tr>
+      <tr><td>إيقاف نزيف التعبئة</td><td class="num">94.50%</td><td class="num">97%+</td><td>العمليات والمخزون</td><td class="num">02</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout good"><p><b>بعد «شكرًا»:</b></p>
+    <p>إن سُئلت «وإيه اللي هتقدمه إنت بعد كده؟» فالجواب جاهز: «التقرير مرجع الأرقام، ودليل الصفحات مرجع الشرح، وتقرير العلاقات مرجع النموذج — وحالة التسليم في القسم 16 تقول ما بُني وما تغيّر وما يبقى قبل العرض.»</p>
+    <p>وإن لم يبقَ سؤال: اصمت. الصمت بعد طلب واضح هو أقوى جملة في الغرفة.</p>
+  </div>
+</section>
+
+<section id="s09">
+  <div class="sec-head">
+    <div class="sec-no">09</div>
+    <div class="sec-h">
+      <div class="sec-kicker">POCKET CARD · <span class="tname">8 numbers</span></div>
+      <h2>بطاقة الجيب: ثمانية أرقام وثلاث جمل</h2>
+      <p class="sec-role">تُطبع وتُدخل القاعة. إن فشل كل شيء، هذه البطاقة تكفي للعرض والدفاع.</p>
+    </div>
+    <div class="sec-stat"><span class="big">8</span><span class="lbl">أرقام</span></div>
+  </div>
+
+  <div class="pocket">
+    <span class="pk">ON-STAGE CARD · احفظها قبل الاجتماع</span>
+    <div class="pnums">
+      <div><span class="pv">15.01×</span><span class="pl">شراء إلى طلب</span></div>
+      <div><span class="pv">475.3M</span><span class="pl">قيمة المخزون بالتكلفة</span></div>
+      <div><span class="pv">11.15</span><span class="pl">سنة تغطية</span></div>
+      <div><span class="pv">99.98%</span><span class="pl">تركيز موردين</span></div>
+      <div><span class="pv">96.13%</span><span class="pl">تعبئة بالوحدات</span></div>
+      <div><span class="pv">93.65%</span><span class="pl">التزام بالتسليم</span></div>
+      <div><span class="pv">5,372,935.20</span><span class="pl">قيمة الطلب غير الملبى</span></div>
+      <div><span class="pv">113,371.57</span><span class="pl">الرصيد المفتوح</span></div>
+    </div>
+    <p class="pp"><b>ثلاث جمل تُقال كما هي:</b> «الشركة بتشتري أكتر من اللي بتبيعه بخمسة عشر مرة.» · «كل صفحة عندها مالك قرار واحد، ومش بس رقم بيتفرج عليه.» · «كل رقم ليه استعلام، وست فجوات بيانات معلنة قبل ما حد يسأل عنها.»</p>
+    <p class="pp"><b>قاعدة الرد:</b> <span class="gd">الرقم، ثم مصدره، ثم القرار.</span> «93.65% — من 4,470 فاتورة متأخرة على 70,426 قابلة للرصد — والقرار تقصير التأخير الطويل.» وإن لم تحفظ الرقم: «أفتحه الآن» — ولا رقم من الذاكرة.</p>
+  </div>
+
+  <p class="small">البطاقة مشتقة من <a href="#s03" style="color:var(--accent)">العرض</a> و<a href="#s04" style="color:var(--accent)">بنك الأسئلة</a>؛ كل قيمة فيها مذكورة في القسم 02 من تقرير الخطة بنفس التقدير. لا أرقام تقريبية غير موسومة: التقدير الوحيد هو «نحو 347 مليونًا» وهو حسابي بثبات الطلب.</p>
+
+  <div class="callout"><b>تمرين الليلة قبل الاجتماع:</b> اقرأ الافتتاحية الخمس مرات بصوت عالٍ بساعة في اليد؛ ثم افتح كل صفحة وقل جملتها في أربعين ثانية؛ ثم اجعل زميلًا يسألك عشرة أسئلة من بنك الأسئلة عشوائيًا. من ينجح في التمرين الثالث لا يحتاج إلى الرابع.</div>
+
+  <div class="end-note">على مسرح المناقشة · دفاع المشروع بأسلوب شارك تانك · ستة عشر سؤالًا وستة فخاخ وثمانية أرقام · كل الأرقام من تقرير الخطة (28 نوفمبر 2026) · نافذة البيانات <b style="direction:ltr;unicode-bidi:isolate;display:inline-block">2013-01 → 2016-05</b></div>
+</section>
+
+</main>
+</div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  var bar=document.getElementById('pbar');
+  function mark(id){
+    links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){mark(e.target.id)}});
+    },{rootMargin:'-20% 0px -70% 0px'});
+    secs.forEach(function(s){io.observe(s)});
+  }
+  function prog(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    if(bar){bar.style.width=(p*100).toFixed(1)+'%';bar.style.opacity=p>0.01?'1':'0'}
+  }
+  document.addEventListener('scroll',prog,{passive:true});
+  prog();
+})();
+</script>
+</body>
+</html>

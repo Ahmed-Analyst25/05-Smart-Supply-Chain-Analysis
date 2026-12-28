@@ -1,0 +1,81 @@
+Changed database context to 'WideWorldImporters'.
+Purchasing.PurchaseOrderLines|8367
+Purchasing.PurchaseOrders|2074
+Purchasing.Suppliers|13
+Sales.Customers|663
+Sales.InvoiceLines|228265
+Sales.Invoices|70510
+Sales.OrderLines|231412
+Sales.Orders|73595
+Warehouse.StockItemHoldings|227
+Warehouse.StockItems|227
+Warehouse.StockItemTransactions|236667
+
+(11 rows affected)
+OrderLines per Order|1|5|3.1400000000000001
+
+(1 rows affected)
+InvoiceLines per Invoice|1|5|3.2400000000000002
+
+(1 rows affected)
+PO lines per Purchase Order|1|34|4.0300000000000002
+
+(1 rows affected)
+4|150|111.0
+
+(1 rows affected)
+73595|231412|9310904|177634276.40
+
+(1 rows affected)
+70510|228265|8950628|198043439.45
+
+(1 rows affected)
+Black and orange glass with care despatch tape 48mmx75m|125496|58200|67296
+"The Gu" red shirt XML tag t-shirt (White) 5XL|68472|23268|45204
+"The Gu" red shirt XML tag t-shirt (Black) 4XL|67860|23244|44616
+"The Gu" red shirt XML tag t-shirt (White) XS|67200|23196|44004
+Shipping carton (Brown) 305x305x305mm|151875|110075|41800
+"The Gu" red shirt XML tag t-shirt (White) XXS|64152|23328|40824
+Tape dispenser (Red)|56230|23630|32600
+"The Gu" red shirt XML tag t-shirt (White) M|69072|47100|21972
+"The Gu" red shirt XML tag t-shirt (Black) XL|68460|46500|21960
+"The Gu" red shirt XML tag t-shirt (Black) 7XL|72636|72636|0
+"The Gu" red shirt XML tag t-shirt (Black) XXL|68616|68616|0
+"The Gu" red shirt XML tag t-shirt (Black) XXS|73104|73104|0
+"The Gu" red shirt XML tag t-shirt (Black) L|66432|66432|0
+"The Gu" red shirt XML tag t-shirt (White) 3XL|69132|69132|0
+"The Gu" red shirt XML tag t-shirt (White) 3XS|68892|68892|0
+
+(15 rows affected)
+Stock Issue movements|228265|8950628.000
+Units on invoice lines|228265|8950628.000
+
+(2 rows affected)
+Outers received on purchase orders|8358|10284586.000
+Stock Receipt movements|8358|139418326.000
+
+(2 rows affected)
+Black and orange glass with care despatch tape 48mmx75m|50|25010688.000|-25010638.000
+"The Gu" red shirt XML tag t-shirt (Black) 4XL|25|18837585.000|-18837560.000
+"The Gu" red shirt XML tag t-shirt (White) XS|16|18686148.000|-18686132.000
+"The Gu" red shirt XML tag t-shirt (White) 5XL|3|18078336.000|-18078333.000
+"The Gu" red shirt XML tag t-shirt (White) XXS|27|17338224.000|-17338197.000
+Tape dispenser (Red)|24|11992016.000|-11991992.000
+Shipping carton (Brown) 305x305x305mm|38|11279700.000|-11279662.000
+"The Gu" red shirt XML tag t-shirt (Black) XL|48|9200760.000|-9200712.000
+"The Gu" red shirt XML tag t-shirt (White) M|20|8590812.000|-8590792.000
+Express post box 5kg (White) 350x280x130mm|1034169|-149250.000|1183419.000
+
+(10 rows affected)
+227|227
+
+(1 rows affected)
+227|227
+
+(1 rows affected)
+Orders|2013-01-01 00:00:00.0000000|2016-05-31 00:00:00.0000000
+Invoices|2013-01-01 00:00:00.0000000|2016-05-31 00:00:00.0000000
+PurchaseOrders|2013-01-01 00:00:00.0000000|2016-05-31 00:00:00.0000000
+StockItemTransactions|2013-01-01 12:00:00.0000000|2016-05-31 12:00:00.0000000
+
+(4 rows affected)

@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سلسلة التوريد · لوحة القرارات</title>
+<style>
+  :root{
+    --bg:#eef0f3;
+    --card:#ffffff;
+    --ink:#161b22;
+    --muted:#7b8494;
+    --line:#e7eaee;
+    --soft:#f6f7f9;
+    --teal:#1a7a5f;
+    --teal-d:#14655c;
+    --green:#1f8a5b;
+    --amber:#c98a1c;
+    --rust:#b9543a;
+    --cream:#f8f5ec;
+    --blue:#2456d6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;
+    font-size:14px;line-height:1.55;
+    background:
+      radial-gradient(1100px 380px at 82% -12%, #f7f2e4 0%, rgba(247,242,228,0) 62%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .num, b, strong{font-variant-numeric:tabular-nums}
+  .en{direction:ltr;unicode-bidi:isolate;text-align:left}
+  .ltr{direction:ltr;unicode-bidi:isolate}
+  [hidden]{display:none !important}
+  button{font-family:inherit}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex;align-items:center;gap:18px;
+    padding:10px 30px;background:#fff;border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:40;
+  }
+  .brand{display:flex;align-items:center;gap:11px;min-width:200px;cursor:pointer}
+  .logo{
+    width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(140deg,#12352f,#1f7a63);color:#fff;flex:0 0 auto;
+  }
+  .brand b{display:block;font-size:14.5px;line-height:1.2;letter-spacing:-.01em}
+  .brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:.04em}
+  .tb-title{flex:1;text-align:center;min-width:0}
+  .tb-title b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tb-title span{display:block;font-size:10.5px;color:var(--muted)}
+  .tools{display:flex;align-items:center;gap:9px;min-width:200px;justify-content:flex-end}
+  .filterbtn{
+    display:flex;align-items:center;gap:8px;border:0;cursor:pointer;
+    background:#101820;color:#fff;border-radius:999px;padding:9px 17px;
+    font-size:12.5px;font-weight:700;transition:transform .15s,background .15s;
+  }
+  .filterbtn:hover{background:#1c2733;transform:translateY(-1px)}
+  .filterbtn .fb-c{
+    background:#2f9e88;color:#fff;border-radius:999px;min-width:20px;height:20px;
+    display:grid;place-items:center;font-size:10.5px;font-weight:800;padding:0 5px;
+  }
+  .icobtn{
+    width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+    background:#fff;display:grid;place-items:center;cursor:pointer;color:#4d5561;
+    transition:background .15s;
+  }
+  .icobtn:hover{background:#f5f6f8}
+  .avatar{
+    width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(140deg,#d9a441,#b9543a);color:#fff;font-size:11px;
+    font-weight:700;letter-spacing:.02em;
+  }
+
+  /* ---------- icon rail ---------- */
+  .rail{
+    position:fixed;inset-inline-start:14px;top:72px;z-index:35;
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:7px;display:flex;flex-direction:column;gap:3px;
+    box-shadow:0 8px 24px rgba(16,24,32,.07);
+  }
+  .rail button{
+    width:42px;height:42px;border-radius:12px;border:0;background:transparent;
+    color:#6b7380;display:grid;place-items:center;cursor:pointer;position:relative;
+    transition:background .15s,color .15s;
+  }
+  .rail button:hover{background:#f2f4f6;color:#232b35}
+  .rail button.on{background:#101820;color:#fff}
+  .rail button .tip{
+    position:absolute;inset-inline-end:52px;top:50%;transform:translateY(-50%);
+    background:#101820;color:#fff;font-size:11px;font-weight:600;border-radius:8px;
+    padding:5px 10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;
+  }
+  .rail button:hover .tip{opacity:1}
+  .rail .sep{height:1px;background:var(--line);margin:4px 6px}
+
+  /* ---------- page arrows ---------- */
+  .parrow{
+    position:fixed;top:50%;transform:translateY(-50%);z-index:34;
+    width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;
+    color:#4d5561;display:grid;place-items:center;cursor:pointer;
+    box-shadow:0 6px 18px rgba(16,24,32,.08);transition:background .15s;
+  }
+  .parrow:hover{background:#f5f6f8}
+  .parrow.prev{inset-inline-start:12px}
+  .parrow.next{inset-inline-end:12px}
+  @media (max-width:1260px){.parrow{display:none}}
+
+  /* ---------- page shell ---------- */
+  .wrap{max-width:1480px;margin:0 auto;padding:20px 30px 46px;padding-inline-start:92px;padding-inline-end:92px}
+  .pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin:12px 0 18px}
+  .kicker{
+    margin:0 0 5px;font-size:11.5px;font-weight:700;color:#8a8f7a;
+    letter-spacing:.04em;display:flex;align-items:center;gap:8px;
+  }
+  .kicker .dot{width:5px;height:5px;border-radius:50%;background:#c8b98d;display:inline-block}
+  h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .sub{margin:6px 0 0;color:#69727e;font-size:13px;max-width:700px}
+  .ph-l{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+  .range{
+    font-size:12px;font-weight:600;color:#5f6874;background:#e8eaee;
+    border-radius:999px;padding:9px 14px;white-space:nowrap;
+  }
+  .pill{
+    display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:8px 13px;font-size:12px;font-weight:600;color:#3d444e;cursor:pointer;
+  }
+  .pill:hover{border-color:#d6dbe2}
+  .pill svg{opacity:.55}
+
+  /* ---------- kpi strip ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+  .kpis.five{grid-template-columns:repeat(5,1fr)}
+  .kpi{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 17px 14px;
+    box-shadow:0 1px 2px rgba(16,24,32,.03);min-width:0;position:relative;overflow:hidden;
+  }
+  .kpi .k-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .kpi .k-lab{font-size:11.5px;font-weight:700;color:#6b7380}
+  .kpi .k-cap{display:block;font-size:10.5px;color:#98a0ab;font-weight:500;margin-top:1px}
+  .kpi .k-ic{
+    width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;
+    background:#f2f6f4;border:1px solid #e4ece8;color:#2c7a63;
+  }
+  .kpi.bad .k-ic{background:#fbf0ec;border-color:#f2ddd5;color:#b9543a}
+  .kpi.warn .k-ic{background:#fbf6e8;border-color:#f0e6c8;color:#a9770f}
+  .kpi .k-val{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:7px 0 3px;white-space:nowrap}
+  .kpi .k-val small{font-size:11.5px;font-weight:600;color:#98a0ab;letter-spacing:0}
+  .kpi .k-foot{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .delta{
+    direction:ltr;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;
+    color:#146c46;background:#e6f3ea;border:1px solid #cfe7d8;border-radius:999px;padding:2px 8px;
+  }
+  .delta.down{color:#9c4229;background:#fbeee9;border-color:#f2d8ce}
+  .delta.flat{color:#5f6774;background:#f2f4f7;border-color:#e6e9ee}
+  .kpi .k-note{font-size:10.5px;color:#98a0ab}
+
+  /* ---------- grid / cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:18px 20px;box-shadow:0 1px 2px rgba(16,24,32,.035);
+    min-width:0;
+  }
+  .card-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .card-h h3{margin:0;font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+  .card-h .hint{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;font-weight:500}
+  .tag{
+    direction:ltr;font-size:9.5px;font-weight:700;letter-spacing:.08em;
+    color:#7c7360;background:#f4f0e4;border:1px solid #e9e3d1;
+    padding:3px 9px;border-radius:999px;white-space:nowrap;margin-top:2px;
+  }
+  .tag.cool{color:#5f6774;background:#f3f5f8;border-color:#e5e9ef}
+  .c7{grid-column:span 7}
+  .c5{grid-column:span 5}
+  .c6{grid-column:span 6}
+  .c8{grid-column:span 8}
+  .c4{grid-column:span 4}
+  .c12{grid-column:span 12}
+
+  .chartbox{position:relative;margin-top:4px}
+  .chartbox svg{display:block;width:100%;height:auto}
+
+  /* hero card */
+  .hero{background:linear-gradient(178deg,#f9f6ee 0%,#fbfaf5 100%);border-color:#ece6d6;display:flex;flex-direction:column}
+  .hero .tag{background:#fff;border-color:#e9e2d0}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .hero-num{display:flex;align-items:baseline;gap:12px;margin:8px 0 2px;flex-wrap:wrap}
+  .hero-num .big{font-size:38px;font-weight:800;letter-spacing:-.025em;line-height:1}
+  .hero-cap{font-size:11.8px;color:#8a8474;margin:0 0 4px}
+  .hero-stats{display:flex;gap:26px;border-top:1px dashed #e4dcc7;margin-top:auto;padding-top:12px;flex-wrap:wrap}
+  .hstat .k{display:block;font-size:10.5px;color:#8a8474;font-weight:600}
+  .hstat .v{display:block;font-size:16px;font-weight:750;letter-spacing:-.01em}
+  .hstat .v small{font-size:10.5px;font-weight:600;color:#8a8474;letter-spacing:0}
+
+  /* side stack */
+  .side{display:flex;flex-direction:column;gap:12px}
+  .side .card{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px 16px}
+  .stat-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .stat-top .t{font-size:12px;font-weight:700;color:#3d444e}
+  .iconbox{
+    width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+    background:#f3f5f7;border:1px solid #eaeef2;color:#3d6b5e;flex:0 0 auto;
+  }
+  .stat-big{font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:6px 0 2px}
+  .stat-cap{font-size:11.5px;color:var(--muted);margin:0}
+  .ringrow{display:flex;align-items:center;gap:16px}
+  .ring{position:relative;width:92px;height:92px;flex:0 0 auto}
+  .ring svg{display:block;width:100%;height:100%}
+  .ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+  .ring-c b{font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .ring-c span{font-size:9.5px;color:var(--muted);margin-top:3px}
+  .ringtxt .t{font-size:12.5px;font-weight:700;margin:0 0 3px}
+  .ringtxt p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.5}
+
+  .srows{display:flex;flex-direction:column;gap:7px}
+  .srow{
+    display:flex;align-items:center;gap:10px;background:#f7f8fa;border:1px solid #eef0f3;
+    border-radius:13px;padding:8px 11px;min-width:0;
+  }
+  .srow .iconbox{width:28px;height:28px;border-radius:8px;background:#fff}
+  .srow .txt{flex:1;min-width:0}
+  .srow .lab{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+  .srow .val{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.12}
+  .srow .val small{font-size:10px;font-weight:600;color:var(--muted);letter-spacing:0}
+
+  /* funnel / waterfall */
+  .funnel{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+  .fstep{position:relative;border-radius:11px;padding:9px 12px;background:#f3f7f5;display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0}
+  .fstep .fl{font-size:11.5px;font-weight:700;color:#3d444e}
+  .fstep .fv{font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .fstep .fp{font-size:10px;color:var(--muted);font-weight:600}
+  .fstep.s1{background:linear-gradient(90deg,#e6f2ec,#f5faf7);border:1px solid #dcebe3;width:100%}
+  .fstep.s2{background:linear-gradient(90deg,#e6f2ec,#f5faf7);border:1px solid #dcebe3;width:99.7%}
+  .fstep.s3{background:linear-gradient(90deg,#fbf0e4,#fdf8f1);border:1px solid #f0e0c8;width:18.2%;min-width:170px}
+  .fstep.d1{width:100%}
+  .fstep.d2{width:50.2%}
+  .fstep.d3{width:49.8%}
+  .fnote{font-size:11px;color:#8a8474;margin:9px 0 0;border-top:1px dashed var(--line);padding-top:8px}
+
+  /* bars (years) */
+  .bars{display:flex;align-items:flex-end;justify-content:space-between;gap:13px;height:178px;padding-top:6px}
+  .barcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+  .barval{font-size:11.5px;font-weight:750;color:#3d444e}
+  .bartrack{width:100%;max-width:58px;height:118px;background:#f1f3f5;border-radius:13px;display:flex;align-items:flex-end;overflow:hidden}
+  .barfill{width:100%;border-radius:13px;background:linear-gradient(180deg,#57b39d,#14655c)}
+  .barcol.last .barfill{background:linear-gradient(180deg,#e8b45a,#c07d14)}
+  .barlab{font-size:11px;font-weight:600;color:var(--muted)}
+  .barnote{font-size:11px;color:var(--muted);margin:9px 0 0;border-top:1px dashed var(--line);padding-top:9px}
+
+  /* fill track */
+  .fill-big{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px;flex-wrap:wrap}
+  .fill-big .big{font-size:33px;font-weight:800;letter-spacing:-.025em;line-height:1}
+  .chip{font-size:10.5px;font-weight:700;border-radius:999px;padding:4px 9px;border:1px solid transparent;white-space:nowrap}
+  .chip.bad{color:#9c4229;background:#fbeee9;border-color:#f2d8ce}
+  .chip.neutral{color:#5f6774;background:#f2f4f7;border-color:#e6e9ee}
+  .chip.good{color:#146c46;background:#e9f5ee;border-color:#d3e9dd}
+  .track{position:relative;height:12px;border-radius:999px;background:#eff1f4;margin:13px 0 20px}
+  .track .fillbar{position:absolute;inset-inline-start:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#2f9e88,#7cc7b1)}
+  .track .goal{position:absolute;inset-inline-start:98%;top:-6px;bottom:-6px;width:0;border-inline-start:2px dashed #c98a1c}
+  .track .goal span{position:absolute;top:-16px;inset-inline-start:50%;transform:translateX(50%);font-size:9.5px;font-weight:700;color:#a9770f;white-space:nowrap}
+  .scale{display:flex;justify-content:space-between;font-size:9.5px;color:#9aa1ab;margin-top:-15px;margin-bottom:11px}
+  .fillrows{display:flex;flex-direction:column;gap:7px;border-top:1px solid var(--line);padding-top:11px}
+  .fillrow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.8px}
+  .fillrow .k{color:var(--muted);font-weight:600}
+  .fillrow .v{font-weight:750}
+
+  /* ranked horizontal bars */
+  .hbars{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+  .hb{display:grid;grid-template-columns:1fr auto;gap:2px 10px;min-width:0}
+  .hb .n{font-size:11px;font-weight:600;color:#3d444e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hb .n.ar{direction:rtl;text-align:right}
+  .hb .v{font-size:11.5px;font-weight:750;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+  .hb .v small{font-size:9.5px;color:#98a0ab;font-weight:600;unicode-bidi:isolate}
+  .hb .tr{grid-column:1/3;height:7px;border-radius:999px;background:#f1f3f5;overflow:hidden}
+  .hb .tr i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2f9e88,#8ecfbb)}
+  .hb.hot .tr i{background:linear-gradient(90deg,#c07d14,#e3b45e)}
+  .hb.bad .tr i{background:linear-gradient(90deg,#b9543a,#d98b74)}
+  .hb:first-child .tr i{filter:saturate(1.15)}
+
+  /* tables */
+  .tblwrap{overflow-x:auto;margin-top:8px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+  table.tbl th{
+    text-align:right;font-size:10px;font-weight:700;color:#8a9099;letter-spacing:.02em;
+    padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  table.tbl td{padding:7px 8px;border-bottom:1px solid #f0f2f5;white-space:nowrap}
+  table.tbl tr:last-child td{border-bottom:0}
+  table.tbl td.r{text-align:left;direction:ltr}
+  table.tbl td.ar{text-align:right}
+  table.tbl .cut{display:inline-block;max-width:150px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+  table.tbl .n{color:#98a0ab;font-size:10px}
+  .rng{direction:ltr;unicode-bidi:isolate}
+  table.tbl .bad{color:#b9543a;font-weight:700}
+  table.tbl .good{color:#1f8a5b;font-weight:700}
+  table.tbl tbody tr:hover{background:#fafbfc}
+
+  /* insight */
+  .insight{
+    border:0;color:#eaf5f1;background:linear-gradient(140deg,#12352f 0%,#1b5d50 100%);
+    display:flex;flex-direction:row;align-items:center;gap:22px;flex-wrap:wrap;
+    box-shadow:0 10px 26px rgba(18,53,47,.18);
+  }
+  .insight .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.13);color:#ffe6ad;flex:0 0 auto}
+  .insight .it{flex:1;min-width:260px}
+  .insight h3{margin:0 0 3px;font-size:15px;font-weight:750;letter-spacing:-.01em}
+  .insight p{margin:0;font-size:12.4px;line-height:1.7;color:rgba(234,245,241,.82)}
+  .insight .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .insight .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);color:#f4fbf8;font-size:10.5px;padding:5px 11px}
+  .insight .chip b{color:#ffe6ad}
+
+  /* customer grid */
+  .cust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .cust{background:#f7f8fa;border:1px solid #eef0f3;border-radius:14px;padding:11px 12px;min-width:0}
+  .cust .nm{display:block;direction:ltr;text-align:left;font-size:10.2px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+  .cust .vv{font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .cust .sh{display:inline-block;margin-top:3px;font-size:9.5px;font-weight:700;color:#7b8494;background:#edf0f4;border-radius:999px;padding:2px 8px}
+  .cust:first-child{background:#fbf4e6;border-color:#efe1c2}
+  .cust:first-child .sh{background:#f3e6c8;color:#8a6a1e}
+
+  /* stacked 100% bar */
+  .stack{display:flex;height:34px;border-radius:11px;overflow:hidden;margin:12px 0 10px;border:1px solid #eceff3}
+  .stack i{display:block;height:100%}
+  .slg{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+  .slg .row{display:flex;align-items:center;gap:8px;font-size:11px;color:#3d444e}
+  .slg .sw{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+  .slg .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .slg .vl{font-weight:750;white-space:nowrap}
+
+  /* segment strip */
+  .segstrip{display:flex;gap:4px;margin-top:12px;border-radius:9px;overflow:hidden}
+  .segstrip i{display:block;height:10px}
+  .seglegend{display:flex;justify-content:space-between;gap:6px;margin-top:7px;font-size:9.5px;color:#8a9099}
+  .seglegend b{display:block;font-size:11px;color:#3d444e;font-weight:750}
+
+  /* footer */
+  footer.foot{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    margin-top:20px;padding-top:14px;border-top:1px solid #e2e5e9;
+    font-size:11.5px;color:#8a9099;
+  }
+  .foot .src{line-height:1.7}
+  .foot .meta{direction:ltr;font-size:10.5px;color:#9aa1ab;letter-spacing:.02em}
+  .foot .pg{font-size:11px;font-weight:700;color:#3d444e;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;white-space:nowrap}
+
+  /* tooltip */
+  #tip{
+    position:fixed;z-index:90;pointer-events:none;opacity:0;transform:translateY(4px);
+    transition:opacity .12s ease,transform .12s ease;
+    background:#101820;color:#fff;border-radius:11px;padding:8px 12px;
+    font-size:11.5px;line-height:1.55;box-shadow:0 8px 22px rgba(16,24,32,.28);white-space:nowrap;
+  }
+  #tip.show{opacity:1;transform:translateY(0)}
+  #tip .m{display:block;color:#aab3c0;font-size:10.5px;margin-bottom:2px}
+  #tip .row{display:flex;align-items:center;gap:7px}
+  #tip .row .sw{width:8px;height:8px;border-radius:2px;display:inline-block}
+  #tip b{font-size:12.5px;font-weight:750}
+
+  /* ================= landing ================= */
+  .home{
+    min-height:100vh;display:grid;place-items:center;padding:26px;
+    background:#1d4ed8;
+    background:radial-gradient(900px 500px at 20% 0%, #3b82f6 0%, #1d4ed8 55%, #1e40af 100%);
+  }
+  .home-card{
+    width:min(1180px,100%);min-height:calc(100vh - 52px);border-radius:30px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(760px 420px at 12% 18%, #d9f7ee 0%, rgba(217,247,238,0) 58%),
+      radial-gradient(700px 420px at 88% 8%, #fdf0d2 0%, rgba(253,240,210,0) 55%),
+      radial-gradient(700px 500px at 55% 110%, #e4e7fb 0%, rgba(228,231,251,0) 60%),
+      linear-gradient(135deg,#f4faf7 0%,#f7f6f0 55%,#eef1fa 100%);
+    display:flex;align-items:stretch;gap:20px;padding:54px 58px 0;
+    box-shadow:0 30px 80px rgba(10,20,60,.35);
+  }
+  .home-l{flex:1.25;display:flex;flex-direction:column;justify-content:center;padding-bottom:118px;min-width:0}
+  .hkicker{display:flex;align-items:center;gap:8px;margin:0 0 16px;font-size:12px;font-weight:700;color:#5f7a6f;letter-spacing:.03em}
+  .hkicker .hd{width:9px;height:9px;border-radius:50%;background:#2fa07c;box-shadow:0 0 0 4px rgba(47,160,124,.16)}
+  .home h1{margin:0;font-size:clamp(38px,4.6vw,62px);line-height:1.12;font-weight:800;letter-spacing:-.03em;color:#131a22}
+  .home h1 .uline{position:relative;display:inline-block}
+  .home h1 .uline svg{position:absolute;left:0;right:0;bottom:-10px;width:100%;height:14px}
+  .hsub{margin:20px 0 26px;max-width:460px;color:#5d6874;font-size:14.5px;line-height:1.85}
+  .cta{
+    display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;
+    background:#1d4ed8;color:#fff;border-radius:13px;padding:14px 22px;
+    font-size:14px;font-weight:700;box-shadow:0 12px 26px rgba(29,78,216,.28);
+    transition:transform .18s ease, box-shadow .18s ease;width:max-content;
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(29,78,216,.34)}
+  .cta svg{transition:transform .18s}
+  .cta:hover svg{transform:translateX(-4px)}
+  .home-r{flex:.9;display:flex;flex-direction:column;justify-content:center;gap:22px;padding-bottom:118px;align-items:stretch}
+  .hpill{
+    display:flex;align-items:center;gap:13px;text-decoration:none;color:#25313c;
+    border-radius:999px;padding:15px 22px;font-size:15px;font-weight:700;
+    box-shadow:0 14px 30px rgba(30,50,60,.10), inset 0 1px 0 rgba(255,255,255,.6);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .hpill:hover{transform:translateX(-6px);box-shadow:0 20px 38px rgba(30,50,60,.16), inset 0 1px 0 rgba(255,255,255,.6)}
+  .hpill .hic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.5);flex:0 0 auto}
+  .hpill.p1{background:linear-gradient(135deg,#ffd9b0,#ffc38f);margin-inline-start:6%}
+  .hpill.p2{background:linear-gradient(135deg,#e9f7b8,#d6f295);margin-inline-start:0}
+  .hpill.p3{background:linear-gradient(135deg,#c6f2e4,#9fe9d6);margin-inline-start:12%}
+  .hpill.p4{background:linear-gradient(135deg,#e2d4fa,#c9b3f6);margin-inline-start:4%}
+  .hstats{
+    position:absolute;inset-inline-start:0;bottom:0;left:0;
+    background:#1d4ed8;color:#fff;border-top-left-radius:26px;border-top-right-radius:26px;
+    padding:26px 48px 30px;display:flex;gap:54px;align-items:flex-start;
+    box-shadow:0 -14px 40px rgba(20,40,120,.18);
+  }
+  .hstat-h .v{display:block;font-size:31px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .hstat-h .l{display:flex;align-items:center;gap:6px;font-size:11.5px;color:rgba(255,255,255,.75);margin-top:5px}
+  .hstat-h .l svg{opacity:.75}
+
+  /* ================= filter pane ================= */
+  .fmask{position:fixed;inset:0;background:rgba(13,20,28,.32);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+  .fmask.on{opacity:1;pointer-events:auto}
+  .fpane{
+    position:fixed;top:7vh;left:50%;transform:translateX(-50%) translateY(14px);
+    width:min(640px,94vw);max-height:86vh;overflow:auto;z-index:85;background:#fff;
+    border-radius:20px;box-shadow:0 30px 80px rgba(10,20,30,.28);
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;padding:22px 24px;
+  }
+  .fpane.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+  .fp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+  .fp-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .fp-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:#4d5561}
+  .fp-sub{font-size:11.5px;color:var(--muted);margin:0 0 14px}
+  .fp-sec{margin-bottom:16px}
+  .fp-sec h4{margin:0 0 8px;font-size:11px;font-weight:800;color:#8a9099;letter-spacing:.04em}
+  .ychips{display:flex;gap:7px;flex-wrap:wrap}
+  .ychip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;
+    font-size:12px;font-weight:700;color:#5f6774;cursor:pointer;transition:.15s;
+  }
+  .ychip:hover{border-color:#c9d1da}
+  .ychip.on{background:#101820;color:#fff;border-color:#101820}
+  .fp-select{
+    width:100%;appearance:none;border:1px solid var(--line);border-radius:11px;background:#fff;
+    padding:10px 12px;font-size:12.5px;font-weight:600;color:#3d444e;cursor:pointer;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237b8494' stroke-width='2.4' stroke-linecap='round'><path d='m6 9 6 6 6-6'/></svg>");
+    background-repeat:no-repeat;background-position:left 12px center;
+  }
+  .fp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fp-note{font-size:10.5px;color:#98a0ab;line-height:1.65;background:#f7f8fa;border:1px solid #eef0f3;border-radius:11px;padding:9px 12px}
+  .fp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+  .fp-clear{border:0;background:transparent;color:#b9543a;font-size:12px;font-weight:700;cursor:pointer}
+  .fp-apply{border:0;background:#101820;color:#fff;border-radius:999px;padding:10px 22px;font-size:12.5px;font-weight:700;cursor:pointer}
+
+  /* tables/config bits */
+  .mini{font-size:10.5px;color:#98a0ab}
+  .note{font-size:11px;color:var(--muted);margin:10px 0 0;border-top:1px dashed var(--line);padding-top:9px;line-height:1.65}
+  .legendrow{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:10.5px;color:#7b8494}
+  .legendrow span{display:inline-flex;align-items:center;gap:6px}
+  .legendrow i{width:9px;height:9px;border-radius:3px;display:inline-block}
+
+  /* responsive */
+  @media (max-width:1280px){
+    .kpis.five{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:1180px){
+    .kpis,.kpis.five{grid-template-columns:repeat(2,1fr)}
+    .c7,.c5,.c6,.c8,.c4{grid-column:span 12}
+    .cust-grid{grid-template-columns:repeat(2,1fr)}
+    .wrap{padding-inline-start:76px;padding-inline-end:76px}
+    .insight{flex-direction:column;align-items:flex-start}
+  }
+  @media (max-width:820px){
+    .home-card{flex-direction:column;padding:40px 28px 0;min-height:calc(100vh - 52px)}
+    .home-r{padding-bottom:0}
+    .home-l{padding-bottom:20px}
+    .hstats{position:static;margin:28px -28px 0;border-radius:0;flex-wrap:wrap;gap:24px;padding:24px 28px}
+    .tb-title{display:none}
+    .kpis,.kpis.five{grid-template-columns:1fr}
+    .wrap{padding:16px 16px 40px}
+    .rail{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================= landing ======================= -->
+<section id="home" class="home">
+  <div class="home-card">
+    <div class="home-l">
+      <p class="hkicker"><span class="hd"></span> من البيانات المشتقة إلى قرار واحد</p>
+      <h1>افتح إمكانات<br><span class="uline">سلسلة التوريد
+        <svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10 C 60 2, 120 3, 296 8" fill="none" stroke="#2f6bff" stroke-width="5" stroke-linecap="round"/></svg>
+      </span></h1>
+      <p class="hsub">ثماني صفحات مبنية على 231,412 سطر طلب ونافذة من يناير 2013 إلى مايو 2016. كل رقم هنا استعلام على الطبقة الذهبية بعد التنظيف، وكل صفحة تجيب سؤالًا واحدًا.</p>
+      <button class="cta" data-go="p1">ابدأ العرض
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      </button>
+    </div>
+    <div class="home-r">
+      <a class="hpill p1" href="#p1" data-go="p1">
+        <span class="hic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a3d00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4"/><path d="M8 20h8"/></svg></span>
+        العرض التقديمي
+      </a>
+      <a class="hpill p2" href="#p2" data-go="p2">
+        <span class="hic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3c5d00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg></span>
+        خريطة المشكلة
+      </a>
+      <a class="hpill p3" href="#p8" data-go="p8">
+        <span class="hic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#006653" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/></svg></span>
+        الثقة في البيانات
+      </a>
+      <a class="hpill p4" href="#p1" data-go="p1">
+        <span class="hic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d1f80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        لوحة المعلومات
+      </a>
+    </div>
+    <div class="hstats">
+      <div class="hstat-h"><span class="v">231,412</span><span class="l"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg> سطر طلب</span></div>
+      <div class="hstat-h"><span class="v">15.01×</span><span class="l"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17 9 11l4 4 8-9"/><path d="M21 6v6h-6"/></svg> شراء إلى طلب</span></div>
+      <div class="hstat-h"><span class="v">5.37M</span><span class="l"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.4-1.3-2-3-2s-3 .7-3 2 1.2 1.8 3 2.2 3 .9 3 2.3-1.3 2-3 2-3-.6-3-2"/></svg> قيمة النقص</span></div>
+      <div class="hstat-h"><span class="v">93.65%</span><span class="l"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> التزام بالموعد</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= app shell ======================= -->
+<div id="app" hidden>
+
+<header class="topbar">
+  <div class="brand" data-go="home">
+    <span class="logo" aria-hidden="true">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="m3.3 7.2 8.7 4.9 8.7-4.9"/><path d="M12 22V12.1"/>
+      </svg>
+    </span>
+    <span>
+      <b>سلسلة التوريد</b>
+      <small>SUPPLY CHAIN ANALYTICS</small>
+    </span>
+  </div>
+  <div class="tb-title">
+    <b id="tb-page">النظرة العامة</b>
+    <span class="ltr">1 Jan 2013 → 31 May 2016 · Wide World Importers</span>
+  </div>
+  <div class="tools">
+    <button class="filterbtn" id="openFilters" aria-haspopup="dialog">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18"/><path d="M6 12h12"/><path d="M10 19h4"/></svg>
+      الفلاتر <span class="fb-c" id="fcount">0</span>
+    </button>
+    <button class="icobtn" aria-label="بحث">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>
+    </button>
+    <button class="icobtn" aria-label="تنبيهات">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+    </button>
+    <span class="avatar" aria-label="حساب المستخدم">SC</span>
+  </div>
+</header>
+
+<nav class="rail" aria-label="صفحات اللوحة">
+  <button data-go="home" aria-label="الغلاف"><span class="tip">الغلاف</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+  </button>
+  <div class="sep"></div>
+  <button data-go="p1" data-nav="p1" aria-label="النظرة العامة"><span class="tip">01 · النظرة العامة</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+  </button>
+  <button data-go="p2" data-nav="p2" aria-label="الخدمة والنفاد"><span class="tip">02 · الخدمة والنفاد</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4 5.5 7 5.5 10a5.5 5.5 0 1 1-11 0C6.5 10 8.5 7 12 3z"/><path d="M9.5 21h5"/></svg>
+  </button>
+  <button data-go="p3" data-nav="p3" aria-label="التسليم في الموعد"><span class="tip">03 · التسليم في الموعد</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+  </button>
+  <button data-go="p4" data-nav="p4" aria-label="التوريد والموردون"><span class="tip">04 · التوريد والموردون</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg>
+  </button>
+  <button data-go="p5" data-nav="p5" aria-label="المخزون ورأس المال"><span class="tip">05 · المخزون ورأس المال</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v12H4z"/><path d="M4 8l2-4h12l2 4"/><path d="M9 12h6"/></svg>
+  </button>
+  <button data-go="p6" data-nav="p6" aria-label="الهامش والتسعير"><span class="tip">06 · الهامش والتسعير</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="m19 5-14 14"/></svg>
+  </button>
+  <button data-go="p7" data-nav="p7" aria-label="المال والتحصيل"><span class="tip">07 · المال والتحصيل</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+  </button>
+  <button data-go="p8" data-nav="p8" aria-label="الثقة في البيانات"><span class="tip">08 · الثقة في البيانات</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m8.5 12 2.4 2.4 4.6-5"/></svg>
+  </button>
+</nav>
+
+<button class="parrow prev" id="parrow-prev" aria-label="الصفحة السابقة" hidden>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+</button>
+<button class="parrow next" id="parrow-next" aria-label="الصفحة التالية" hidden>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+</button>
+
+<main class="wrap" id="main">
+
+<!-- ======================= PAGE 01 ======================= -->
+<section class="page" id="p1" hidden>
+  <div class="pagehead">
+    <div>
+      <p class="kicker">الصفحة 01 من 08 <span class="dot"></span> النظرة العامة</p>
+      <h1>كم يشتري مقابل ما يبيع؟</h1>
+      <p class="sub">الرقم الذي يفسّر كل ما بعده: الشراء يتجاوز الطلب خمسة عشر ضعفًا، والمخزون يحمل 475 مليونًا. المشكلة ليست في التوريد بل في كميته.</p>
+    </div>
+    <div class="ph-l">
+      <button class="pill" data-filters>مجموعة الأصناف
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <span class="range" data-range>يناير 2013 – مايو 2016</span>
+    </div>
+  </div>
+
+  <div class="kpis five">
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">التعبئة بالوحدات</span><span class="k-cap">Fill %</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg></span></div>
+      <div class="k-val">96.13%</div>
+      <div class="k-foot"><span class="delta down">−1.87 عن الهدف</span><span class="k-note">8,950,628 / 9,310,904</span></div>
+    </article>
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">أوامر كاملة</span><span class="k-cap">Full Orders %</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.8-5"/></svg></span></div>
+      <div class="k-val">95.81%</div>
+      <div class="k-foot"><span class="delta down">3,085 أمر ناقص</span><span class="k-note">من 73,595</span></div>
+    </article>
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">الالتزام بالموعد</span><span class="k-cap">On-Time %</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+      <div class="k-val">93.65%</div>
+      <div class="k-foot"><span class="delta flat">−0.14 نقطة في 2016</span><span class="k-note">4,470 فاتورة متأخرة</span></div>
+    </article>
+    <article class="kpi bad">
+      <div class="k-top"><div><span class="k-lab">قيمة الطلب غير الملبى</span><span class="k-cap">Unmet Value</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span></div>
+      <div class="k-val">5.37M</div>
+      <div class="k-foot"><span class="delta down">+51.97%</span><span class="k-note">يناير–مايو 2016</span></div>
+    </article>
+    <article class="kpi warn">
+      <div class="k-top"><div><span class="k-lab">شراء إلى طلب</span><span class="k-cap">Purchase to Demand</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17 10 11l4 4 6-8"/><path d="M20 7h-5"/><path d="M20 7v5"/></svg></span></div>
+      <div class="k-val">15.01×</div>
+      <div class="k-foot"><span class="delta flat">139.8M / 9.31M</span><span class="k-note">وحدة</span></div>
+    </article>
+  </div>
+
+  <section class="grid">
+    <article class="card hero c7">
+      <div class="hero-top">
+        <div class="card-h" style="margin:0">
+          <div><h3>المشتريات مقابل البيع بالوحدات</h3><span class="hint">الأعمدة: الوحدات المشتراة (المحور الأيسر) · الخط: الوحدات المفوترة (المحور الأيمن)</span></div>
+        </div>
+        <span class="tag">UNITS · YEAR</span>
+      </div>
+      <div class="hero-num"><span class="big">15.01×</span><span class="delta down">فجوة تتسع سنويًا</span></div>
+      <p class="hero-cap">في 2015 اشترت الشركة 63.35 مليون وحدة وباعت 2.74 مليونًا فقط — 23 ضعفًا. الفجوة ليست موسمية، بل تنمو كل عام.</p>
+      <div class="chartbox"><svg id="c-p1-year" viewBox="0 0 900 300" role="img" aria-label="أعمدة الوحدات المشتراة وخط الوحدات المبيعة سنويًا"></svg></div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="k">إجمالي الوحدات المشتراة</span><span class="v">139.78 <small>مليون</small></span></div>
+        <div class="hstat"><span class="k">إجمالي الوحدات المفوترة</span><span class="v">8.95 <small>مليون</small></span></div>
+        <div class="hstat"><span class="k">نسبة الشراء إلى البيع</span><span class="v">15.6×</span></div>
+      </div>
+    </article>
+
+    <aside class="side c5">
+      <div class="card">
+        <div class="card-h" style="margin-bottom:8px">
+          <div><h3>قمع القيمة: مشترى ← مستلم ← مبيع</h3><span class="hint">OrderedValueNet · ReceivedValueNet · BilledNet</span></div>
+          <span class="tag cool">VALUE</span>
+        </div>
+        <div class="funnel">
+          <div class="fstep s1"><span class="fl">قيمة الشراء</span><span class="fv">946.7M</span><span class="fp">100%</span></div>
+          <div class="fstep s2"><span class="fl">قيمة الاستلام</span><span class="fv">944.3M</span><span class="fp">99.75%</span></div>
+          <div class="fstep s3"><span class="fl">قيمة البيع</span><span class="fv">172.3M</span><span class="fp">18.2%</span></div>
+        </div>
+        <p class="fnote">الاستلام ممتاز؛ الانكسار في الكمية المشتراة أصلًا: كل 100 يُشترى يصل 99.75، ويُباع 18 فقط.</p>
+      </div>
+      <div class="card">
+        <div class="card-h" style="margin-bottom:8px">
+          <div><h3>النقص ليس موسميًا</h3><span class="hint">قيمة النقص، يناير–مايو</span></div>
+          <span class="tag cool">YTD</span>
+        </div>
+        <div class="stat-big">1.06M <small style="font-size:13px;color:#b9543a">مقابل 0.70M</small></div>
+        <p class="stat-cap">قفزة 51.97% في الأشهر الخمسة نفسها من 2016 مقابل 2015 — أي أن صعود النقص حقيقي، لا أثر تقويم.</p>
+      </div>
+    </aside>
+
+    <article class="card c7">
+      <div class="card-h">
+        <div><h3>قيمة النقص هذا العام مقابل العام الماضي</h3><span class="hint">الشهر نفسه من العام السابق — بداية 2014</span></div>
+        <span class="tag cool">MONTHLY</span>
+      </div>
+      <div class="chartbox"><svg id="c-p1-unmet" viewBox="0 0 900 290" role="img" aria-label="خطان لقيمة النقص الشهرية هذا العام والعام الماضي"></svg></div>
+      <div class="legendrow"><span><i style="background:#1a7a4d"></i> قيمة النقص</span><span><i style="background:#c9b98d"></i> العام الماضي</span></div>
+    </article>
+
+    <article class="card c5">
+      <div class="card-h">
+        <div><h3>خريطة الأولوية بعد هذه الصفحة</h3><span class="hint">كل رقم يقود إلى صفحه</span></div>
+        <span class="tag cool">NEXT</span>
+      </div>
+      <div class="srows" style="margin-top:10px">
+        <a class="srow" href="#p2" data-go="p2" style="text-decoration:none;color:inherit">
+          <span class="iconbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c3.5 4 5.5 7 5.5 10a5.5 5.5 0 1 1-11 0C6.5 10 8.5 7 12 3z"/></svg></span>
+          <div class="txt"><span class="lab">02 · الخدمة والنفاد</span><span class="val" style="font-size:14px">5.37M قيمة النقص <small>← أعلى 3 أصناف = 49.5%</small></span></div>
+        </a>
+        <a class="srow" href="#p4" data-go="p4" style="text-decoration:none;color:inherit">
+          <span class="iconbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/></svg></span>
+          <div class="txt"><span class="lab">04 · التوريد والموردون</span><span class="val" style="font-size:14px">99.98% تركيز الموردين <small>← موردان فقط</small></span></div>
+        </a>
+        <a class="srow" href="#p5" data-go="p5" style="text-decoration:none;color:inherit">
+          <span class="iconbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16v12H4z"/><path d="M4 8l2-4h12l2 4"/></svg></span>
+          <div class="txt"><span class="lab">05 · المخزون ورأس المال</span><span class="val" style="font-size:14px">11.15 سنة تغطية <small>← 475.3M محتجز</small></span></div>
+        </a>
+        <a class="srow" href="#p6" data-go="p6" style="text-decoration:none;color:inherit">
+          <span class="iconbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="m19 5-14 14"/></svg></span>
+          <div class="txt"><span class="lab">06 · الهامش والتسعير</span><span class="val" style="font-size:14px">−320K خسارة <small>← 4 أصناف = 85.65%</small></span></div>
+        </a>
+      </div>
+    </article>
+
+    <article class="card insight c12">
+      <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2"/><path d="M12 19v2"/><path d="M3 12h2"/><path d="M19 12h2"/><path d="m5.6 5.6 1.4 1.4"/><path d="m17 17 1.4 1.4"/><path d="m18.4 5.6-1.4 1.4"/><path d="m7 17-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg></span>
+      <div class="it">
+        <h3>القرار</h3>
+        <p>المشكلة في كمية الشراء لا في وصولها: تُشترى 15.01 وحدة لكل وحدة طلب، ووحدات المخزون تكفي 11.15 سنة. تُعرض هذه الصفحة أولًا؛ إن لم يخرج الحاضرون بنسبة 15.01 فلا داعي لبقية العرض.</p>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>15.01×</b> شراء إلى طلب</span>
+        <span class="chip"><b>475.3M</b> قيمة المخزون</span>
+        <span class="chip"><b>11.15</b> سنة تغطية</span>
+      </div>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <div class="src">مصدر الأرقام: مستودع سلسلة التوريد — الطبقة الذهبية بعد التنظيف، النافذة حتى 31 مايو 2016.
+      <div class="meta">gold.vw_OrderLine · gold.vw_PurchaseLine · gold.vw_InvoiceLine · gold.vw_ItemMaster</div>
+    </div>
+    <span class="pg">صفحة 01 / 08</span>
+  </footer>
+</section>
+
+<!-- ======================= PAGE 02 ======================= -->
+<section class="page" id="p2" hidden>
+  <div class="pagehead">
+    <div>
+      <p class="kicker">الصفحة 02 من 08 <span class="dot"></span> الخدمة والنفاد</p>
+      <h1>أين ينكسر الوعد؟</h1>
+      <p class="sub">من 231,412 سطر طلب لم يُخدم 3,147 سطرًا بقيمة 5.37 مليون — والاتجاه يزداد كل عام.</p>
+    </div>
+    <div class="ph-l">
+      <button class="pill" data-filters>كل العملاء
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <span class="range" data-range>يناير 2013 – مايو 2016</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">التعبئة بالوحدات</span><span class="k-cap">Fill %</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg></span></div>
+      <div class="k-val">96.13%</div>
+      <div class="k-foot"><span class="delta down">−1.87 عن الهدف</span><span class="k-note">آخر 3 أشهر: 94.35%</span></div>
+    </article>
+    <article class="kpi warn">
+      <div class="k-top"><div><span class="k-lab">أوامر بها نقص</span><span class="k-cap">Unmet Orders</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span></div>
+      <div class="k-val">3,085 <small>· 4.19%</small></div>
+      <div class="k-foot"><span class="k-note">من 73,595 أمرًا</span></div>
+    </article>
+    <article class="kpi warn">
+      <div class="k-top"><div><span class="k-lab">أوامر مُرحّلة</span><span class="k-cap">Backorders</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg></span></div>
+      <div class="k-val">7,538</div>
+      <div class="k-foot"><span class="k-note">BackorderOrderID IS NOT NULL</span></div>
+    </article>
+    <article class="kpi bad">
+      <div class="k-top"><div><span class="k-lab">قيمة النقص</span><span class="k-cap">Unmet Value</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.4-1.3-2-3-2s-3 .7-3 2 1.2 1.8 3 2.2 3 .9 3 2.3-1.3 2-3 2-3-.6-3-2"/></svg></span></div>
+      <div class="k-val">5,372,935</div>
+      <div class="k-foot"><span class="delta down">آخر شهر +48.1%</span><span class="k-note">238,665 في مايو 2016</span></div>
+    </article>
+  </div>
+
+  <section class="grid">
+    <article class="card hero c7">
+      <div class="hero-top">
+        <div class="card-h" style="margin:0">
+          <div><h3>قيمة النقص الشهرية</h3><span class="hint">41 شهرًا، من يناير 2013 إلى مايو 2016</span></div>
+        </div>
+        <span class="tag">UNMET VALUE</span>
+      </div>
+      <div class="hero-num">
+        <span class="big">238,665</span>
+        <span class="delta down"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg> +48.1%</span>
+      </div>
+      <p class="hero-cap">قيمة النقص في مايو 2016 — أعلى شهر في السلسلة، مقابل 161,168 في مايو 2015.</p>
+      <div class="chartbox"><svg id="c-p2-hero" viewBox="0 0 900 300" role="img" aria-label="رسم مساحي لقيمة النقص الشهرية"></svg></div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="k">إجمالي النقص</span><span class="v">5.37 <small>مليون</small></span></div>
+        <div class="hstat"><span class="k">المتوسط الشهري</span><span class="v">131,047</span></div>
+        <div class="hstat"><span class="k">أدنى شهر</span><span class="v">16,200 <small>يناير 2013</small></span></div>
+      </div>
+    </article>
+
+    <aside class="side c5">
+      <div class="card">
+        <div class="card-h" style="margin-bottom:10px">
+          <div><h3>الأسطر الناقصة</h3><span class="hint">من إجمالي 231,412 سطر طلب</span></div>
+          <span class="tag cool">UNMET LINES %</span>
+        </div>
+        <div class="ringrow">
+          <div class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#edeff2" stroke-width="10"/>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#c98a1c" stroke-width="10" stroke-linecap="round" stroke-dasharray="3.93 285.1" transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="ring-c"><b>1.36%</b><span>من الأسطر</span></div>
+          </div>
+          <div class="ringtxt">
+            <p class="t">3,147 سطرًا بقيمة 5.37 مليون</p>
+            <p>متوسط 1,707.32 لكل سطر — تسرّب متكرر لا صفقة واحدة كبيرة.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h" style="margin-bottom:8px"><div><h3>ثلاثة أرقام تلخص الانكسار</h3><span class="hint">من أصل 73,595 أمرًا</span></div></div>
+        <div class="srows">
+          <div class="srow"><span class="iconbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg></span>
+            <div class="txt"><span class="lab">BACKORDERS</span><span class="val">7,538</span></div></div>
+          <div class="srow"><span class="iconbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/></svg></span>
+            <div class="txt"><span class="lab">UNMET ORDERS</span><span class="val">3,085 <small>· 4.19%</small></span></div></div>
+          <div class="srow"><span class="iconbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.8-5"/></svg></span>
+            <div class="txt"><span class="lab">FULL ORDERS</span><span class="val">95.81% <small>· 70,510</small></span></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <article class="card c4">
+      <div class="card-h">
+        <div><h3>الخدمة تتراجع سنة بعد سنة</h3><span class="hint">نسبة التعبئة في كل سنة</span></div>
+        <span class="tag cool">BY YEAR</span>
+      </div>
+      <div class="bars">
+        <div class="barcol"><span class="barval">98.04%</span><div class="bartrack"><div class="barfill" style="height:80%"></div></div><span class="barlab">2013</span></div>
+        <div class="barcol"><span class="barval">96.48%</span><div class="bartrack"><div class="barfill" style="height:65%"></div></div><span class="barlab">2014</span></div>
+        <div class="barcol"><span class="barval">94.89%</span><div class="bartrack"><div class="barfill" style="height:49%"></div></div><span class="barlab">2015</span></div>
+        <div class="barcol last"><span class="barval">94.50%</span><div class="bartrack"><div class="barfill" style="height:45%"></div></div><span class="barlab">2016</span></div>
+      </div>
+      <p class="barnote">تراجع 3.54 نقطة بين 2013 و2016 — و2016 حتى 31 مايو فقط.</p>
+    </article>
+
+    <article class="card c4">
+      <div class="card-h">
+        <div><h3>نسبة التعبئة الكلية</h3><span class="hint">الوحدات المجهزة من كل ما طُلب</span></div>
+        <span class="tag cool">FILL %</span>
+      </div>
+      <div class="fill-big"><span class="big">96.13%</span><span class="chip bad">−1.87 نقطة عن الهدف</span></div>
+      <div class="track"><div class="fillbar" style="width:96.13%"></div><div class="goal"><span>الهدف 98%</span></div></div>
+      <div class="scale"><span>0%</span><span>100%</span></div>
+      <div class="fillrows">
+        <div class="fillrow"><span class="k">آخر ثلاثة أشهر</span><span class="v">94.35%</span></div>
+        <div class="fillrow"><span class="k">الوحدات المجهزة</span><span class="v ltr">8,950,628 / 9,310,904</span></div>
+      </div>
+    </article>
+
+    <article class="card c4">
+      <div class="card-h">
+        <div><h3>أعلى خمسة أصناف تُحدث النقص</h3><span class="hint">بقيمة النقص التراكمية</span></div>
+        <span class="tag cool">TOP 5</span>
+      </div>
+      <div class="hbars" id="hb-p2-items"></div>
+      <p class="note">أول ثلاثة أصناف وحدها تحمل 49.5% من قيمة النقص.</p>
+    </article>
+
+    <article class="card insight c5">
+      <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2"/><path d="M12 19v2"/><path d="M3 12h2"/><path d="M19 12h2"/><path d="m5.6 5.6 1.4 1.4"/><path d="m17 17 1.4 1.4"/><path d="m18.4 5.6-1.4 1.4"/><path d="m7 17-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg></span>
+      <div class="it">
+        <h3>الخلاصة</h3>
+        <p>النقص ليس موسميًا؛ إنه بنية أصناف. ثلاثة أصناف تحمل نصف قيمة النقص، أولها شريط لصق أحمر وقمصان مطبوعة. تأمينها وحدها يخفض قيمة النقص إلى النصف تقريبًا.</p>
+      </div>
+      <div class="chips"><span class="chip"><b>49.5%</b> من القيمة · 3 أصناف</span><span class="chip"><b>5.37</b> مليون قيمة النقص</span></div>
+    </article>
+
+    <article class="card c7">
+      <div class="card-h">
+        <div><h3>النقص مشكلة أصناف، لا عملاء</h3><span class="hint">أكبر عميل لا يحمل سوى 0.45% من قيمة النقص — الأثر موزّع، والحل في الأصناف لا في حساب واحد.</span></div>
+        <span class="tag cool">TOP CUSTOMERS</span>
+      </div>
+      <div class="cust-grid">
+        <div class="cust"><span class="nm" title="Sara Huiting">Sara Huiting</span><span class="vv ltr">24,094</span><span class="sh">0.45%</span></div>
+        <div class="cust"><span class="nm" title="Tailspin Toys (Arbor Vitae, WI)">Tailspin Toys (Arbor Vitae, WI)</span><span class="vv ltr">23,580</span><span class="sh">0.44%</span></div>
+        <div class="cust"><span class="nm" title="Wingtip Toys (Floriston, CA)">Wingtip Toys (Floriston, CA)</span><span class="vv ltr">23,126</span><span class="sh">0.43%</span></div>
+        <div class="cust"><span class="nm" title="Tailspin Toys (Ashtabula, OH)">Tailspin Toys (Ashtabula, OH)</span><span class="vv ltr">21,916</span><span class="sh">0.41%</span></div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <div class="src">مصدر الأرقام: مستودع سلسلة التوريد — الطبقة الذهبية بعد التنظيف، والفترة حتى 31 مايو 2016.
+      <div class="meta">gold.vw_OrderLine · 2013-01-01 → 2016-05-31</div>
+    </div>
+    <span class="pg">صفحة 02 / 08</span>
+  </footer>
+</section>
+
+<!-- ======================= PAGE 03 ======================= -->
+<section class="page" id="p3" hidden>
+  <div class="pagehead">
+    <div>
+      <p class="kicker">الصفحة 03 من 08 <span class="dot"></span> التسليم في الموعد</p>
+      <h1>ستة في المئة تكفي</h1>
+      <p class="sub">الفارق بين «متأخر يومًا» و«متأخر سنة» هو الفارق بين مؤشر وشكوى: 1,475 سطرًا تجاوزت الثلاثين يومًا، و167 تجاوزت السنة.</p>
+    </div>
+    <div class="ph-l">
+      <button class="pill" data-filters>كل المدن
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <span class="range" data-range>يناير 2013 – مايو 2016</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">الالتزام بموعد التسليم</span><span class="k-cap">On-Time %</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+      <div class="k-val">93.65%</div>
+      <div class="k-foot"><span class="delta flat">−0.14 في 2016</span><span class="k-note">93.81% في 2015</span></div>
+    </article>
+    <article class="kpi bad">
+      <div class="k-top"><div><span class="k-lab">فواتير متأخرة</span><span class="k-cap">Late Invoices</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span></div>
+      <div class="k-val">4,470 <small>· 6.35%</small></div>
+      <div class="k-foot"><span class="k-note">من 70,426 فاتورة قابلة للرصد</span></div>
+    </article>
+    <article class="kpi warn">
+      <div class="k-top"><div><span class="k-lab">أسطر تأخرت أكثر من 30 يومًا</span><span class="k-cap">Late Lines 30+</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg></span></div>
+      <div class="k-val">1,475</div>
+      <div class="k-foot"><span class="k-note">من 4,535 سطرًا متأخرًا</span></div>
+    </article>
+    <article class="kpi warn">
+      <div class="k-top"><div><span class="k-lab">متوسط أيام التأخير</span><span class="k-cap">Avg Late Days</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></span></div>
+      <div class="k-val">66.6 <small>يومًا</small></div>
+      <div class="k-foot"><span class="delta down">أقصى 1,114</span><span class="k-note">عند وقوع التأخير</span></div>
+    </article>
+  </div>
+
+  <section class="grid">
+    <article class="card hero c7">
+      <div class="hero-top">
+        <div class="card-h" style="margin:0">
+          <div><h3>نسبة الالتزام بالموعد شهريًا</h3><span class="hint">(الفواتير القابلة للرصد − المتأخرة) ÷ القابلة للرصد</span></div>
+        </div>
+        <span class="tag">ON-TIME %</span>
+      </div>
+      <div class="hero-num"><span class="big">93.65%</span><span class="delta flat">لم يتحرك مع صعود النقص</span></div>
+      <p class="hero-cap">المؤشر يتحرك في نطاق ضيق بين 92.8% و95.0% طوال أربع سنوات — التأخير سلوك ثابت لا حادثة عابرة.</p>
+      <div class="chartbox"><svg id="c-p3-ontime" viewBox="0 0 900 300" role="img" aria-label="خط نسبة الالتزام بالموعد شهريًا"></svg></div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="k">فواتير قابلة للرصد</span><span class="v ltr">70,426 <small>/ 70,510</small></span></div>
+        <div class="hstat"><span class="k">فواتير متأخرة</span><span class="v">4,470</span></div>
+        <div class="hstat"><span class="k">غير مرصودة (مستبعدة)</span><span class="v">84 <small>فاتورة</small></span></div>
+      </div>
+    </article>
+
+    <aside class="side c5">
+      <div class="card">
+        <div class="card-h" style="margin-bottom:6px">
+          <div><h3>شرائح التأخير</h3><span class="hint">الأسطر بقيمة مفوترة الشريحة</span></div>
+          <span class="tag cool">LATE BUCKET</span>
+        </div>
+        <div class="hbars" id="hb-p3-buckets"></div>
+        <p class="note">التأخير قصير متكرر في أغلبه (2,393 سطرًا في 1–7 أيام)، لكن 1,475 سطرًا تجاوزت الشهر.</p>
+      </div>
+      <div class="card">
+        <div class="card-h" style="margin-bottom:6px">
+          <div><h3>أعلى 6 عملاء متأخرين</h3><span class="hint">عدد الفواتير المتأخرة لكل عميل</span></div>
+          <span class="tag cool">TOP CUSTOMERS</span>
+        </div>
+        <div class="hbars" id="hb-p3-cust"></div>
+      </div>
+    </aside>
+
+    <article class="card c7">
+      <div class="card-h">
+        <div><h3>أسوأ 10 فواتير تأخرًا</h3><span class="hint">أقصى تأخير مسجل 1,114 يومًا</span></div>
+        <span class="tag cool">WORST CASES</span>
+      </div>
+      <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th>الفاتورة</th><th>التاريخ</th><th>العميل</th><th class="ar">أيام التأخير</th><th class="ar">المفوتر</th></tr></thead>
+          <tbody id="tb-p3-worst"></tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card c5">
+      <div class="card-h">
+        <div><h3>الذيل هو القصة</h3><span class="hint">توزيع الأسطر المتأخرة</span></div>
+        <span class="tag cool">TAIL</span>
+      </div>
+      <div class="bars" style="height:150px">
+        <div class="barcol"><span class="barval">2,393</span><div class="bartrack" style="height:96px"><div class="barfill" style="height:100%"></div></div><span class="barlab">1–7</span></div>
+        <div class="barcol"><span class="barval">667</span><div class="bartrack" style="height:96px"><div class="barfill" style="height:28%"></div></div><span class="barlab">8–30</span></div>
+        <div class="barcol"><span class="barval">1,308</span><div class="bartrack" style="height:96px"><div class="barfill" style="height:55%"></div></div><span class="barlab">31–365</span></div>
+        <div class="barcol last"><span class="barval">167</span><div class="bartrack" style="height:96px"><div class="barfill" style="height:7%"></div></div><span class="barlab">&gt;365</span></div>
+      </div>
+      <p class="note">الشريحة الأطول من 365 يومًا تحمل 256,960.50 من المفوتر — صغيرة بالقيمة، ثقيلة بالثقة. المتوسط 66.6 يخفيها.</p>
+    </article>
+
+    <article class="card insight c12">
+      <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2"/><path d="M12 19v2"/><path d="M3 12h2"/><path d="M19 12h2"/><path d="m5.6 5.6 1.4 1.4"/><path d="m17 17 1.4 1.4"/><path d="m18.4 5.6-1.4 1.4"/><path d="m7 17-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg></span>
+      <div class="it">
+        <h3>القرار</h3>
+        <p>خفض أسطر الشريحة الأطول من 30 يومًا بالنصف قبل تحسين المتوسط؛ المتوسط يخفيها. ومقارنة يناير–مايو تُظهر أن الالتزام 93.67% في 2016 مقابل 93.81% في 2015 — أي أن مشكلة الخدمة في النقص لا في المواعيد.</p>
+      </div>
+      <div class="chips"><span class="chip"><b>1,475</b> سطرًا 30+ يومًا</span><span class="chip"><b>167</b> سطرًا فوق سنة</span><span class="chip"><b>1,114</b> أقصى تأخير</span></div>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <div class="src">مصدر الأرقام: مستودع سلسلة التوريد — الطبقة الذهبية بعد التنظيف. 84 فاتورة غير مرصودة مستبعدة من المقام ومعلنة هنا.
+      <div class="meta">gold.vw_InvoiceLine · IsLate · LateDays · DeliveryNotObservable</div>
+    </div>
+    <span class="pg">صفحة 03 / 08</span>
+  </footer>
+</section>
+
+<!-- ======================= PAGE 04 ======================= -->
+<section class="page" id="p4" hidden>
+  <div class="pagehead">
+    <div>
+      <p class="kicker">الصفحة 04 من 08 <span class="dot"></span> التوريد والموردون</p>
+      <h1>موردان يكفيان لتعطيل الشركة</h1>
+      <p class="sub">الاستلام ممتاز (99.74%)، لكن موردين اثنين يحملان 99.98% من قيمة الشراء — والمهلة المسجلة 1.4 يوم تحتاج تحققًا قبل نشرها.</p>
+    </div>
+    <div class="ph-l">
+      <button class="pill" data-filters>كل الموردين
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <span class="range" data-range>يناير 2013 – مايو 2016</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <article class="kpi warn">
+      <div class="k-top"><div><span class="k-lab">شراء إلى طلب</span><span class="k-cap">Purchase to Demand</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17 10 11l4 4 6-8"/><path d="M20 7h-5"/><path d="M20 7v5"/></svg></span></div>
+      <div class="k-val">15.01×</div>
+      <div class="k-foot"><span class="k-note">139,778,604 / 9,310,904 وحدة</span></div>
+    </article>
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">معدل الاستلام</span><span class="k-cap">Received %</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span></div>
+      <div class="k-val">99.74%</div>
+      <div class="k-foot"><span class="delta flat">139.42M من 139.78M</span></div>
+    </article>
+    <article class="kpi bad">
+      <div class="k-top"><div><span class="k-lab">قيمة غير مستلمة</span><span class="k-cap">Unreceived Value</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.4-1.3-2-3-2s-3 .7-3 2 1.2 1.8 3 2.2 3 .9 3 2.3-1.3 2-3 2-3-.6-3-2"/></svg></span></div>
+      <div class="k-val">2,371,895</div>
+      <div class="k-foot"><span class="k-note">في 9 أسطر شراء مفتوحة</span></div>
+    </article>
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">موردون فعليون</span><span class="k-cap">Suppliers</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-8 0v2"/><circle cx="12" cy="8" r="4"/></svg></span></div>
+      <div class="k-val">7</div>
+      <div class="k-foot"><span class="delta down">اثنان يحملان 99.98%</span></div>
+    </article>
+  </div>
+
+  <section class="grid">
+    <article class="card hero c7">
+      <div class="hero-top">
+        <div class="card-h" style="margin:0">
+          <div><h3>تركيز الموردين من قيمة الشراء</h3><span class="hint">OrderedValueNet · إجمالي 946.7 مليون</span></div>
+        </div>
+        <span class="tag">SUPPLIER SHARE</span>
+      </div>
+      <div class="hero-num"><span class="big">99.98%</span><span class="delta down">لموردين اثنين</span></div>
+      <p class="hero-cap">Fabrikam وحدها 71.80% من القيمة، وLitware 28.19%. الخمسة الباقون مجتمعين لا يبلغون 0.03% — تنويع اسمي لا فعلي.</p>
+      <div class="stack" id="st-p4-share"></div>
+      <div class="slg" id="slg-p4"></div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="k">أسطر الشراء</span><span class="v">8,367</span></div>
+        <div class="hstat"><span class="k">أوامر الشراء</span><span class="v">2,074</span></div>
+        <div class="hstat"><span class="k">مهلة الصنف في البطاقة</span><span class="v">12 <small>يومًا</small></span></div>
+      </div>
+    </article>
+
+    <aside class="side c5">
+      <div class="card">
+        <div class="card-h" style="margin-bottom:8px"><div><h3>هل يصل ما نطلبه؟</h3><span class="hint">ReceivedUnits / OrderedUnits</span></div><span class="tag cool">RECEIVED %</span></div>
+        <div class="ringrow">
+          <div class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#edeff2" stroke-width="10"/>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#2f9e88" stroke-width="10" stroke-linecap="round" stroke-dasharray="287.86 289" transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="ring-c"><b>99.74%</b><span>مستلم</span></div>
+          </div>
+          <div class="ringtxt">
+            <p class="t">الاستلام ليس المشكلة</p>
+            <p>2.37 مليون قيمة غير مستلمة، 71.80% منها على Fabrikam. المورد لا يتعثر؛ الكمية المشتراة هي التعثر.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stat-top"><span class="t">المهلة الفعلية المسجلة</span>
+          <span class="iconbox" style="background:#fbf6e8;border-color:#f0e6c8;color:#a9770f"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/></svg></span>
+        </div>
+        <div class="stat-big">1 – 3 <small style="font-size:13px;color:#8a9099">أيام</small></div>
+        <p class="stat-cap">ضد 12 يومًا في بطاقة الصنف. المؤشر سيبدو مثاليًا زورًا إن اعتُمد الحقل كما هو؛ يلزم توثيق طريقة الحساب قبل النشر.</p>
+      </div>
+    </aside>
+
+    <article class="card c7">
+      <div class="card-h">
+        <div><h3>مشترى مقابل مبيع سنويًا</h3><span class="hint">الوحدات — الأعمدة للشراء والخط للبيع على المحور الأيمن</span></div>
+        <span class="tag cool">UNITS · YEAR</span>
+      </div>
+      <div class="chartbox"><svg id="c-p4-year" viewBox="0 0 900 280" role="img" aria-label="أعمدة الوحدات المشتراة وخط المبيعة سنويًا"></svg></div>
+      <p class="note">2013: 8.52M مشتراة مقابل 2.40M مبيعة · 2015: 63.35M مقابل 2.74M. الفجوة تتسع، وهذا رابط مباشر مع تغطية المخزون في الصفحة 05.</p>
+    </article>
+
+    <article class="card c5">
+      <div class="card-h">
+        <div><h3>أسطر الشراء المفتوحة</h3><span class="hint">9 أسطر بقيمة 2.37 مليون — كلها في آخر يوم</span></div>
+        <span class="tag cool">OPEN PO</span>
+      </div>
+      <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th>الطلب</th><th>المورد</th><th>الصنف</th><th class="ar">غير مستلم</th><th class="ar">القيمة</th></tr></thead>
+          <tbody id="tb-p4-open"></tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card insight c12">
+      <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2"/><path d="M12 19v2"/><path d="M3 12h2"/><path d="M19 12h2"/><path d="m5.6 5.6 1.4 1.4"/><path d="m17 17 1.4 1.4"/><path d="m18.4 5.6-1.4 1.4"/><path d="m7 17-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg></span>
+      <div class="it">
+        <h3>القرار</h3>
+        <p>قرار تنويع مصدر بمورد ثالث لا يقل عن عشرة بالمئة من القيمة، وخطة خفض كميات الشراء إلى ثلاثة أو أربعة أضعاف الطلب. لا يُنشر مؤشر أداء المورد بالمهلة الحالية قبل توثيق طريقة حسابها.</p>
+      </div>
+      <div class="chips"><span class="chip"><b>71.80%</b> Fabrikam</span><span class="chip"><b>28.19%</b> Litware</span><span class="chip"><b>0.03%</b> خمسة موردين</span></div>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <div class="src">مصدر الأرقام: مستودع سلسلة التوريد — الطبقة الذهبية بعد التنظيف، وكل الأسطر مؤرخة حتى 31 مايو 2016.
+      <div class="meta">gold.vw_PurchaseLine · OrderedUnits · ReceivedUnits · OrderedValueNet · IsOpenOrder</div>
+    </div>
+    <span class="pg">صفحة 04 / 08</span>
+  </footer>
+</section>
+
+<!-- ======================= PAGE 05 ======================= -->
+<section class="page" id="p5" hidden>
+  <div class="pagehead">
+    <div>
+      <p class="kicker">الصفحة 05 من 08 <span class="dot"></span> المخزون ورأس المال</p>
+      <h1>كل شيء يتحرك، لكن ببطء</h1>
+      <p class="sub">لا صنف راكد (0 بلا حركة خلال 12 شهرًا)، لكن الكمية نفسها راكدة: 30.34 مليون وحدة تغطي 11.15 سنة من الطلب.</p>
+    </div>
+    <div class="ph-l">
+      <button class="pill" data-filters>كل المجموعات
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <span class="range">لقطة حالية · بلا مرشح تاريخ</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">قيمة المخزون بالتكلفة</span><span class="k-cap">StockValueAtCost</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.4-1.3-2-3-2s-3 .7-3 2 1.2 1.8 3 2.2 3 .9 3 2.3-1.3 2-3 2-3-.6-3-2"/></svg></span></div>
+      <div class="k-val">475.3M</div>
+      <div class="k-foot"><span class="k-note">على 227 صنفًا</span></div>
+    </article>
+    <article class="kpi bad">
+      <div class="k-top"><div><span class="k-lab">تغطية المخزون</span><span class="k-cap">Years of Demand</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></span></div>
+      <div class="k-val">11.15 <small>سنة</small></div>
+      <div class="k-foot"><span class="delta down">179 صنفًا فوق 6 سنوات</span></div>
+    </article>
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">وحدات في المخزون</span><span class="k-cap">QuantityOnHand</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v12H4z"/><path d="M4 8l2-4h12l2 4"/></svg></span></div>
+      <div class="k-val">30.34M</div>
+      <div class="k-foot"><span class="k-note">ضد طلب شهري 227K</span></div>
+    </article>
+    <article class="kpi warn">
+      <div class="k-top"><div><span class="k-lab">عند حد إعادة الطلب أو تحته</span><span class="k-cap">At/Below Reorder</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span></div>
+      <div class="k-val">2 <small>صنف</small></div>
+      <div class="k-foot"><span class="k-note">من 227 صنفًا</span></div>
+    </article>
+  </div>
+
+  <section class="grid">
+    <article class="card hero c7">
+      <div class="hero-top">
+        <div class="card-h" style="margin:0">
+          <div><h3>أين يتجمد رأس المال؟</h3><span class="hint">قيمة المخزون لكل مجموعة أصناف</span></div>
+        </div>
+        <span class="tag">STOCK VALUE</span>
+      </div>
+      <div class="hero-num"><span class="big">475.3M</span><span class="delta down">78% في ثلاث مجموعات</span></div>
+      <p class="hero-cap">Novelty Toys وحدها 153.1 مليون (32.2%)، تليها Packaging Materials بـ122.7 مليون. ثلاث مجموعات تحمل 78.9% من رأس المال المحتجز.</p>
+      <div class="hbars" id="hb-p5-groups"></div>
+    </article>
+
+    <aside class="side c5">
+      <div class="card">
+        <div class="card-h" style="margin-bottom:6px"><div><h3>تغطية الأصناف</h3><span class="hint">عدد السنوات أمام كل صنف</span></div><span class="tag cool">COVER BAND</span></div>
+        <div class="hbars" id="hb-p5-bands"></div>
+        <p class="note">المقام 41 شهرًا هو نافذة الطلب كاملة، فصنف ظهر لاحقًا تُقرأ تغطيته أعلى من الحقيقة.</p>
+      </div>
+      <div class="card">
+        <div class="stat-top"><span class="t">المبردات: 8 أصناف</span>
+          <span class="iconbox"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="m4.9 6.5 14.2 11"/><path d="m19.1 6.5-14.2 11"/></svg></span>
+        </div>
+        <div class="stat-big">4.33M <small style="font-size:12px;color:#8a9099">قيمة</small> · 870,436 <small style="font-size:12px;color:#8a9099">وحدة</small></div>
+        <p class="stat-cap">تُعرض كمرشح سريع في اللوحة، وحدود الحكم على سلامتها موثّقة في صفحة 08.</p>
+      </div>
+    </aside>
+
+    <article class="card c7">
+      <div class="card-h">
+        <div><h3>حركة المخزون: داخل وصادر</h3><span class="hint">الوحدات شهريًا — الوارد أعمدة، الصادر خط</span></div>
+        <span class="tag cool">MOVEMENT</span>
+      </div>
+      <div class="chartbox"><svg id="c-p5-move" viewBox="0 0 900 280" role="img" aria-label="أعمدة الوارد وخط الصادر شهريًا"></svg></div>
+      <p class="note">الوارد يتراكم من 41 ألفًا في يناير 2013 إلى 7.77 مليون في مايو 2016، والصادر ثابت حول 190–270 ألفًا. كل شيء يتحرك — لكن الوارد أسرع من الصرف بعشرات الأضعاف.</p>
+    </article>
+
+    <article class="card c5">
+      <div class="card-h">
+        <div><h3>أعلى 8 أصناف بالقيمة</h3><span class="hint">أول ما يُفتح عند التخفيض</span></div>
+        <span class="tag cool">TOP ITEMS</span>
+      </div>
+      <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th>الصنف</th><th class="ar">الوحدات</th><th class="ar">القيمة</th></tr></thead>
+          <tbody id="tb-p5-items"></tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card insight c12">
+      <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2"/><path d="M12 19v2"/><path d="M3 12h2"/><path d="M19 12h2"/><path d="m5.6 5.6 1.4 1.4"/><path d="m17 17 1.4 1.4"/><path d="m18.4 5.6-1.4 1.4"/><path d="m7 17-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg></span>
+      <div class="it">
+        <h3>القرار</h3>
+        <p>خطة تخفيض تدريجي تربط أوامر الشراء بالصرف الفعلي، مع هدف تغطية ثلاث سنوات، ومراجعة الأصناف ذات القيمة العالية والصرف البطيء قبل أي شراء جديد. الثلاثة عشر صنفًا تحت سنة تغطية هي قائمة المراجعة الأولى.</p>
+      </div>
+      <div class="chips"><span class="chip"><b>11.15</b> سنة تغطية</span><span class="chip"><b>179</b> صنفًا فوق 6 سنوات</span><span class="chip"><b>13</b> صنفًا تحت سنة</span></div>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <div class="src">مصدر الأرقام: مستودع سلسلة التوريد — لقطة المخزون الحالية، وحركة المخزون حتى 31 مايو 2016.
+      <div class="meta">gold.vw_ItemMaster · gold.vw_StockMovement · gold.vw_OrderLine</div>
+    </div>
+    <span class="pg">صفحة 05 / 08</span>
+  </footer>
+</section>
+
+<!-- ======================= PAGE 06 ======================= -->
+<section class="page" id="p6" hidden>
+  <div class="pagehead">
+    <div>
+      <p class="kicker">الصفحة 06 من 08 <span class="dot"></span> الهامش والتسعير</p>
+      <h1>أربعة أصناف تحمل الخسارة</h1>
+      <p class="sub">الهامش العام 49.77% يبدو صحيًا، ولذلك لا تكشف المشكلة إلا على مستوى الصنف: 4,626 سطرًا خاسرًا، وأربعة أصناف تحمل 85.65% من صافي الخسارة.</p>
+    </div>
+    <div class="ph-l">
+      <button class="pill" data-filters>كل العملاء
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <span class="range" data-range>يناير 2013 – مايو 2016</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">هامش الربح الإجمالي</span><span class="k-cap">Margin %</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="m19 5-14 14"/></svg></span></div>
+      <div class="k-val">49.77%</div>
+      <div class="k-foot"><span class="k-note">ثابت شهريًا بين 48.8% و50.6%</span></div>
+    </article>
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">إجمالي الربح</span><span class="k-cap">LineProfit</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17 10 11l4 4 6-8"/><path d="M20 7h-5"/><path d="M20 7v5"/></svg></span></div>
+      <div class="k-val">85.73M</div>
+      <div class="k-foot"><span class="k-note">من مفوتر 172.26M</span></div>
+    </article>
+    <article class="kpi bad">
+      <div class="k-top"><div><span class="k-lab">أسطر خاسرة</span><span class="k-cap">Loss Lines</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span></div>
+      <div class="k-val">4,626</div>
+      <div class="k-foot"><span class="delta down">−320,493.55 صافيًا</span><span class="k-note">على 18 صنفًا و653 عميلًا</span></div>
+    </article>
+    <article class="kpi bad">
+      <div class="k-top"><div><span class="k-lab">قيمة الأسطر الخاسرة</span><span class="k-cap">Loss Billed</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.4-1.3-2-3-2s-3 .7-3 2 1.2 1.8 3 2.2 3 .9 3 2.3-1.3 2-3 2-3-.6-3-2"/></svg></span></div>
+      <div class="k-val">4.96M</div>
+      <div class="k-foot"><span class="k-note">مفوترة قبل مقارنة التكلفة</span></div>
+    </article>
+  </div>
+
+  <section class="grid">
+    <article class="card hero c7">
+      <div class="hero-top">
+        <div class="card-h" style="margin:0">
+          <div><h3>أين تُفقد الأرباح؟</h3><span class="hint">صافي ربح كل صنف — الأصناف الخاسرة فقط</span></div>
+        </div>
+        <span class="tag">LOSS BY ITEM</span>
+      </div>
+      <div class="hero-num"><span class="big">−320,493.55</span><span class="delta down">4 أصناف = 85.65%</span></div>
+      <p class="hero-cap">أقنعة Halloween بأربعة مقاسات تحمل −274,500 تقريبًا، وعشرات أسطر محركات USB بيعت تحت التكلفة. الخسارة جزيرة منفصلة، لا طرف متصل بالكتلة الصحية.</p>
+      <div class="hbars" id="hb-p6-loss"></div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="k">أسطر خاسرة</span><span class="v">4,626</span></div>
+        <div class="hstat"><span class="k">أصناف خاسرة</span><span class="v">18</span></div>
+        <div class="hstat"><span class="k">عملاء في تلك الأسطر</span><span class="v">653</span></div>
+      </div>
+    </article>
+
+    <aside class="side c5">
+      <div class="card">
+        <div class="card-h" style="margin-bottom:6px"><div><h3>من المفوتر إلى الربح</h3><span class="hint">Bridge: Billed − Cost = Profit</span></div><span class="tag cool">WATERFALL</span></div>
+        <div class="funnel">
+          <div class="fstep d1" style="background:linear-gradient(90deg,#e8f0fb,#f5f9ff);border:1px solid #dbe6f6"><span class="fl">المفوتر</span><span class="fv">172.26M</span><span class="fp">100%</span></div>
+          <div class="fstep d2" style="background:linear-gradient(90deg,#fbf0e4,#fdf8f1);border:1px solid #f0e0c8"><span class="fl">التكلفة</span><span class="fv">86.53M</span><span class="fp">50.2%</span></div>
+          <div class="fstep d3" style="background:linear-gradient(90deg,#e6f5ec,#f4fbf7);border:1px solid #d5ebdc"><span class="fl">الربح</span><span class="fv">85.73M</span><span class="fp">49.8%</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h" style="margin-bottom:8px"><div><h3>توزيع الأسطر على شرائح الهامش</h3><span class="hint">من 228,265 سطر فاتورة</span></div></div>
+        <div class="segstrip">
+          <i style="width:45.1%;background:#1f7a63"></i>
+          <i style="width:39.5%;background:#4fa58c"></i>
+          <i style="width:11.5%;background:#9cc9b8"></i>
+          <i style="width:1.9%;background:#e3b45e"></i>
+          <i style="width:2.0%;background:#b9543a"></i>
+        </div>
+        <div class="seglegend">
+          <span><b>103,024</b>فوق 60%</span>
+          <span><b>90,070</b>40–60</span>
+          <span><b>26,293</b>20–40</span>
+          <span><b>4,252</b>0–20</span>
+          <span><b>4,626</b>خاسر</span>
+        </div>
+      </div>
+    </aside>
+
+    <article class="card c6">
+      <div class="card-h">
+        <div><h3>الهامش الشهري</h3><span class="hint">لم يتزحزح عن 49% طوال أربع سنوات</span></div>
+        <span class="tag cool">MARGIN %</span>
+      </div>
+      <div class="chartbox"><svg id="c-p6-margin" viewBox="0 0 900 270" role="img" aria-label="خط هامش الربح الشهري"></svg></div>
+    </article>
+
+    <article class="card c6">
+      <div class="card-h">
+        <div><h3>أسوأ 10 أسطر خاسرة</h3><span class="hint">سعر بيع أقل من التكلفة</span></div>
+        <span class="tag cool">WORST LINES</span>
+      </div>
+      <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th>الفاتورة</th><th>الصنف</th><th class="ar">المفوتر</th><th class="ar">الربح</th></tr></thead>
+          <tbody id="tb-p6-lines"></tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card insight c12">
+      <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2"/><path d="M12 19v2"/><path d="M3 12h2"/><path d="M19 12h2"/><path d="m5.6 5.6 1.4 1.4"/><path d="m17 17 1.4 1.4"/><path d="m18.4 5.6-1.4 1.4"/><path d="m7 17-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg></span>
+      <div class="it">
+        <h3>القرار</h3>
+        <p>إعادة تسعير الأصناف الأربعة أو إيقافها، بعد مقارنة سعر البيع بالتكلفة الحالية لا بسعر الرف الموصى به فقط. أي صنف يظهر في أعلى النقص وأعلى الخسارة معًا يُرفع إلى هنا — وهذا يربط الصفحة 02 بهذه الصفحة.</p>
+      </div>
+      <div class="chips"><span class="chip"><b>85.65%</b> من الخسارة · 4 أصناف</span><span class="chip"><b>−320,493.55</b> صافي الخسارة</span><span class="chip"><b>49.77%</b> الهامش العام</span></div>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <div class="src">مصدر الأرقام: مستودع سلسلة التوريد — الطبقة الذهبية بعد التنظيف، وكل الأسطر مؤرخة.
+      <div class="meta">gold.vw_InvoiceLine · LineProfit · BilledNet · IsLossLine</div>
+    </div>
+    <span class="pg">صفحة 06 / 08</span>
+  </footer>
+</section>
+
+<!-- ======================= PAGE 07 ======================= -->
+<section class="page" id="p7" hidden>
+  <div class="pagehead">
+    <div>
+      <p class="kicker">الصفحة 07 من 08 <span class="dot"></span> المال والتحصيل</p>
+      <h1>صفحة الطمأنينة</h1>
+      <p class="sub">99.91% من حركات الدفتر مسددة، والرصيد المفتوح 113,371.57 على 39 عميلًا — كلّه في شريحة 0–30 يومًا. هذه الصفحة تُغلق الموضوع لا تفتحه.</p>
+    </div>
+    <div class="ph-l">
+      <button class="pill" data-filters>كل العملاء
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <span class="range" data-range>يناير 2013 – مايو 2016</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">الرصيد المفتوح</span><span class="k-cap">OutstandingBalance · آخر حركة</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.4-1.3-2-3-2s-3 .7-3 2 1.2 1.8 3 2.2 3 .9 3 2.3-1.3 2-3 2-3-.6-3-2"/></svg></span></div>
+      <div class="k-val">113,371.57</div>
+      <div class="k-foot"><span class="delta good">▼ 0.07% من الحركات</span></div>
+    </article>
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">عملاء عليهم رصيد</span><span class="k-cap">Open Customers</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-8 0v2"/><circle cx="12" cy="8" r="4"/></svg></span></div>
+      <div class="k-val">39 <small>من 663</small></div>
+      <div class="k-foot"><span class="k-note">عميلًا عليهم رصيد غير مسدد</span></div>
+    </article>
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">حركات مسددة الرصيد</span><span class="k-cap">Settled %</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.8-5"/></svg></span></div>
+      <div class="k-val">99.91%</div>
+      <div class="k-foot"><span class="k-note ltr">97,063 / 97,147</span></div>
+    </article>
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">عمر الرصيد المفتوح</span><span class="k-cap">Age Bucket</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></span></div>
+      <div class="k-val">0–30 <small>يومًا</small></div>
+      <div class="k-foot"><span class="k-note">كل الأرصدة في شريحة واحدة</span></div>
+    </article>
+  </div>
+
+  <section class="grid">
+    <article class="card hero c7">
+      <div class="hero-top">
+        <div class="card-h" style="margin:0">
+          <div><h3>المفوتر مقابل المسدد شهريًا</h3><span class="hint">قيم مطلقة من دفتر العملاء</span></div>
+        </div>
+        <span class="tag">CASH FLOW</span>
+      </div>
+      <div class="hero-num"><span class="big">99.91%</span><span class="delta good">الفرق بين الخطين يبقى داخل هامش صغير</span></div>
+      <p class="hero-cap">التحصيل يواكب الفوترة شهرًا بشهر؛ لا شهر متروك بلا سداد. الرصيد المفتوح كله في 2016-05-31، أي أنه أحدث يوم في النافذة لا متأخرات قديمة.</p>
+      <div class="chartbox"><svg id="c-p7-cash" viewBox="0 0 900 300" role="img" aria-label="خطا الفوترة والسداد شهريًا"></svg></div>
+      <div class="legendrow"><span><i style="background:#2456d6"></i> مفوتر</span><span><i style="background:#1a7a4d"></i> مسدد</span></div>
+    </article>
+
+    <aside class="side c5">
+      <div class="card">
+        <div class="card-h" style="margin-bottom:8px"><div><h3>أعمار الرصيد المفتوح</h3><span class="hint">حتى آخر حركة في الدفتر</span></div><span class="tag cool">AGING</span></div>
+        <div class="hbars" id="hb-p7-aging"></div>
+        <p class="note">لا رصيد في 31–60 أو 61–90 أو أكثر من 90. لا حاجة لجهد تحصيل مخصص.</p>
+      </div>
+      <div class="card">
+        <div class="stat-top"><span class="t">أعلى رصيد مفتوح</span>
+          <span class="iconbox"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-8 0v2"/><circle cx="12" cy="8" r="4"/></svg></span>
+        </div>
+        <div class="stat-big">13,212.12</div>
+        <p class="stat-cap">Kumar Naicker — 11.7% من الرصيد المفتوح، كله في يومه الأول.</p>
+      </div>
+    </aside>
+
+    <article class="card c7">
+      <div class="card-h">
+        <div><h3>أعلى 10 أرصدة مفتوحة</h3><span class="hint">آخر حركة لكل عميل · كلها في 2016-05-31</span></div>
+        <span class="tag cool">OPEN BALANCES</span>
+      </div>
+      <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th>العميل</th><th class="ar">الرصيد</th><th class="ar">العمر</th><th class="ar">الحصة</th></tr></thead>
+          <tbody id="tb-p7-balances"></tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card c5">
+      <div class="card-h">
+        <div><h3>لماذا لا تتصدر هذه الصفحة العرض؟</h3><span class="hint">ثلاث نقاط تُغلق الموضوع</span></div>
+        <span class="tag cool">SIDE NOTE</span>
+      </div>
+      <div class="srows" style="margin-top:10px">
+        <div class="srow"><span class="iconbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.8-5"/></svg></span>
+          <div class="txt"><span class="lab">SETTLED</span><span class="val" style="font-size:14px">99.91% من الحركات مسددة</span></div></div>
+        <div class="srow"><span class="iconbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></span>
+          <div class="txt"><span class="lab">AGING</span><span class="val" style="font-size:14px">كل الرصيد في 0–30 يومًا</span></div></div>
+        <div class="srow"><span class="iconbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg></span>
+          <div class="txt"><span class="lab">CONCENTRATION</span><span class="val" style="font-size:14px">أكبر عميل 0.22% من المبيعات</span></div></div>
+      </div>
+      <p class="note">الرصيد المفتوح صغير (113,371.57) أمام المفوتر (172.26M): 0.07% فقط. الجهد يوجّه إلى الصفحات 02 و04 و05.</p>
+    </article>
+
+    <article class="card insight c12">
+      <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2"/><path d="M12 19v2"/><path d="M3 12h2"/><path d="M19 12h2"/><path d="m5.6 5.6 1.4 1.4"/><path d="m17 17 1.4 1.4"/><path d="m18.4 5.6-1.4 1.4"/><path d="m7 17-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg></span>
+      <div class="it">
+        <h3>القرار</h3>
+        <p>لا أولوية عمل على التحصيل. تُترك الصفحة كمرجع يُفتح عند السؤال، ويُوجّه الجهد إلى الصفحات 02 و04 و05. الأرقام محسوبة بآخر حركة لكل عميل مرتّبة بالتاريخ ثم برقم المعاملة — الطريقة القديمة أعطت 267,011.44 بدل 113,371.57.</p>
+      </div>
+      <div class="chips"><span class="chip"><b>113,371.57</b> رصيد مفتوح</span><span class="chip"><b>39</b> عميلًا</span><span class="chip"><b>99.91%</b> مسدد</span></div>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <div class="src">مصدر الأرقام: مستودع سلسلة التوريد — دفتر العملاء كاملًا، والعمر محسوب من آخر تاريخ في الدفتر 2016-05-31.
+      <div class="meta">gold.vw_CustomerLedger · TransactionDate · OutstandingBalance · TOP 1 per customer</div>
+    </div>
+    <span class="pg">صفحة 07 / 08</span>
+  </footer>
+</section>
+
+<!-- ======================= PAGE 08 ======================= -->
+<section class="page" id="p8" hidden>
+  <div class="pagehead">
+    <div>
+      <p class="kicker">الصفحة 08 من 08 <span class="dot"></span> الثقة في البيانات</p>
+      <h1>أي رقم نثق فيه؟</h1>
+      <p class="sub">كل رقم في اللوحة له إثبات؛ وكل سؤال بلا بيانات يُعلن لا يُرسم. الفواتير مرصودة 99.88%، والاستلام 99.89%، أما التبريد فمركبة واحدة وأربع قراءات غرف.</p>
+    </div>
+    <div class="ph-l">
+      <span class="range" data-range>يناير 2013 – مايو 2016</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">فواتير مرصودة التسليم</span><span class="k-cap">Delivery Observed %</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.8-5"/></svg></span></div>
+      <div class="k-val">99.88%</div>
+      <div class="k-foot"><span class="k-note ltr">70,426 / 70,510</span></div>
+    </article>
+    <article class="kpi bad">
+      <div class="k-top"><div><span class="k-lab">فواتير غير مرصودة</span><span class="k-cap">Unobserved</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span></div>
+      <div class="k-val">84</div>
+      <div class="k-foot"><span class="k-note">284 سطرًا · 0.12% — معلنة لا مخفية</span></div>
+    </article>
+    <article class="kpi">
+      <div class="k-top"><div><span class="k-lab">استلام شراء مرصود</span><span class="k-cap">Receipt Observed %</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span></div>
+      <div class="k-val">99.89%</div>
+      <div class="k-foot"><span class="k-note">9 أسطر استلام غير مرصودة</span></div>
+    </article>
+    <article class="kpi warn">
+      <div class="k-top"><div><span class="k-lab">قراءات غرف التبريد</span><span class="k-cap">خارج النموذج التحليلي</span></div>
+        <span class="k-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="m4.9 6.5 14.2 11"/><path d="m19.1 6.5-14.2 11"/></svg></span></div>
+      <div class="k-val">4 <small>قراءات</small></div>
+      <div class="k-foot"><span class="k-note">مركبة واحدة · حساسان</span></div>
+    </article>
+  </div>
+
+  <section class="grid">
+    <article class="card hero c7">
+      <div class="hero-top">
+        <div class="card-h" style="margin:0">
+          <div><h3>نسبة الفواتير المرصودة شهريًا</h3><span class="hint">الفجوة محصورة في شهر واحد: مايو 2016</span></div>
+        </div>
+        <span class="tag">DELIVERY OBSERVED %</span>
+      </div>
+      <div class="hero-num"><span class="big">99.88%</span><span class="delta down">95.69% في مايو 2016</span></div>
+      <p class="hero-cap">أربعون شهرًا بتغطية 100%، وشهر واحد ينخفض إلى 95.69% (84 فاتورة من 1,948). لا تُستبعد الفجوة صامتة؛ تُعلن أسفل الرقم.</p>
+      <div class="chartbox"><svg id="c-p8-obs" viewBox="0 0 900 280" role="img" aria-label="أعمدة نسبة الفواتير المرصودة شهريًا"></svg></div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="k">أسطر الفواتير</span><span class="v ltr">228,265</span></div>
+        <div class="hstat"><span class="k">أسطر غير مرصودة</span><span class="v">284 <small>0.12%</small></span></div>
+        <div class="hstat"><span class="k">نافذة البيانات</span><span class="v ltr">2013-01-01 → 2016-05-31</span></div>
+      </div>
+    </article>
+
+    <aside class="side c5">
+      <div class="card">
+        <div class="card-h" style="margin-bottom:8px"><div><h3>ذيل التأخير</h3><span class="hint">هل المتطرف يشوّه المتوسط؟</span></div><span class="tag cool">TAIL</span></div>
+        <div class="stat-big">167 <small style="font-size:12px;color:#8a9099">فاتورة فوق سنة</small></div>
+        <p class="stat-cap">أقصاها 1,114 يومًا، ومتوسط التأخير 66.6 يومًا. السطر القديم الواحد يرفع المتوسط ويشوّه الرسم الشهري — لذلك تُعرض الشرائح لا المتوسط وحده.</p>
+      </div>
+      <div class="card">
+        <div class="stat-top"><span class="t">حدود التبريد</span>
+          <span class="iconbox" style="background:#fbf6e8;border-color:#f0e6c8;color:#a9770f"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="m4.9 6.5 14.2 11"/><path d="m19.1 6.5-14.2 11"/></svg></span>
+        </div>
+        <div class="stat-big ltr" dir="ltr" style="font-size:20px">65,998 · 1 · 2 · 4</div>
+        <p class="stat-cap">قراءة لمركبة واحدة وحساسين، وأربع قراءات لغرف التبريد في لحظة واحدة. لا مفتاح يربط الحرارة بطلب أو صنف؛ الجدولان خارج النموذج.</p>
+      </div>
+    </aside>
+
+    <article class="card c7">
+      <div class="card-h">
+        <div><h3>سجل الفجوات الست</h3><span class="hint">ما يُعلن قبل النشر وما يُعالج</span></div>
+        <span class="tag cool">GAPS</span>
+      </div>
+      <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th>الفجوة</th><th>الحجم</th><th>المعالجة</th></tr></thead>
+          <tbody id="tb-p8-gaps"></tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card c5">
+      <div class="card-h">
+        <div><h3>ما لا يُنشر</h3><span class="hint">سؤال بلا بيانات لا يُرسم</span></div>
+        <span class="tag cool">BOUNDARY</span>
+      </div>
+      <div class="srows" style="margin-top:10px">
+        <div class="srow"><span class="iconbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20"/><path d="m4.9 6.5 14.2 11"/><path d="m19.1 6.5-14.2 11"/></svg></span>
+          <div class="txt"><span class="lab">COOLING</span><span class="val" style="font-size:14px">لا مؤشر سلامة سلسلة التبريد</span></div></div>
+        <div class="srow"><span class="iconbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg></span>
+          <div class="txt"><span class="lab">SUPPLIER LEAD</span><span class="val" style="font-size:14px">مهلة 1–3 أيام تحت التحقق</span></div></div>
+        <div class="srow"><span class="iconbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg></span>
+          <div class="txt"><span class="lab">SPECIAL DEALS</span><span class="val" style="font-size:14px">عرضان بلا ربط بصنف — خارج التحليل</span></div></div>
+      </div>
+      <p class="note">المؤشر المنشور هو «نسبة الفواتير المرصودة» 99.88%، وتحته 84 فاتورة (0.12%) معلنة. سنة 2016 جزئية (5 أشهر)، وكل المقارنات الزمنية تُعرض شهرًا بشهر.</p>
+    </article>
+
+    <article class="card insight c12">
+      <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m8.5 12 2.4 2.4 4.6-5"/></svg></span>
+      <div class="it">
+        <h3>القرار</h3>
+        <p>لا يُنشر مؤشر «سلامة سلسلة التبريد»؛ التغطية لا تسمح (مركبة واحدة، حساسان، أربع قراءات غرف)، والجدولان خارج النموذج التحليلي. المؤشر المنشور يبقى «نسبة الفواتير المرصودة» مع إعلان الفجوة تحته، وكل صفحة تحمل في تذييلها النافذة والمستبعد.</p>
+      </div>
+      <div class="chips"><span class="chip"><b>99.88%</b> مرصود</span><span class="chip"><b>84</b> فاتورة معلنة</span><span class="chip"><b>0</b> مؤشرات تبريد</span></div>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <div class="src">مصدر الأرقام: مستودع سلسلة التوريد — الطبقة الذهبية بعد التنظيف، وجدولا الحرارة خارج النموذج التحليلي.
+      <div class="meta">gold.vw_InvoiceLine · gold.vw_PurchaseLine · gold.vw_OrderLine · naf_vehicle · naf_coldroom</div>
+    </div>
+    <span class="pg">صفحة 08 / 08</span>
+  </footer>
+</section>
+
+</main>
+
+<div class="fmask" id="fmask"></div>
+<div class="fpane" id="fpane" role="dialog" aria-modal="true" aria-label="لوحة الفلاتر">
+  <div class="fp-head">
+    <h3>لوحة الفلاتر</h3>
+    <button class="fp-close" id="closeFilters" aria-label="إغلاق">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <p class="fp-sub" id="fpTitle"></p>
+  <div class="fp-sec">
+    <h4>السنة</h4>
+    <div class="ychips" id="fpYears"></div>
+  </div>
+  <div class="fp-sec" id="fpDimsSec">
+    <h4>الأبعاد</h4>
+    <div class="fp-grid" id="fpDims"></div>
+  </div>
+  <div class="fp-note" id="fpNote"></div>
+  <div class="fp-foot">
+    <button class="fp-clear" id="fpClear">مسح الكل</button>
+    <button class="fp-apply" id="fpApply">تم</button>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<div id="tip" role="status"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- verified data ---------- */
+  var MONTHS=[];
+  for(var yy=2013;yy<=2016;yy++){ for(var mm=1;mm<=12;mm++){ if(yy===2016&&mm>5) break; MONTHS.push(yy+'-'+String(mm).padStart(2,'0')); } }
+  var AR_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+  var UNMET=[16200,35208,48168,52920,90096,58776,70120,88861.6,99078.4,96043.2,92040,83174.4,
+    110483.2,86703.2,93550.4,118467.2,147115.2,161081.6,113002.4,101978.4,95671.2,154555,126868.8,155613,
+    144620.4,111297.8,131541.6,150001.2,161167.9,186701.4,206124.8,137844.1,196193.6,200446.8,199847.2,189671.6,
+    208131.4,162895.6,224943.8,227065.6,238665.2];
+  var UNMET_LY=UNMET.map(function(v,i){ return i>=12?UNMET[i-12]:null; });
+
+  var FILL=[99.54,98.65,98.75,98.66,97.83,98.42,98.26,97.40,97.13,97.13,97.43,97.37,
+    97.22,97.38,97.62,96.14,96.34,96.13,96.72,96.46,96.61,96.23,95.77,95.45,
+    95.99,96.06,96.04,95.16,94.44,94.50,94.67,95.50,94.70,94.41,93.81,93.65,
+    94.41,95.17,95.08,94.28,93.73];
+
+  var OBS=[[1639,157],[1120,58],[1624,81],[1636,115],[1727,105],[1624,102],[1824,117],[1486,96],[1539,90],[1546,90],[1494,95],[1508,95],
+    [1719,94],[1476,90],[1538,92],[1670,99],[1811,110],[1800,112],[1925,124],[1572,101],[1580,108],[1831,123],[1549,98],[1832,129],
+    [1749,115],[1661,103],[1821,121],[2020,121],[1857,104],[1878,125],[2166,139],[1642,104],[1970,127],[1880,119],[1743,117],[1863,118],
+    [1844,122],[1655,119],[1887,112],[1856,116],[1864,107]];
+  var ONTIME=OBS.map(function(p){ return 100*(p[0]-p[1])/p[0]; });
+
+  var MARGIN=[50.15,49.81,49.96,49.56,50.51,49.25,49.70,49.63,50.11,50.17,49.68,49.16,
+    50.29,49.67,49.27,49.50,49.54,50.02,49.97,49.19,49.94,49.82,49.45,50.00,
+    50.62,50.36,49.58,49.88,49.56,49.29,50.08,49.84,49.39,49.75,50.55,50.35,
+    50.03,49.32,49.59,48.79,49.15];
+
+  var BILLED=[4335972.97,3193304.60,4451081.62,4668548.40,5080661.05,4679392.14,5039033.18,4020390.18,4345897.56,4315500.25,4252081.74,4181408.95,
+    4677669.28,3990741.07,4441218.55,4709520.43,5279235.69,4906641.36,5504246.85,4698313.60,4465414.61,5104486.71,4621813.04,5019615.70,
+    5061954.63,4824617.67,5207351.93,5834255.09,5152840.72,5193217.15,5929023.38,4528888.44,5361990.68,5165857.34,4702590.28,5127633.50,
+    5103948.25,4596534.78,5330250.56,5236062.81,5704232.71];
+  var PAID=[4191576.08,3193469.63,4595313.48,4481206.46,5064888.71,4882506.42,4906004.90,4071196.49,4259577.95,4331899.46,4357250.69,3989133.63,
+    4682468.03,4047534.33,4444280.60,4698895.45,5383620.79,4827611.88,5528902.23,4833522.26,4317127.92,4940820.76,4933765.68,4818656.70,
+    5119181.56,4820495.72,5209836.28,5705990.33,5426475.15,5042507.85,5878793.57,4600523.09,5220125.44,5370194.90,4619229.59,5045786.10,
+    5335988.48,4298913.97,5385682.57,5392442.09,5523030.79];
+
+  var INBOUND=[41350,89786,170344,320127,509166,571910,770183,891202,990124,1262392,1307426,1527390,
+    1724279,1659818,1857600,2088555,2303729,2428034,2931228,2861619,3158384,3508839,3265655,3951758,
+    4004279,3811429,4393458,4616704,4667376,5200794,5714705,5465319,5952511,6208410,6169239,7013474,
+    6640112,6810600,7618895,7168682,7771496];
+  var OUTBOUND=[193273,142120,207486,212995,230725,213468,232603,192199,190567,198476,194290,193461,
+    216338,182103,196451,209030,239381,223182,248974,194525,199954,228850,195892,232750,
+    217940,203070,236872,253477,223741,223838,266768,204532,231852,233219,220911,224073,
+    250297,216618,252408,251956,270036];
+  var INVOICES=[1639,1120,1624,1636,1727,1624,1824,1486,1539,1546,1494,1508,1719,1476,1538,1670,1811,1800,1925,1572,1580,1831,1549,1832,
+    1749,1661,1821,2020,1857,1878,2166,1642,1970,1880,1743,1863,1844,1655,1887,1856,1948];
+  var UNOBS=INVOICES.map(function(v,i){ return i===40?84:0; });
+  var OBSERVED=INVOICES.map(function(v,i){ return 100*(v-UNOBS[i])/v; });
+
+  /* ---------- helpers ---------- */
+  function E(n,a,t){ var e=document.createElementNS('http://www.w3.org/2000/svg',n); for(var k in a) e.setAttribute(k,a[k]); if(t!=null) e.textContent=t; return e; }
+  function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+  function fmt2(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function fmtK(v){ var a=Math.abs(v); if(a>=1000000) return (v/1000000).toFixed(a>=10000000?0:1)+'M'; if(a>=1000) return Math.round(v/1000)+'K'; return String(Math.round(v)); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  function pct1(v){ return v.toFixed(1)+'%'; }
+  function path(pts){
+    var d='M'+pts[0][0].toFixed(1)+','+pts[0][1].toFixed(1);
+    for(var i=0;i<pts.length-1;i++){
+      var p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+      var c1x=p1[0]+(p2[0]-p0[0])/6, c1y=p1[1]+(p2[1]-p0[1])/6;
+      var c2x=p2[0]-(p3[0]-p1[0])/6, c2y=p2[1]-(p3[1]-p1[1])/6;
+      d+='C'+c1x.toFixed(1)+','+c1y.toFixed(1)+' '+c2x.toFixed(1)+','+c2y.toFixed(1)+' '+p2[0].toFixed(1)+','+p2[1].toFixed(1);
+    }
+    return d;
+  }
+  function yearTicks(labels){
+    var out=[];
+    labels.forEach(function(l,k){ if(k===0||l.slice(5)==='01') out.push({k:k,text:l.slice(0,4)}); });
+    return out;
+  }
+  var tip=document.getElementById('tip');
+  function showTip(x,y,html){
+    tip.innerHTML=html; tip.classList.add('show');
+    var tx=x+16, ty=y-46;
+    if(tx+230>window.innerWidth) tx=x-230;
+    if(ty<8) ty=y+18;
+    tip.style.left=tx+'px'; tip.style.top=ty+'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+  function fixBidi(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), nodes=[];
+    while(w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(function(tn){
+      var p=tn.parentNode;
+      if(!p||!p.closest||p.closest('svg,.rng,script,style')) return;
+      var s=tn.nodeValue; if(!/[–−×]/.test(s)) return;
+      var re=/(\d+\s*–\s*\d+)|(\d+(?:[.,]\d+)*\s*×)|(−\d+(?:[.,]\d+)*)/g, m, last=0, frag=null;
+      while((m=re.exec(s))){
+        if(!frag) frag=document.createDocumentFragment();
+        if(m.index>last) frag.appendChild(document.createTextNode(s.slice(last,m.index)));
+        var sp=document.createElement('span'); sp.className='rng'; sp.textContent=m[0];
+        frag.appendChild(sp); last=m.index+m[0].length;
+      }
+      if(frag){ frag.appendChild(document.createTextNode(s.slice(last))); p.replaceChild(frag,tn); }
+    });
+  }
+  function monthLabel(l){ return AR_MONTHS[+l.slice(5,7)-1]+' '+l.slice(0,4); }
+
+  /* ---------- filter state ---------- */
+  var state={ years:{2013:true,2014:true,2015:true,2016:true}, dims:{} };
+  function activeIdx(){
+    var out=[];
+    MONTHS.forEach(function(m,i){ if(state.years[+m.slice(0,4)]) out.push(i); });
+    return out;
+  }
+  function rangeText(){
+    var ys=[2013,2014,2015,2016].filter(function(y){return state.years[y];});
+    return ys.length===4 ? 'يناير 2013 – مايو 2016' : 'سنوات: '+ys.join(' · ');
+  }
+
+  /* ---------- charts ---------- */
+  function lineChart(id,o){
+    var svg=document.getElementById(id); if(!svg) return;
+    var W=+svg.getAttribute('viewBox').split(' ')[2], H=+svg.getAttribute('viewBox').split(' ')[3];
+    var L=52,R=18,T=16,B=26, pw=W-L-R, ph=H-T-B;
+    svg.innerHTML='';
+    var idx=activeIdx(); if(!idx.length) idx=[0];
+    var n=idx.length;
+    var labels=idx.map(function(i){return MONTHS[i];});
+    var series=o.series.map(function(s){ return {name:s.name,color:s.color,vals:idx.map(function(i){return s.vals[i];}),opacity:s.opacity||1}; });
+    var all=[]; series.forEach(function(s){ s.vals.forEach(function(v){ if(v!=null) all.push(v); }); });
+    if(!all.length) all=[0,1];
+    var vmin=o.min!=null?o.min:Math.min.apply(null,all), vmax=o.max!=null?o.max:Math.max.apply(null,all);
+    if(o.min==null){ var p=(vmax-vmin)*0.14||1; vmin-=p; vmax+=p; if(o.zero) vmin=Math.min(0,vmin); }
+    if(vmax===vmin) vmax=vmin+1;
+    function px(k){ return n===1 ? L+pw/2 : L+(k/(n-1))*pw; }
+    function py(v){ return T+(1-(v-vmin)/(vmax-vmin))*ph; }
+    for(var g=0;g<4;g++){
+      var gv=vmin+(vmax-vmin)*g/3, gy=py(gv);
+      svg.appendChild(E('line',{x1:L,x2:W-R,y1:gy,y2:gy,stroke:'#eceef1','stroke-width':'1','stroke-dasharray':'3 5'}));
+      svg.appendChild(E('text',{x:L-8,y:gy+3.5,'text-anchor':'end','font-size':'9.5',fill:'#9aa1ab'},(o.yfmt||fmtK)(gv)));
+    }
+    if(o.target!=null){
+      var ty=py(o.target);
+      svg.appendChild(E('line',{x1:L,x2:W-R,y1:ty,y2:ty,stroke:'#c98a1c','stroke-width':'1.2','stroke-dasharray':'5 4',opacity:'0.8'}));
+      if(o.targetLabel) svg.appendChild(E('text',{x:W-R,y:ty-5,'text-anchor':'end','font-size':'9',fill:'#a9770f','font-weight':'700'},o.targetLabel));
+    }
+    if(o.area!=null){
+      var gid='gA_'+id;
+      var defs=E('defs'), gr=E('linearGradient',{id:gid,x1:'0',y1:'0',x2:'0',y2:'1'});
+      gr.appendChild(E('stop',{offset:'0%','stop-color':series[o.area].color,'stop-opacity':'0.20'}));
+      gr.appendChild(E('stop',{offset:'100%','stop-color':series[o.area].color,'stop-opacity':'0'}));
+      defs.appendChild(gr); svg.appendChild(defs);
+    }
+    series.forEach(function(s,si){
+      var pts=[];
+      for(var k=0;k<n;k++){ if(s.vals[k]!=null) pts.push([px(k),py(s.vals[k])]); }
+      if(!pts.length) return;
+      var d=path(pts);
+      if(o.area===si){
+        var fill=d+'L'+pts[pts.length-1][0].toFixed(1)+','+(T+ph)+'L'+pts[0][0].toFixed(1)+','+(T+ph)+'Z';
+        svg.appendChild(E('path',{d:fill,fill:'url(#gA_'+id+')',stroke:'none'}));
+      }
+      svg.appendChild(E('path',{d:d,fill:'none',stroke:s.color,'stroke-width':'2.2','stroke-linecap':'round',opacity:s.opacity}));
+    });
+    yearTicks(labels).forEach(function(t){
+      svg.appendChild(E('text',{x:px(t.k),y:H-8,'text-anchor':'middle','font-size':'9.5','font-weight':'600',fill:'#a09880'},t.text));
+    });
+    if(o.peakDot){
+      var lk=-1; for(var q=n-1;q>=0;q--){ if(series[0].vals[q]!=null){ lk=q; break; } }
+      if(lk>=0) svg.appendChild(E('circle',{cx:px(lk),cy:py(series[0].vals[lk]),r:5,fill:series[0].color,stroke:'#fff','stroke-width':'2.5'}));
+    }
+    var guide=E('line',{x1:0,x2:0,y1:T,y2:T+ph,stroke:'#bfb59a','stroke-width':'1','stroke-dasharray':'2 3',opacity:'0'});
+    svg.appendChild(guide);
+    var dots=series.map(function(s){ var c=E('circle',{r:4,fill:s.color,stroke:'#fff','stroke-width':'1.8',opacity:'0'}); svg.appendChild(c); return c; });
+    var hit=E('rect',{x:L,y:T,width:pw,height:ph,fill:'transparent',style:'cursor:crosshair'});
+    svg.appendChild(hit);
+    hit.addEventListener('pointermove',function(e){
+      var r=svg.getBoundingClientRect();
+      var xr=(e.clientX-r.left)*(W/r.width);
+      var k=Math.round((xr-L)/(n>1?pw/(n-1):1)); k=Math.max(0,Math.min(n-1,k));
+      guide.setAttribute('x1',px(k)); guide.setAttribute('x2',px(k)); guide.setAttribute('opacity','0.7');
+      var rows='';
+      series.forEach(function(s,si){
+        var v=s.vals[k];
+        if(v==null){ dots[si].setAttribute('opacity','0'); return; }
+        dots[si].setAttribute('cx',px(k)); dots[si].setAttribute('cy',py(v)); dots[si].setAttribute('opacity','1');
+        rows+='<div class="row"><span class="sw" style="background:'+s.color+'"></span>'+s.name+': <b>'+(o.fmt||fmt)(v)+'</b></div>';
+      });
+      showTip(e.clientX,e.clientY,'<span class="m">'+monthLabel(labels[k])+'</span>'+rows);
+    });
+    hit.addEventListener('pointerleave',function(){ hideTip(); guide.setAttribute('opacity','0'); dots.forEach(function(d){d.setAttribute('opacity','0');}); });
+  }
+
+  function comboChart(id,o){
+    var svg=document.getElementById(id); if(!svg) return;
+    var W=+svg.getAttribute('viewBox').split(' ')[2], H=+svg.getAttribute('viewBox').split(' ')[3];
+    var L=56,R=54,T=18,B=26, pw=W-L-R, ph=H-T-B;
+    svg.innerHTML='';
+    var labels=o.labels, n=labels.length;
+    var bands=labels.map(function(_,k){ return L+(k+0.5)*(pw/n); });
+    var bw=Math.max(2,Math.min(64,(pw/n)*0.6));
+    function pyb(v){ return T+(1-v/o.barMax)*ph; }
+    function pyl(v){ return T+(1-v/o.lineMax)*ph; }
+    for(var g=0;g<4;g++){
+      var bv=o.barMax*g/3, y=pyb(bv);
+      svg.appendChild(E('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'#eceef1','stroke-width':'1','stroke-dasharray':'3 5'}));
+      svg.appendChild(E('text',{x:L-8,y:y+3.5,'text-anchor':'end','font-size':'9.5',fill:'#9aa1ab'},(o.fmtBar||fmtK)(bv)));
+      svg.appendChild(E('text',{x:W-R+8,y:y+3.5,'text-anchor':'start','font-size':'9.5',fill:'#b0a086'},(o.fmtLine||fmtK)(o.lineMax*g/3)));
+    }
+    var monthly=n>8;
+    labels.forEach(function(lb,k){
+      var h=Math.max(2,ph*(o.barVals[k]/o.barMax));
+      svg.appendChild(E('rect',{x:bands[k]-bw/2,y:T+ph-h,width:bw,height:h,rx:Math.min(5,bw/2),fill:o.barColor}));
+      if(!monthly) svg.appendChild(E('text',{x:bands[k],y:T+ph-h-6,'text-anchor':'middle','font-size':'9.5','font-weight':'700',fill:'#5f6874'},(o.fmtBar||fmtK)(o.barVals[k])));
+      if(!monthly || k===0 || labels[k].slice(0,4)!==labels[k-1].slice(0,4))
+        svg.appendChild(E('text',{x:bands[k],y:H-8,'text-anchor':'middle','font-size':'10','font-weight':'600',fill:'#a09880'},monthly?lb.slice(0,4):lb));
+    });
+    var pts=labels.map(function(_,k){ return [bands[k],pyl(o.lineVals[k])]; });
+    svg.appendChild(E('path',{d:path(pts),fill:'none',stroke:o.lineColor,'stroke-width':'2.2','stroke-linecap':'round'}));
+    pts.forEach(function(p,k){ svg.appendChild(E('circle',{cx:p[0],cy:p[1],r:3.6,fill:'#fff',stroke:o.lineColor,'stroke-width':'2'})); });
+    var hit=E('rect',{x:L,y:T,width:pw,height:ph,fill:'transparent',style:'cursor:crosshair'});
+    svg.appendChild(hit);
+    var gl=E('line',{x1:0,x2:0,y1:T,y2:T+ph,stroke:'#bfb59a','stroke-width':'1','stroke-dasharray':'2 3',opacity:'0'});
+    svg.appendChild(gl);
+    hit.addEventListener('pointermove',function(e){
+      var r=svg.getBoundingClientRect();
+      var xr=(e.clientX-r.left)*(W/r.width);
+      var k=Math.max(0,Math.min(n-1,Math.floor((xr-L)/(pw/n))));
+      gl.setAttribute('x1',bands[k]); gl.setAttribute('x2',bands[k]); gl.setAttribute('opacity','0.65');
+      showTip(e.clientX,e.clientY,'<span class="m">'+(/^\d{4}-\d{2}$/.test(labels[k])?monthLabel(labels[k]):labels[k])+'</span><div class="row"><span class="sw" style="background:'+o.barColor+'"></span>'+o.barName+': <b>'+fmt(o.barVals[k])+'</b></div><div class="row"><span class="sw" style="background:'+o.lineColor+'"></span>'+o.lineName+': <b>'+fmt(o.lineVals[k])+'</b></div>');
+    });
+    hit.addEventListener('pointerleave',function(){ hideTip(); gl.setAttribute('opacity','0'); });
+  }
+
+  function barChart(id,o){
+    var svg=document.getElementById(id); if(!svg) return;
+    var W=+svg.getAttribute('viewBox').split(' ')[2], H=+svg.getAttribute('viewBox').split(' ')[3];
+    var L=48,R=14,T=16,B=26, pw=W-L-R, ph=H-T-B;
+    svg.innerHTML='';
+    var idx=activeIdx(); if(!idx.length) idx=[0];
+    var labels=idx.map(function(i){return MONTHS[i];});
+    var vals=idx.map(function(i){return o.vals[i];});
+    var n=idx.length, band=pw/n;
+    function py(v){ return T+(1-(v-o.min)/(o.max-o.min))*ph; }
+    for(var g=0;g<4;g++){
+      var v=o.min+(o.max-o.min)*g/3, y=py(v);
+      svg.appendChild(E('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'#eceef1','stroke-width':'1','stroke-dasharray':'3 5'}));
+      svg.appendChild(E('text',{x:L-8,y:y+3.5,'text-anchor':'end','font-size':'9.5',fill:'#9aa1ab'},o.yfmt?o.yfmt(v):fmtK(v)));
+    }
+    vals.forEach(function(v,k){
+      var x=L+k*band+band*0.2, w=Math.max(2,band*0.6);
+      svg.appendChild(E('rect',{x:x,y:py(v),width:w,height:Math.max(1,T+ph-py(v)),rx:1.5,fill:(v<o.max-0.5?'#c07d14':'#9cc9b8')}));
+    });
+    yearTicks(labels).forEach(function(t){
+      svg.appendChild(E('text',{x:L+t.k*band+band/2,y:H-8,'text-anchor':'middle','font-size':'9.5','font-weight':'600',fill:'#a09880'},t.text));
+    });
+    var hit=E('rect',{x:L,y:T,width:pw,height:ph,fill:'transparent',style:'cursor:crosshair'});
+    svg.appendChild(hit);
+    hit.addEventListener('pointermove',function(e){
+      var r=svg.getBoundingClientRect();
+      var xr=(e.clientX-r.left)*(W/r.width);
+      var k=Math.max(0,Math.min(n-1,Math.floor((xr-L)/band)));
+      showTip(e.clientX,e.clientY,'<span class="m">'+monthLabel(labels[k])+'</span><div class="row"><span class="sw" style="background:#9cc9b8"></span>'+o.name+': <b>'+o.fmt(vals[k])+'</b></div>');
+    });
+    hit.addEventListener('pointerleave',hideTip);
+  }
+
+  /* ---------- page chart renderers ---------- */
+  var RENDER={
+    p1:function(){
+      var ys=[2013,2014,2015,2016].filter(function(y){return state.years[y];});
+      var ord={2013:8523392,2014:31845160,2015:63350515,2016:36059537};
+      var sold={2013:2401657,2014:2567401,2015:2740266,2016:1241304};
+      comboChart('c-p1-year',{labels:ys.map(String),barVals:ys.map(function(y){return ord[y];}),lineVals:ys.map(function(y){return sold[y];}),barMax:70000000,lineMax:3200000,barColor:'#b9d8cc',lineColor:'#1a7a5d',barName:'مشتراة',lineName:'مبيعة'});
+      lineChart('c-p1-unmet',{series:[{name:'قيمة النقص',color:'#1a7a4d',vals:UNMET},{name:'العام الماضي',color:'#c9b98d',vals:UNMET_LY}],fmt:fmt,yfmt:fmtK,zero:true});
+    },
+    p2:function(){
+      lineChart('c-p2-hero',{series:[{name:'قيمة النقص',color:'#1a7a4d',vals:UNMET}],fmt:fmt,yfmt:fmtK,area:0,peakDot:true,zero:true});
+    },
+    p3:function(){
+      lineChart('c-p3-ontime',{series:[{name:'الالتزام',color:'#2456d6',vals:ONTIME}],fmt:pct1,yfmt:pct1,min:90,max:96.5,area:0});
+    },
+    p4:function(){
+      var ys=[2013,2014,2015,2016].filter(function(y){return state.years[y];});
+      var ord={2013:8523392,2014:31845160,2015:63350515,2016:36059537};
+      var sold={2013:2401657,2014:2567401,2015:2740266,2016:1241304};
+      comboChart('c-p4-year',{labels:ys.map(String),barVals:ys.map(function(y){return ord[y];}),lineVals:ys.map(function(y){return sold[y];}),barMax:70000000,lineMax:3200000,barColor:'#f0dcb4',lineColor:'#c07d14',barName:'مشتراة',lineName:'مبيعة'});
+    },
+    p5:function(){
+      var idx=activeIdx(); if(!idx.length) idx=[0];
+      comboChart('c-p5-move',{labels:idx.map(function(i){return MONTHS[i];}),barVals:idx.map(function(i){return INBOUND[i];}),lineVals:idx.map(function(i){return OUTBOUND[i];}),barMax:8000000,lineMax:320000,barColor:'#b9d8cc',lineColor:'#1a7a5d',barName:'وارد',lineName:'صادر'});
+    },
+    p6:function(){
+      lineChart('c-p6-margin',{series:[{name:'الهامش',color:'#1a7a5d',vals:MARGIN}],fmt:pct1,yfmt:pct1,min:48,max:51,area:0});
+    },
+    p7:function(){
+      lineChart('c-p7-cash',{series:[{name:'مفوتر',color:'#2456d6',vals:BILLED},{name:'مسدد',color:'#1a7a4d',vals:PAID}],fmt:fmtM0,yfmt:fmtK,zero:true});
+    },
+    p8:function(){
+      barChart('c-p8-obs',{vals:OBSERVED,min:90,max:100.4,name:'مرصودة',yfmt:function(v){return Math.round(v)+'%';},fmt:pct2});
+    }
+  };
+  function fmtM0(v){ return (v/1000000).toFixed(2)+'M'; }
+  function pct2(v){ return v.toFixed(2)+'%'; }
+
+  /* ---------- static lists & tables ---------- */
+  function hb(el,items,cls){
+    if(!el) return;
+    var max=Math.max.apply(null,items.map(function(x){return Math.abs(x.v);}));
+    el.innerHTML=items.map(function(x){
+      return '<div class="hb '+(x.cls||'')+'"><span class="n '+(x.ar?'ar':'en')+'" title="'+esc(x.name)+'">'+esc(x.name)+'</span><span class="v">'+x.val+(x.sub?' · <small>'+x.sub+'</small>':'')+'</span><div class="tr"><i style="width:'+Math.max(1.5,Math.abs(x.v)/max*100)+'%"></i></div></div>';
+    }).join('');
+  }
+  function rows(tb,html){ var el=document.getElementById(tb); if(el) el.innerHTML=html; }
+
+  function fillStatic(){
+    hb(document.getElementById('hb-p2-items'),[
+      {name:'Tape dispenser (Red)',v:1043200,val:'1,043,200',cls:'hot'},
+      {name:'"The Gu" red shirt XML tag t-shirt (White) 5XL',v:813672,val:'813,672'},
+      {name:'"The Gu" red shirt XML tag t-shirt (Black) 4XL',v:803088,val:'803,088'},
+      {name:'"The Gu" red shirt XML tag t-shirt (White) XS',v:792072,val:'792,072'},
+      {name:'"The Gu" red shirt XML tag t-shirt (White) XXS',v:734832,val:'734,832'}
+    ]);
+
+    hb(document.getElementById('hb-p3-buckets'),[
+      {name:'1–7 أيام',ar:true,v:2393,val:'2,393',sub:'2,328 فاتورة',cls:'hot'},
+      {name:'8–30 يومًا',ar:true,v:667,val:'667',sub:'629,118'},
+      {name:'31–365 يومًا',ar:true,v:1308,val:'1,308',sub:'1,724,031'},
+      {name:'أكثر من سنة',ar:true,v:167,val:'167',sub:'256,961',cls:'bad'}
+    ]);
+
+    hb(document.getElementById('hb-p3-cust'),[
+      {name:'Tailspin Toys (Ashtabula, OH)',v:20,val:'20',sub:'110 يومًا'},
+      {name:'Tailspin Toys (North Cowden, TX)',v:16,val:'16',sub:'34 يومًا'},
+      {name:'Wingtip Toys (Bourbonnais, IL)',v:16,val:'16',sub:'89 يومًا'},
+      {name:'Pinja Jantunen',v:15,val:'15',sub:'85 يومًا'},
+      {name:'Shantanu Huq',v:15,val:'15',sub:'111 يومًا'},
+      {name:'Elina Kaleja',v:14,val:'14',sub:'63 يومًا'}
+    ]);
+
+    rows('tb-p3-worst',[
+      [69046,'2016-05-09','Wingtip Toys (Munich, ND)',1114,1512],
+      [63532,'2016-02-08','Om Yadav',1072,1728],
+      [68104,'2016-04-25','Tailspin Toys (Terre du Lac, MO)',1064,1512],
+      [60616,'2015-12-21','Wingtip Toys (East Fultonham, OH)',1030,1728],
+      [67675,'2016-04-18','Edgar Jogi',1012,2880],
+      [62371,'2016-01-18','Tailspin Toys (Ashtabula, OH)',1007,1512],
+      [65020,'2016-03-03','Ioana Florea',1004,1512],
+      [67676,'2016-04-18','Shantanu Huq',988,1512],
+      [65860,'2016-03-21','Ivan Sepulveda',987,3200],
+      [56009,'2015-10-05','Wingtip Toys (Mount Summit, IN)',977,1728]
+    ].map(function(r){
+      return '<tr><td class="ltr">'+r[0]+'</td><td class="ltr">'+r[1]+'</td><td><span class="cut" dir="ltr" title="'+esc(r[2])+'">'+esc(r[2])+'</span></td><td class="ar bad ltr">'+fmt(r[3])+'</td><td class="ar ltr">'+fmt(r[4])+'</td></tr>';
+    }).join(''));
+
+    var SUP=[
+      ['Fabrikam, Inc.','71.80',679696728],
+      ['Litware, Inc.','28.19',266856976.5],
+      ['Northwind Electric Cars','0.01',78816.5],
+      ['The Phone Company','0.01',50820],
+      ['A Datum Corporation','0.00',25023],
+      ['Graphic Design Institute','0.00',6489],
+      ['Contoso, Ltd.','0.00',313.5]
+    ];
+    var ST=document.getElementById('st-p4-share');
+    if(ST) ST.innerHTML='<i style="width:71.8%;background:linear-gradient(90deg,#14655c,#2f9e88)"></i><i style="width:28.19%;background:#7cc7b1"></i><i style="width:0.01%;background:#e8b45a"></i><i style="width:0.03%;background:#c9b98d"></i>';
+    var slg=document.getElementById('slg-p4');
+    if(slg) slg.innerHTML=SUP.map(function(s){
+      return '<div class="row"><span class="sw" style="background:'+(s[0].indexOf('Fabrikam')===0?'#14655c':s[0].indexOf('Litware')===0?'#7cc7b1':s[0].indexOf('Northwind')===0?'#e8b45a':'#c9b98d')+'"></span><span class="nm en">'+esc(s[0])+'</span><span class="vl ltr">'+s[1]+'% · '+fmtM0(s[2])+'</span></div>';
+    }).join('');
+
+    rows('tb-p4-open',[
+      [2074,'Litware, Inc.','Tape dispenser (Red)',32600,554200],
+      [2073,'Fabrikam, Inc.','"The Gu" red shirt XML tag t-shirt (White) 5XL',45216,361728],
+      [2073,'Fabrikam, Inc.','"The Gu" red shirt XML tag t-shirt (Black) 4XL',44604,356832],
+      [2073,'Fabrikam, Inc.','"The Gu" red shirt XML tag t-shirt (White) XS',44004,308028],
+      [2073,'Fabrikam, Inc.','"The Gu" red shirt XML tag t-shirt (White) XXS',40812,285684],
+      [2073,'Fabrikam, Inc.','"The Gu" red shirt XML tag t-shirt (Black) XL',21924,164430],
+      [2073,'Fabrikam, Inc.','"The Gu" red shirt XML tag t-shirt (White) M',21972,153804],
+      [2074,'Litware, Inc.','Black and orange glass with care despatch tape 48mmx75m',67296,107673.6],
+      [2074,'Litware, Inc.','Shipping carton (Brown) 305x305x305mm',41850,79515]
+    ].map(function(r){
+      return '<tr><td class="ltr">'+r[0]+'</td><td><span class="cut" dir="ltr" title="'+esc(r[1])+'">'+esc(r[1])+'</span></td><td><span class="cut" dir="ltr" title="'+esc(r[2])+'">'+esc(r[2])+'</span></td><td class="ar ltr">'+fmt(r[3])+'</td><td class="ar ltr">'+fmt(r[4])+'</td></tr>';
+    }).join(''));
+
+    hb(document.getElementById('hb-p5-groups'),[
+      {name:'Novelty Items | Toys',v:153140552.5,val:'153.1M',sub:'32.2% · 18 صنفًا',cls:'hot'},
+      {name:'Packaging Materials',v:122705976.85,val:'122.7M',sub:'25.8% · 67 صنفًا'},
+      {name:'Novelty Items | Computing Novelties | USB Novelties',v:99193864,val:'99.2M',sub:'20.9% · 14 صنفًا'},
+      {name:'Novelty Items | Clothing',v:43043031,val:'43.0M',sub:'9.1% · 8 أصناف'},
+      {name:'Clothing | T-Shirts | Computing Novelties',v:23141588,val:'23.1M',sub:'4.9% · 26 صنفًا'},
+      {name:'Novelty Items | Mugs | Computing Novelties',v:12243946.5,val:'12.2M',sub:'2.6% · 42 صنفًا'},
+      {name:'Clothing | Furry Footwear',v:9942355,val:'9.9M',sub:'2.1% · 24 صنفًا'},
+      {name:'Novelty Items',v:4327483,val:'4.3M',sub:'0.9% · 8 أصناف'},
+      {name:'Clothing',v:4137030,val:'4.1M',sub:'0.9% · 16 صنفًا'},
+      {name:'Novelty Items | Computing Novelties',v:2848387.5,val:'2.8M',sub:'0.6% · 1 صنف'},
+      {name:'Toys',v:555082,val:'0.6M',sub:'0.1% · 3 أصناف'}
+    ]);
+
+    hb(document.getElementById('hb-p5-bands'),[
+      {name:'فوق 6 سنوات',ar:true,v:179,val:'179',sub:'صنفًا',cls:'bad'},
+      {name:'3–6 سنوات',ar:true,v:19,val:'19',sub:'صنفًا'},
+      {name:'1–3 سنوات',ar:true,v:16,val:'16',sub:'صنفًا'},
+      {name:'أقل من سنة',ar:true,v:13,val:'13',sub:'صنفًا',cls:'hot'}
+    ]);
+
+    rows('tb-p5-items',[
+      ['USB food flash drive - dim sum 10 drive variety pack',412277,36486514.5],
+      ['USB food flash drive - dessert 10 drive variety pack',398290,35248665],
+      ['Ride on toy sedan car (Pink) 1/12 scale',116147,16841315],
+      ['Ride on big wheel monster truck (Black) 1/12 scale',80823,16568715],
+      ['Ride on vintage American toy coupe (Red) 1/12 scale',106477,16503935],
+      ['Ride on toy sedan car (Yellow) 1/12 scale',112020,16242900],
+      ['20 mm Anti static bubble wrap (Blue) 50m',274265,15084575],
+      ['Air cushion machine (Blue)',12530,14284200]
+    ].map(function(r){
+      return '<tr><td><span class="cut" dir="ltr" title="'+esc(r[0])+'">'+esc(r[0])+'</span></td><td class="ar ltr">'+fmt(r[1])+'</td><td class="ar ltr">'+fmtM0(r[2])+'</td></tr>';
+    }).join(''));
+
+    hb(document.getElementById('hb-p6-loss'),[
+      {name:'Halloween zombie mask (Light Brown) XL',v:72372,val:'−72,372',sub:'1,071 سطرًا',cls:'bad'},
+      {name:'Halloween zombie mask (Light Brown) S',v:71016,val:'−71,016',sub:'1,044 سطرًا',cls:'bad'},
+      {name:'Halloween zombie mask (Light Brown) M',v:67008,val:'−67,008',sub:'1,017 سطرًا',cls:'bad'},
+      {name:'Halloween zombie mask (Light Brown) L',v:64104,val:'−64,104',sub:'982 سطرًا',cls:'bad'},
+      {name:'USB food flash drive - dessert 10 drive variety pack',v:15163.5,val:'−15,164',sub:'43 سطرًا'},
+      {name:'USB food flash drive - dim sum 10 drive variety pack',v:13053,val:'−13,053',sub:'38 سطرًا'},
+      {name:'USB food flash drive - shrimp cocktail',v:2019.2,val:'−2,019',sub:'41 سطرًا'},
+      {name:'USB food flash drive - sushi roll',v:1732.8,val:'−1,733',sub:'46 سطرًا'},
+      {name:'USB food flash drive - chocolate bar',v:1676.8,val:'−1,677',sub:'41 سطرًا'},
+      {name:'USB food flash drive - donut',v:1652.8,val:'−1,653',sub:'38 سطرًا'}
+    ]);
+
+    rows('tb-p6-lines',[
+      [62041,'2016-01-12','Wingtip Toys (Wapinitia, OR)','USB food flash drive - dim sum 10 drive variety pack',240,-645],
+      [62480,'2016-01-19','Wingtip Toys (Herlong, CA)','USB food flash drive - dessert 10 drive variety pack',240,-645],
+      [63860,'2016-02-13','Wingtip Toys (Tea, SD)','USB food flash drive - dessert 10 drive variety pack',240,-645],
+      [64479,'2016-02-24','Wingtip Toys (Grabill, IN)','USB food flash drive - dim sum 10 drive variety pack',240,-645],
+      [64943,'2016-03-02','Wingtip Toys (Homer City, PA)','USB food flash drive - dessert 10 drive variety pack',240,-645],
+      [65350,'2016-03-09','Wingtip Toys (Haydenville, OH)','USB food flash drive - dessert 10 drive variety pack',240,-645],
+      [65412,'2016-03-10','Wingtip Toys (Chaseley, ND)','USB food flash drive - dessert 10 drive variety pack',240,-645],
+      [65937,'2016-03-21','Wingtip Toys (Lucasville, OH)','USB food flash drive - dim sum 10 drive variety pack',240,-645],
+      [65799,'2016-03-18','Wingtip Toys (Tilleda, WI)','USB food flash drive - dessert 10 drive variety pack',216,-580.5],
+      [63924,'2016-02-15','Wingtip Toys (Penns Creek, PA)','USB food flash drive - dim sum 10 drive variety pack',216,-580.5]
+    ].map(function(r){
+      return '<tr><td class="ltr">'+r[0]+'</td><td><span class="cut" dir="ltr" title="'+esc(r[3])+'">'+esc(r[3])+'</span></td><td class="ar ltr">'+fmt(r[4])+'</td><td class="ar bad ltr">'+r[5].toLocaleString('en-US')+'</td></tr>';
+    }).join(''));
+
+    var BAL=[[995,'Kumar Naicker',13212.12],[953,'Linh Dao',6728.65],[840,'Rodrigo Figueiredo',5975.40],[813,'Shyam Poddar',5767.83],[835,'Dominic Davignon',5732.98],[401,'Wingtip Toys (Head Office)',5549.90],[911,'Liidia Lepp',5422.25],[856,'Satish Mittal',5157.75],[1015,'Isa Hulsegge',4713.85],[822,'Suparna Bhattacharya',4127.93]];
+    rows('tb-p7-balances',BAL.map(function(r){
+      return '<tr><td><span class="cut" dir="ltr" title="'+esc(r[1])+'">'+esc(r[1])+'</span></td><td class="ar ltr">'+fmt2(r[2])+'</td><td class="ar">'+'0–30 يومًا'+'</td><td class="ar ltr">'+(r[2]/113371.57*100).toFixed(2)+'%</td></tr>';
+    }).join(''));
+
+    hb(document.getElementById('hb-p7-aging'),[
+      {name:'0–30 يومًا',ar:true,v:113371.57,val:'113,371.57',sub:'100%'},
+      {name:'31–60 يومًا',ar:true,v:0,val:'0',sub:'0%'},
+      {name:'61–90 يومًا',ar:true,v:0,val:'0',sub:'0%'},
+      {name:'أكثر من 90',ar:true,v:0,val:'0',sub:'0%'}
+    ]);
+
+    rows('tb-p8-gaps',[
+      ['فواتير بلا رصد تسليم','84 فاتورة (284 سطرًا)','وسم «غير مرصود» أسفل كل رسم التزام'],
+      ['تغطية سلسلة التبريد','مركبة واحدة · حساسان · 4 قراءات غرف','خارج النموذج؛ حد تغطية لا رسم'],
+      ['عروض خاصة بلا ربط','2 عرض','ربط العرض بالصنف والعميل'],
+      ['أقصى تأخير 1,114 يومًا','167 سطرًا فوق سنة','عرض الوسيط وتفصيل الشريحة'],
+      ['مهلة فعلية 1–3 أيام','أمام 12 يومًا في البطاقة','توثيق طريقة الحساب قبل النشر'],
+      ['سنة 2016 جزئية','5 أشهر','مقارنات شهرًا بشهر لا سنويًا']
+    ].map(function(r){
+      return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
+    }).join(''));
+  }
+
+  /* ---------- routing ---------- */
+  var ORDER=['p1','p2','p3','p4','p5','p6','p7','p8'];
+  var NAMES={p1:'النظرة العامة',p2:'الخدمة والنفاد',p3:'التسليم في الموعد',p4:'التوريد والموردون',p5:'المخزون ورأس المال',p6:'الهامش والتسعير',p7:'المال والتحصيل',p8:'الثقة في البيانات'};
+  var current='home';
+  var app=document.getElementById('app'), home=document.getElementById('home');
+  var prevBtn=document.getElementById('parrow-prev'), nextBtn=document.getElementById('parrow-next');
+
+  function refreshRanges(){
+    var txt=rangeText();
+    document.querySelectorAll('[data-range]').forEach(function(el){ el.textContent=txt; });
+  }
+  function renderPage(r){
+    if(RENDER[r]) RENDER[r]();
+    refreshRanges();
+    updateCount();
+    fixBidi(document.getElementById(r));
+  }
+  function go(r){
+    if(!NAMES[r] && r!=='home') r='home';
+    current=r;
+    home.hidden = (r!=='home');
+    app.hidden = (r==='home');
+    ORDER.forEach(function(id){ document.getElementById(id).hidden = (id!==r); });
+    document.querySelectorAll('.rail button[data-nav]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-nav')===r); });
+    if(r!=='home'){
+      document.getElementById('tb-page').textContent=NAMES[r];
+      renderPage(r);
+      window.scrollTo(0,0);
+    }
+    var i=ORDER.indexOf(r);
+    prevBtn.hidden = (r==='home'||r==='p1');
+    nextBtn.hidden = (r==='home'||r==='p8');
+    prevBtn.onclick=function(){ go(ORDER[i-1]); };
+    nextBtn.onclick=function(){ go(ORDER[i+1]); };
+    if(location.hash!=='#'+r) history.replaceState(null,'','#'+r);
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-go]');
+    if(t){ e.preventDefault(); go(t.getAttribute('data-go')); }
+  });
+
+  /* ---------- filters ---------- */
+  var PAGES={'p1':{dims:[{key:'grp',label:'مجموعة الأصناف',all:'كل المجموعات',options:['Novelty Items | Toys','Packaging Materials','Novelty Items | Computing Novelties | USB Novelties','Novelty Items | Clothing','Clothing | T-Shirts | Computing Novelties','Novelty Items | Mugs | Computing Novelties','Clothing | Furry Footwear','Novelty Items','Clothing','Novelty Items | Computing Novelties','Toys']}]},
+    'p2':{dims:[{key:'grp',label:'مجموعة الأصناف',all:'كل المجموعات',options:['Novelty Items | Toys','Packaging Materials','Novelty Items | Computing Novelties | USB Novelties','Novelty Items | Clothing','Clothing | T-Shirts | Computing Novelties']},{key:'cust',label:'العميل',all:'كل العملاء',options:['Sara Huiting','Tailspin Toys (Arbor Vitae, WI)','Wingtip Toys (Floriston, CA)','Tailspin Toys (Ashtabula, OH)']}]},
+    'p3':{dims:[{key:'city',label:'المدينة',all:'كل المدن',options:['Ashtabula','North Cowden','Bourbonnais','Floriston']},{key:'cust',label:'العميل',all:'كل العملاء',options:['Tailspin Toys (Ashtabula, OH)','Tailspin Toys (North Cowden, TX)','Wingtip Toys (Bourbonnais, IL)','Pinja Jantunen']}]},
+    'p4':{dims:[{key:'sup',label:'المورد',all:'كل الموردين',options:['Fabrikam, Inc.','Litware, Inc.','Northwind Electric Cars','The Phone Company','A Datum Corporation','Graphic Design Institute','Contoso, Ltd.']},{key:'grp',label:'مجموعة الأصناف',all:'كل المجموعات',options:['Novelty Items | Toys','Packaging Materials']}]},
+    'p5':{dims:[{key:'grp',label:'مجموعة الأصناف',all:'كل المجموعات',options:['Novelty Items | Toys','Packaging Materials','Novelty Items | Computing Novelties | USB Novelties','Novelty Items | Clothing']},{key:'chill',label:'الصنف المبرد',all:'الكل',options:['مبرد فقط','غير مبرد']}]},
+    'p6':{dims:[{key:'grp',label:'مجموعة الأصناف',all:'كل المجموعات',options:['Novelty Items | Clothing','Novelty Items | Computing Novelties | USB Novelties']},{key:'cust',label:'العميل',all:'كل العملاء',options:['Wingtip Toys (Wapinitia, OR)','Wingtip Toys (Herlong, CA)','Wingtip Toys (Tea, SD)']}]},
+    'p7':{dims:[{key:'cust',label:'العميل',all:'كل العملاء',options:['Kumar Naicker','Linh Dao','Rodrigo Figueiredo','Shyam Poddar']}]},
+    'p8':{dims:[]}};
+
+  var fmask=document.getElementById('fmask'), fpane=document.getElementById('fpane');
+  var fpYears=document.getElementById('fpYears'), fpDims=document.getElementById('fpDims'), fpDimsSec=document.getElementById('fpDimsSec');
+  var fpNote=document.getElementById('fpNote'), fpTitle=document.getElementById('fpTitle'), fcount=document.getElementById('fcount');
+
+  function dimsCount(p){
+    var d=PAGES[p] ? PAGES[p].dims : [], c=0;
+    d.forEach(function(x){ if(state.dims[p+'.'+x.key]) c++; });
+    return c;
+  }
+  function updateCount(){
+    var p=current;
+    var yc=[2013,2014,2015,2016].filter(function(y){return state.years[y];}).length;
+    var n=(yc<4?1:0)+(NAMES[p]?dimsCount(p):0);
+    fcount.textContent=n;
+  }
+  function noteFor(p){
+    if(p==='p8') return 'هذه الصفحة بلا أبعاد: نافذة التاريخ وحدها، لأن أي تقطيع ببعد يصغّر المقام ويخفي فجوة البيانات.';
+    if(p==='p5') return 'الصفحة لقطة حالية بلا مرشح تاريخ. مرشحا مجموعة الأصناف والمبردات موثقان كما سيُربطان في نموذج Power BI.';
+    return 'المرشحات مطابقة لصفحة Power BI: تاريخ ثم بعدان كحد أقصى. في هذه النسخة الثابتة يصفّي مرشح السنة الرسوم الزمنية؛ مرشحات الأبعاد موثقة كما ستُربط في النموذج.';
+  }
+  function openPane(){
+    var p=(current==='home')?'p1':current;
+    var i=ORDER.indexOf(p);
+    fpTitle.textContent='الصفحة '+String(i+1).padStart(2,'0')+' · '+NAMES[p];
+    fpYears.innerHTML=[2013,2014,2015,2016].map(function(y){
+      return '<button class="ychip '+(state.years[y]?'on':'')+'" data-year="'+y+'">'+y+'</button>';
+    }).join('');
+    var dims=PAGES[p].dims;
+    fpDimsSec.style.display=dims.length?'':'none';
+    fpDims.innerHTML=dims.map(function(d){
+      var cur=state.dims[p+'.'+d.key]||'';
+      var opts=d.options.map(function(o){ return '<option value="'+esc(o)+'" '+(cur===o?'selected':'')+'>'+esc(o)+'</option>'; }).join('');
+      return '<div><h4 style="margin:0 0 5px;font-size:11px;color:#8a9099;letter-spacing:.02em">'+d.label+'</h4><select class="fp-select" data-dim="'+d.key+'"><option value="">'+d.all+'</option>'+opts+'</select></div>';
+    }).join('');
+    fpNote.textContent=noteFor(p);
+    fmask.classList.add('on'); fpane.classList.add('on');
+    updateCount();
+  }
+  function closePane(){ fmask.classList.remove('on'); fpane.classList.remove('on'); }
+  document.getElementById('openFilters').addEventListener('click',openPane);
+  document.getElementById('closeFilters').addEventListener('click',closePane);
+  document.getElementById('fpApply').addEventListener('click',closePane);
+  fmask.addEventListener('click',closePane);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePane(); });
+
+  fpYears.addEventListener('click',function(e){
+    var b=e.target.closest('[data-year]'); if(!b) return;
+    var y=+b.getAttribute('data-year');
+    var on=[2013,2014,2015,2016].filter(function(x){return state.years[x];});
+    if(state.years[y] && on.length===1) return;
+    state.years[y]=!state.years[y];
+    b.classList.toggle('on',state.years[y]);
+    refreshRanges();
+    if(current!=='home' && RENDER[current]) RENDER[current]();
+    updateCount();
+  });
+  fpDims.addEventListener('change',function(e){
+    var s=e.target.closest('[data-dim]'); if(!s) return;
+    state.dims[current+'.'+s.getAttribute('data-dim')]=s.value;
+    updateCount();
+  });
+  document.getElementById('fpClear').addEventListener('click',function(){
+    var p=(current==='home')?'p1':current;
+    state.years={2013:true,2014:true,2015:true,2016:true};
+    (PAGES[p].dims||[]).forEach(function(d){ state.dims[p+'.'+d.key]=''; });
+    openPane();
+    refreshRanges();
+    if(current!=='home' && RENDER[current]) RENDER[current]();
+    updateCount();
+  });
+  document.querySelectorAll('[data-filters]').forEach(function(b){ b.addEventListener('click',openPane); });
+
+  /* ---------- boot ---------- */
+  fillStatic();
+  fixBidi(document.querySelector('.home'));
+  var initial=(location.hash||'').replace('#','');
+  if(NAMES[initial]) go(initial); else go('home');
+})();
+</script>
+</body>
+</html>
+

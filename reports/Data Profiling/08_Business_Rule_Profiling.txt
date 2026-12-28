@@ -1,0 +1,84 @@
+Changed database context to 'WideWorldImporters'.
+228265|0
+
+(1 rows affected)
+228265|0
+
+(1 rows affected)
+228265|0
+
+(1 rows affected)
+Orders without any invoice|3085|4.190000000000
+
+(1 rows affected)
+Lines picked above ordered quantity|0
+Lines with zero picked quantity|3147
+Lines partially picked|0
+
+(3 rows affected)
+PO lines received above ordered outers|0
+PO lines with nothing received|9
+PO lines short received|0
+
+(3 rows affected)
+1|73595|3085
+
+(1 rows affected)
+Credit notes flagged|0
+Credit notes with a reason|0
+Invoices with negative totals|0
+
+(3 rows affected)
+Delivered on or before promise|17754
+Delivered after promise|52672
+Delivery never confirmed|84
+
+(3 rows affected)
+8358|0|1.4399999999999999|20
+
+(1 rows affected)
+Items below reorder level|2
+Items below target stock level|4
+Items above target stock level|221
+Items with no reorder level set|0
+
+(4 rows affected)
+Items priced above recommended retail|0
+Items with zero cost price|0
+Items with zero unit price|0
+
+(3 rows affected)
+Invoices with no invoice lines|0
+Orders invoiced more than once|0
+
+(2 rows affected)
+29135|2014-07-07|7|5|167|32026.00|4803.90|36829.90
+64220|2016-02-20|16|5|468|29536.00|4430.40|33966.40
+47985|2015-05-28|20|4|267|28688.60|4303.29|32991.89
+45749|2015-04-22|20|4|344|27640.00|4146.00|31786.00
+67035|2016-04-07|3|3|116|27382.00|4107.30|31489.30
+69043|2016-05-07|16|5|102|27366.00|4104.90|31470.90
+38802|2014-12-27|20|5|422|27306.00|4095.90|31401.90
+59043|2015-11-23|14|5|133|27161.00|4074.15|31235.15
+16523|2013-11-18|13|5|205|26787.00|4018.05|30805.05
+16601|2013-11-18|15|4|107|26645.00|3996.75|30641.75
+
+(10 rows affected)
+8358|0
+
+(1 rows affected)
+228265|0
+
+(1 rows affected)
+227|0
+
+(1 rows affected)
+227|227
+
+(1 rows affected)
+231412|512|.220000000000
+
+(1 rows affected)
+70510|70385|0
+
+(1 rows affected)
