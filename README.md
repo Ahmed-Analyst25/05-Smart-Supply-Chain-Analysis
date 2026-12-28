@@ -1,19 +1,39 @@
-# 05 Smart Supply Chain Analysis
+<div align="center">
+
+<img src="supply-hero.gif" width="100%" alt="Wexline Smart Supply Chain Analytics: animated shipping container, 96.13% unit fill rate, 360,276 unpicked units and nine of 227 products with a miss."/>
+
+![SQL Server](https://img.shields.io/badge/SQL%20SERVER-Data%20Warehouse-263C69?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-Pandas%20%26%20EDA-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-7%20Reporting%20Areas-F2C811?style=for-the-badge&logo=powerbi&logoColor=171717)
+![Sample data](https://img.shields.io/badge/DATA-Wide%20World%20Importers-3475AE?style=for-the-badge)
+
+**Trace demand. Diagnose the gap.**
+
+An end-to-end supply chain analytics case study combining SQL Server warehousing, Python analysis, service diagnostics and Power BI reporting.
+
+[Diagnostic](#01--the-9-product-shortfall) · [KPIs](#02--service-and-financial-kpis) · [Data journey](#03--data-engineering-journey) · [Report](#04--report-experience) · [Reproduce](#05--reproduce-the-analysis)
+
+[**Power BI report**](power%20bi/supply%20chain.pbix) &nbsp; | &nbsp; [**Arabic web dashboard**](reports/Supply%20Chain%20Dashboard%20%28Web%29.html) &nbsp; | &nbsp; [**Analysis notebooks**](EDA/notebooks) &nbsp; | &nbsp; [**Training data releases**](https://github.com/Ahmed-Analyst25/05-Smart-Supply-Chain-Analysis/releases/tag/data-v1)
+
+</div>
+
+---
+
+## 01 / The 9-product shortfall
 
 **Nine products account for every unfilled unit. Which one should the warehouse team investigate first?**
 
 Across 73,595 orders, the warehouse picked 96.13% of the units customers requested. That average hides a choice. Dispatch tape had the largest shortage by volume, while a red tape dispenser accounted for the most unfilled order value.
 
-[Power BI report](power%20bi/supply%20chain.pbix) · [Arabic web dashboard](reports/Supply%20Chain%20Dashboard%20%28Web%29.html) · [Notebooks](EDA/notebooks) · [Training data](https://github.com/Ahmed-Analyst25/05-Smart-Supply-Chain-Analysis/releases/tag/data-v1) · [الملخص بالعربية](EDA/EDA_SUMMARY.md)
+<img src="supply-diagnostic.gif" alt="Animated diagnostic guide: service baseline, nine-product concentration, outstanding supplier purchase units and product prioritization using published EDA values." width="100%"/>
 
-![Wexline Power BI navigation with seven reporting areas](assets/power%20bi%20view4.png)
+**Microsoft Wide World Importers** · Sample training data · 1 January 2013 to 31 May 2016.
 
-**Microsoft Wide World Importers** · Training data · 1 January 2013 – 31 May 2016  
-**SQL Server** for warehousing · **Python and pandas** for analysis · **Power BI** for reporting
+The diagnostic animation uses the project's published EDA aggregates. The monthly demand and nine-item comparison tables reconcile to the figures displayed. The motion graphics are documentation, not dashboard screenshots or a live operational system.
 
-## Where the shortfall sits
+### The shortfall, item by item
 
-Of 227 products, just nine had any unpicked demand. The same nine appeared on open purchase lines at the end of the extract. Comparing them product by product reveals a close match that the company-wide fill rate misses.
+Of 227 products, just nine (3.96% of the catalog) had any unpicked demand. All 360,276 unpicked units are concentrated in those nine. The same nine appeared on open purchase lines at the end of the extract. Comparing them product by product reveals a close match that the company-wide fill rate misses.
 
 | Selected products | Unpicked units | Open purchase units | Unfilled order value |
 |---|---:|---:|---:|
@@ -28,9 +48,17 @@ Of 227 products, just nine had any unpicked demand. The same nine appeared on op
 
 **Why the totals differ by only two units.** Differences across products offset each other. Four products match exactly (#78, #80, #193 and #204). The nine open purchase lines were due on 20 June 2016, after the data ends. The figures cannot establish whether those receipts arrived, which customer orders they covered, or whether suppliers caused the shortfall.
 
-**Recommended first action** · Check the next receipt and outstanding customer allocations for #204 and #193. Prioritize #204 for order value and #193 for unit volume. Review the other seven items before changing inventory policy across the catalog.
+### Decision priorities
 
-## How performance was measured
+| Priority | Evidence | Next check |
+| :--- | :--- | :--- |
+| **Volume · #193** | 67,296 unpicked units (18.68% of the nine-item shortfall) | Verify the next receipt and units allocated to outstanding orders. |
+| **Order value · #204** | 1,043,200.00 unfilled order value (19.42% of the nine-item total) | Check the receipt and customer allocations before classifying the value as lost. |
+| **Policy** | Net outstanding supplier quantity differs by only two units, but individual gaps differ. | Review the other seven items before changing inventory policy across the catalog. |
+
+The supplier lines were not due until after the extract. These are recommended checks, not verified replenishment or evidence of causal supplier failure.
+
+## 02 / Service and financial KPIs
 
 | Measure | Result | Calculation and evidence |
 |---|---:|---|
@@ -42,7 +70,64 @@ Of 227 products, just nine had any unpicked demand. The same nine appeared on op
 
 A partially picked order contributes to the unit fill rate but fails the complete-order test. Delivery timing uses a different population because only confirmed deliveries can be scored.
 
-## Explore the report
+### Evidence gallery
+
+| Service level | Sourcing concentration |
+| :--- | :--- |
+| [![Monthly unit fill rate](EDA/figures/02_fill_rate_by_month.png)](EDA/figures/02_fill_rate_by_month.png) | [![Supplier purchasing concentration](EDA/figures/05_supplier_concentration.png)](EDA/figures/05_supplier_concentration.png) |
+| [Underlying service evidence](EDA/tables/02_fill_rate_by_month.csv) | [Underlying supplier spend](EDA/tables/05_supplier_spend.csv) |
+
+[All published headline metrics](EDA/tables/07_headline_metrics.csv) · [All EDA figures](EDA/figures)
+
+## 03 / Data engineering journey
+
+<img src="supply-pipeline.gif" width="100%" alt="Animated engineering journey: 11 SQL profiling checks, 31 Silver tables, 18 Gold views, seven independent EDA notebooks and seven reporting areas."/>
+
+1. **Profile the source.** [Eleven SQL scripts](sql/Data%20Profiling) test completeness, keys, relationships, dates, business rules and anomalies. The [profiling results](reports/Data%20Profiling) preserve the checks.
+2. **Build the warehouse.** [Extract scripts](sql/data%20warehouse/Extract) copy the source into Bronze. [Cleaning notebooks](sql/data%20warehouse/Transform/Data%20Cleaning) apply documented rules across 31 Silver tables. The [cleaning map](reports/Data%20Cleaning/Phase%203%20-%20Data%20Cleaning%20Map.md) explains how exceptions are handled.
+3. **Separate the facts.** [18 Gold views](sql/data%20warehouse/Load/gold_layer.sql) keep orders, invoices, purchase lines and stock movements at their own level of detail. Comparing quantities by product after aggregation avoids multiplying rows when several purchases and sales share an item.
+4. **Validate the findings.** The [seven EDA notebooks](EDA/README.md) independently read Bronze through [a shared Python module](EDA/eda_common.py) and apply cleaning rules in memory. Their [CSV tables](EDA/tables) and [charts](EDA/figures) are available without a database.
+5. **Communicate decisions.** The Power BI report and Arabic HTML/PDF reports present the operational and financial questions.
+
+The flow below separates the warehouse modeling path from the independent validation path. The EDA notebooks do not depend on a prior Gold notebook run.
+
+```mermaid
+flowchart LR
+    A["Wide World Importers"] --> P["SQL profiling"]
+    P --> B["Bronze"]
+    B --> S["Silver: 31 tables"]
+    S --> G["Gold: 18 grain-aware views"]
+    G --> R["Power BI"]
+    B --> V["Read-only Python EDA"]
+    V --> E["CSV and chart evidence"]
+```
+
+### Seven analytical notebooks
+
+| Notebook | Business question | Evidence |
+| :--- | :--- | :--- |
+| [01 Demand & seasonality](EDA/notebooks/01_demand_and_seasonality.ipynb) | When does demand occur? | [Monthly demand](EDA/tables/01_monthly_demand.csv) |
+| [02 Service level](EDA/notebooks/02_service_level.ipynb) | Did the customer get what they ordered? | [Unmet demand by item](EDA/tables/02_unmet_by_item.csv) |
+| [03 Stock position](EDA/notebooks/03_stock_position.ipynb) | Where is inventory value concentrated? | [ABC analysis](EDA/tables/03_abc_table.csv) |
+| [04 Movement & coverage](EDA/notebooks/04_movement_and_coverage.ipynb) | What can movements explain about coverage? | [Movement by month](EDA/tables/04_movement_by_month.csv) |
+| [05 Replenishment & suppliers](EDA/notebooks/05_replenishment_and_suppliers.ipynb) | How does outstanding supply compare with unmet demand? | [Open purchase lines vs misses](EDA/tables/05_open_purchase_lines_vs_misses.csv) |
+| [06 Customers & concentration](EDA/notebooks/06_customers_and_concentration.ipynb) | How do segment behavior and concentration differ? | [Segment behavior](EDA/tables/06_segment_behaviour.csv) |
+| [07 Relationships & findings](EDA/notebooks/07_relationships_and_findings.ipynb) | Are cross-table joins valid, and which measures are supported? | [Measurement limits](EDA/tables/07_cannot_measure.csv) |
+
+### Measurement guardrails
+
+- Inventory is a closing snapshot, not a historical stock balance. Movement totals do not reconcile to that balance, and 218 products exceed their recorded targets by more than 100 times.
+- Historic stock levels and automated reorder recommendations would need better inputs.
+- Delivery timing excludes invoices with no confirmed delivery.
+- Final purchase lines were due outside the extract; unfilled order value is not confirmed lost revenue.
+
+[See all measurement limits](EDA/tables/07_cannot_measure.csv).
+
+## 04 / Report experience
+
+<img src="assets/power%20bi%20view4.png" alt="Wexline report navigation artwork showing seven reporting areas" width="100%"/>
+
+The original Wexline navigation artwork shows the report layout, not a rendered dashboard with live values.
 
 Open the PBIX in Power BI Desktop or download the [Arabic dashboard](reports/Supply%20Chain%20Dashboard%20%28Web%29.html) using **Download raw file** and open the saved HTML in a browser.
 
@@ -56,20 +141,13 @@ Open the PBIX in Power BI Desktop or download the [Arabic dashboard](reports/Sup
 
 ### التقارير العربية
 
+[الملخص التنفيذي بالعربية](EDA/EDA_SUMMARY.md)
+
 من بين ٢٢٧ صنفًا، تركز العجز كله في ٩ أصناف. لو الأولوية لعدد الوحدات، ابدأ بمراجعة شريط التغليف رقم ١٩٣. ولو الأولوية لقيمة الطلبات، ابدأ بموزّع الشريط الأحمر رقم ٢٠٤. قيمة الطلبات غير المنفذة مش خسارة مؤكدة، لأن البيانات بتنتهي قبل موعد التوريد المتوقع.
 
 [فحص البيانات](reports/Data%20Profiling/Phase%202%20-%20Data%20Profiling%20Report%20%28AR%29.pdf) · [تنظيف البيانات](reports/Data%20Cleaning/Phase%203%20-%20Data%20Cleaning%20Report%20%28AR%29.pdf) · [التحليل الاستكشافي](reports/Data%20Analysis/Phase%204%20-%20EDA%20Report%20%28AR%29.pdf) · [مؤشرات الأداء](reports/Data%20Analysis/Phase%205%20-%20KPI%20and%20Decision%20Metrics%20%28AR%29.pdf) · [كل التقارير](reports)
 
-## From source to report
-
-1. **Profile the source.** [Eleven SQL scripts](sql/Data%20Profiling) test completeness, keys, relationships, dates, business rules and anomalies. The [profiling results](reports/Data%20Profiling) preserve the checks.
-2. **Build the warehouse.** [Extract scripts](sql/data%20warehouse/Extract) copy the source into Bronze. [Cleaning notebooks](sql/data%20warehouse/Transform/Data%20Cleaning) apply documented rules across 31 Silver tables. The [cleaning map](reports/Data%20Cleaning/Phase%203%20-%20Data%20Cleaning%20Map.md) explains how exceptions are handled.
-3. **Separate the facts.** [18 Gold views](sql/data%20warehouse/Load/gold_layer.sql) keep orders, invoices, purchase lines and stock movements at their own level of detail. Comparing quantities by product after aggregation avoids multiplying rows when several purchases and sales share an item.
-4. **Validate the findings.** The [seven EDA notebooks](EDA/README.md) independently read Bronze through [a shared Python module](EDA/eda_common.py) and apply cleaning rules in memory. Their [CSV tables](EDA/tables) and [charts](EDA/figures) are available without a database.
-
-**Limits of the data** · Inventory is a closing snapshot. Movement totals do not reconcile to that balance, and 218 products exceed their recorded targets by more than 100 times. Historical stock levels and automated reorder recommendations would need better inputs. [See all measurement limits](EDA/tables/07_cannot_measure.csv).
-
-## Reproduce the analysis
+## 05 / Reproduce the analysis
 
 ### Start with the final warehouse
 
@@ -79,7 +157,7 @@ The notebooks look for a folder named exactly `supply chain analysis`. Use the d
 git clone https://github.com/Ahmed-Analyst25/05-Smart-Supply-Chain-Analysis.git "supply chain analysis"
 cd "supply chain analysis"
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install pandas matplotlib sqlalchemy pyodbc jupyterlab
+.\.venv\Scripts\python.exe -m pip install pandas matplotlib seaborn sqlalchemy pyodbc jupyterlab
 ```
 
 1. Download [SupplyChainWarehouse](https://github.com/Ahmed-Analyst25/05-Smart-Supply-Chain-Analysis/releases/download/data-v1/SupplyChainWarehouse). The file is a SQL Server backup without an extension. Add `.bak` locally if needed.
@@ -109,3 +187,28 @@ Restore [WideWorldImporters-Full.bak](https://github.com/Ahmed-Analyst25/05-Smar
 
 [All three backups](https://github.com/Ahmed-Analyst25/05-Smart-Supply-Chain-Analysis/releases/tag/data-v1) · [SHA-256 checksums](data/SHA256SUMS.txt) · [Microsoft sample database project](https://github.com/microsoft/sql-server-samples/tree/master/samples/databases/wide-world-importers)
 
+
+## 06 / Project resources
+
+| Area | Open |
+| :--- | :--- |
+| Raw and warehouse backups | [Training data release](https://github.com/Ahmed-Analyst25/05-Smart-Supply-Chain-Analysis/releases/tag/data-v1) · [SHA-256 checksums](data/SHA256SUMS.txt) |
+| SQL profiling | [11 profiling scripts](sql/Data%20Profiling) · [Profiling documentation](reports/Data%20Profiling) |
+| Warehouse | [Extract](sql/data%20warehouse/Extract) · [Cleaning notebooks](sql/data%20warehouse/Transform/Data%20Cleaning) · [Gold SQL](sql/data%20warehouse/Load/gold_layer.sql) |
+| Exploratory analysis | [EDA guide](EDA/README.md) · [Notebooks](EDA/notebooks) · [Tables](EDA/tables) · [Figures](EDA/figures) |
+| Modeling rationale | [Data model build](reports/Data%20Model%20Build%20-%20Steps%20and%20Rationale%20%28AR%29.html) · [Galaxy schema](reports/Galaxy%20Schema%20Model%20-%20Power%20BI%20%28AR%29.html) |
+| Reporting | [Editable PBIX](power%20bi/supply%20chain.pbix) · [Arabic web dashboard](reports/Supply%20Chain%20Dashboard%20%28Web%29.html) · [Reports](reports) |
+| Case study narrative | [Full project report](reports/Full%20Project%20Report%20%28AR%29.html) · [Business problems and dashboard plan](reports/Business%20Problems%20and%20Dashboard%20Plan%20%28AR%29.html) |
+| Documentation animations | [Hero](supply-hero.gif) · [Diagnostic](supply-diagnostic.gif) · [Data journey](supply-pipeline.gif) |
+
+---
+
+<div align="center">
+
+**Ahmed Saleh** · Data Analytics Portfolio
+
+SQL Server · Python · Power BI · Supply Chain Analytics
+
+[GitHub profile](https://github.com/Ahmed-Analyst25)
+
+</div>
