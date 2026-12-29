@@ -142,7 +142,7 @@ flowchart LR
 
 ## 04 / Report experience
 
-<img src="assets/power%20bi%20view4.png" alt="Wexline report navigation artwork showing seven reporting areas" width="100%"/>
+<img src="report-navigation.png" alt="Wexline report navigation artwork showing seven reporting areas" width="100%"/>
 
 The original Wexline navigation artwork shows the report layout, not a rendered dashboard with live values.
 
